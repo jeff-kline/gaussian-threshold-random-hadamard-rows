@@ -106,3 +106,32 @@ Verdict (abstract sentence): FIXES NEEDED
 Fixed with author approval. The abstract and README sentence now reads "Lean 4 checks the comparison of two sign rules behind the Sylvester–Walsh converse; the rest of the converse and the other results are proved on paper." The checker's proposal "core deterministic steps" was not used, since "core" is a judgment the reader cannot check. The paper paragraph now opens "of the following deterministic steps of the Walsh converse" and the README paragraph "checks these deterministic steps of the Walsh converse:", each followed by the list of checked steps and the list of steps proved on paper only.
 
 Verdict (abstract sentence, after disposition): PASS.
+
+## Round 2 check (16 December 2026)
+
+Compared with `lean/GaussThreshold/Moments.lean` (no `sorry` found by grep). `blockP` is the block law of the proof: `±t` each with mass `r/(2t^2)`, `0` with mass `1-r/t^2`, divided by `sliceCard` (uniform on the slice); `Admissible t` is `t>=4`, even, `3∤t`.
+
+| Item | Verdict | Declaration, hypotheses |
+|---|---|---|
+| Paper/README: block law is a probability distribution | SUPPORTED | `block_prob` (Admissible t) |
+| "every product of between one and four distinct coordinates has mean zero" | SUPPORTED | `moment_zero` (1<=|A|<=4); `block_matches_indep` is the form with the uniform mean, |A|<=4 (empty set gives total mass 1). README "every moment of order at most four" is a set-product statement; repeats reduce by `sgn^2=1` only on paper (minor) |
+| "coordinates and products of distinct pairs orthonormal" | SUPPORTED | `block_rows_orthonormal`; `block_pair_orthonormal` (i≠j, k≠l, value 1 iff {i,j}={k,l}) |
+| "sum vanishes with probability 2/3-2/(3t^2)" | SUPPORTED | `block_atom` |
+| "distribution function of the sum divided by √r at Kolmogorov distance >= 1/3-1/(3t^2) from Φ" | SUPPORTED | `block_far` via `jump_lemma_gen`; `blockCdf` is the cdf of `ssum/√blockLen` under `blockP`; Φ is the Mathlib cdf of `gaussianReal 0 1` |
+| "instance t=4, r=6 meets the hypotheses" | SUPPORTED | `block_nonvacuity`: `Admissible 4`, `blockLen 4 = 6`, atom 5/8 |
+| Paper on-paper list | SUPPORTED, complete | independence across blocks, realization by columns, complete block in a sample, comparison array, W_2 bound, Theorems signed/cyclic/criterion all named |
+| README on-paper list | SUPPORTED, complete | "parts of Proposition 7.4 beyond a single block" covers the same items (incl. W_2 step); Theorem 6 named |
+| README table row, "moment computation for one block" | SUPPORTED but narrow | Lean also checks the atom and Kolmogorov distance; "finite computation" would be exact |
+| Abstract Lean sentence | OVERSTATED (on-paper side) | "the other results are proved on paper" is false for the single-block part of Proposition 7.4 (`block_*`), and the sentence names only the sign-rule comparison although Lean checks far more (already accepted in the earlier check as a deliberate narrow claim) |
+
+Fixes:
+1. Abstract and README sentence: "Lean 4 checks the comparison of two sign rules behind the Sylvester–Walsh converse and the finite computation for one block of the Proposition 7.4 example; the rest of the converse and the other results are proved on paper."
+2. Optional, README table: "the finite computation for one block of Proposition 7.4 is machine-checked in Lean 4".
+
+Verdict (round 2): FIXES NEEDED
+
+## Coordinator disposition of the round 2 check (16 December 2026)
+
+The abstract's Lean sentence was moved to the end of the fourth paragraph and now reads "Lean 4 checks the comparison of two sign rules behind the Sylvester–Walsh converse and the moment computation behind the nearly linear examples; the rest is proved on paper." (author-approved; same in the README introduction). The optional change "moment computation" to "finite computation" in the README table was not applied; "moment computation" is the more specific phrase.
+
+Verdict (round 2, after disposition): PASS.

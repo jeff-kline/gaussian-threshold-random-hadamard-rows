@@ -102,3 +102,11 @@ After a cold check found that sentence overstated ([check](lean-prose-check.md),
 > Lean 4 checks the comparison of two sign rules behind the Sylvester–Walsh converse; the rest of the converse and the other results are proved on paper.
 
 and, in the same message, "of the following deterministic steps" in the paper's Formal verification paragraph and "checks these deterministic steps" in the README Lean paragraph.
+
+## Theorem 6 and Proposition 7.4 prose approved 16 December 2026
+
+The author approved ("approved") wordings 1–7 and 9–12 of the draft for Theorem 6 and Proposition 7.4: the abstract and README introduction sentences, the introduction opening, the end of Section 1.4, the roadmap sentence, the credit sentence under "Choosing a direction", the README What is new entry and credit sentences, the Lean paragraph additions in the paper and README, and the README claims-table row; the abstract's Lean sentence is unchanged. Abstract text added at the end of its fourth paragraph:
+
+> More generally, for samples of size at most $N^{1-\delta}$ from any array, the sums whose largest coefficient is at most $1/\sqrt s$ are uniformly close to normal exactly when every set of at least $s$ sampled rows has pair products whose Gram matrix has norm small relative to the size of the set. For nearly linear samples, no condition on four rows at a time can decide this.
+
+After the claims check ([report](reports/theorem6-claims-check.md)) and the round 2 Lean prose check ([report](lean-prose-check.md)), the author approved ("approved", 16 December 2026) changes A–D: the abstract and README introduction now say "For nearly linear samples, of size $N^{1-o(1)}$, rectangular examples show that no condition on four rows at a time can decide this." followed by the Lean sentence, moved from the third paragraph and reworded: "Lean 4 checks the comparison of two sign rules behind the Sylvester–Walsh converse and the moment computation behind the nearly linear examples; the rest is proved on paper." The introduction opening and roadmap name the rectangular arrays and define nearly linear; the README What is new entry defines $t$ and $r$ and says square arrays and Paley matrices remain open.
