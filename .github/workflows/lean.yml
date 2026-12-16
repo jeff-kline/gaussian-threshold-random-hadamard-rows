@@ -31,6 +31,15 @@ jobs:
       - name: Build GaussThreshold
         working-directory: lean
         run: lake build GaussThreshold
+      - name: Build proof-development modules (Wip)
+        working-directory: lean
+        run: |
+          set +e
+          for m in Wip.BasicW Wip.WalshW Wip.CosineW Wip.NecessityW Wip.TheoremsW; do
+            echo "=== $m ==="
+            lake build $m 2>&1 | tail -n 600
+          done
+          exit 0
       - name: Print axioms
         working-directory: lean
         run: lake env lean GaussThresholdAudit.lean | tee axioms.txt
