@@ -58,3 +58,31 @@ After the Gaposhkin, Morgenthaler and Levizov comparisons the author asked for a
 - Title approved: *Uniform Gaussian approximation for weighted sums of random Hadamard rows* (no question in the title).
 - Abstract approved verbatim as in `paper/main.tex` and the README introduction: no formula for $D$, no game, history in the first paragraph (Morgenthaler, Gaposhkin), distribution-function (Kolmogorov) form of the conclusion, the $k\sim\sqrt N$ example, the common-product mechanism, signed sums and the cyclic result. Review status, positive-density exception and detailed credit left to the introduction and README.
 - The Kolmogorov form needs the remark after Theorem 1 (equivalence with $W_2$ for second-moment-one laws), added the same day.
+
+## Revision approved 16 December 2026 (latest): Theorem 4 paragraph and introduction subsection
+
+The author approved ("approved") the following abstract paragraph, to follow the Sylvester–Walsh paragraph, and the introduction subsection, README changes and roadmap sentence in the draft reproduced below. They are to be applied after the cold audit of Section 7.
+
+## Abstract: one new paragraph, inserted after the Sylvester–Walsh paragraph
+
+The threshold comes from pairs of rows with a common product. If the entrywise products of disjoint pairs of rows are nearly orthogonal, as in Paley matrices of the first kind, then for samples of size at most $N^{1-\delta}$ it is enough that the largest coefficient tends to zero. For example, when $k\sim N^{4/5}$, the largest coefficient must be of smaller order than $N^{-3/10}$ for Sylvester–Walsh matrices, while order $(\log N)^{-1/2}$ suffices for Paley matrices of the first kind. Paley matrices of the second kind contain matched pairs of rows, and for them it is not enough.
+
+(About 90 words. The abstract would grow from about 270 to about 360 words.)
+
+## Introduction: new subsection after "A cyclic Fourier question"
+
+**Arrays with nearly orthogonal pair products.** The Walsh obstruction uses many pairs of rows with one common product. Suppose instead that products of disjoint pairs of rows are nearly orthogonal: for some fixed $C_H$,
+$$|\mathbb E\,h_ih_jh_lh_r|\le C_H/\sqrt N\quad\text{for distinct } i,j,l,r.$$
+Paley matrices of the first kind satisfy this with $C_H=6$, by Weil's bound for character sums. Walsh matrices do not, since the product of rows $x$ and $x+u$ is row $u$ for every $x$.
+
+*Theorem 4.* Under this condition, fix $0<\delta<1$ and let $k\le N^{1-\delta}$. Then every admissible weighted sum is nearly normal, uniformly and with probability tending to one, as soon as $s\to\infty$. Nothing weaker suffices, since a sum with $s$ equal weights takes at most $s+1$ values.
+
+At $k=\lfloor N^{4/5}\rfloor$, for example, $D\sim N^{3/5}$. On Walsh matrices $s$ must be larger than $N^{3/5}$, while on Paley matrices of the first kind $s=\lceil\log N\rceil$ suffices; each family is taken along its own orders. The condition cannot be dropped for Paley matrices. Those of the second kind contain a matching of rows whose sums vanish on half the columns, and a growing number of such pairs defeats normality (Proposition 7.3). For equal weights on deterministic sets of shifts of size $N^{o(1)}$, the normal limit follows from earlier work on short character sums (Davenport and Erdős; Perret-Gentil).
+
+## Other changes, all following from the above
+
+- §1: "We prove three results" becomes "four results".
+- The §1.5 roadmap gets one sentence: Section 7 replaces Lemma `lem:operator` by a bound on the product operator of every large subset of the sample, then repeats Sections 4–5 with dyadic blocks starting at size $s$.
+- The README introduction gets the new abstract paragraph.
+- README "What is new" gains a Theorem 4 bullet: the explicit converse constant, and the Paley corollaries of both kinds.
+- README "not new" gains a bullet: equal weights on short deterministic shift sets (Davenport–Erdős; Perret-Gentil).

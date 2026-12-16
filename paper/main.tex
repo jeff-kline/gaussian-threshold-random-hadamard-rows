@@ -47,6 +47,8 @@ Let $S$ be a uniform sample of $k$ rows from an array of $N$ mutually orthogonal
 
 The threshold is sharp for Sylvester--Walsh matrices. For example, when $k\sim\sqrt N$, the threshold for the largest absolute coefficient is of order $\sqrt{\log\log N/\log N}$. At the threshold, the sample typically contains enough pairs of rows with the same entrywise product to construct a normalized sum that stays a fixed distance from normal.
 
+The threshold comes from pairs of rows with a common product. If the entrywise products of disjoint pairs of rows are nearly orthogonal, as in Paley matrices of the first kind, then for samples of size at most $N^{1-\delta}$, with $\delta>0$ fixed, it is enough that the largest coefficient tends to zero. For example, when $k\sim N^{4/5}$, the largest coefficient must be of smaller order than $N^{-3/10}$ for Sylvester--Walsh matrices, while order $(\log N)^{-1/2}$ suffices for Paley matrices of the first kind. Paley matrices of the second kind contain matched pairs of rows, and for them it is not enough once $k/\sqrt N\to\infty$.
+
 As a consequence, the smallest and largest mean absolute values of normalized signed sums of the entire sample both tend to $\sqrt{2/\pi}$ in probability. The same method gives the sharp order of a Fourier approximation problem on cyclic groups. For fixed $0<\gamma<1$, the smallest fraction of variance that a nonconstant sign function leaves outside a uniform sample of $\lfloor n^{1-\gamma}\rfloor$ nonzero frequencies on $\Z/n$ is of order $\gamma$, with high probability.
 \end{abstract}
 
@@ -59,7 +61,7 @@ The adversary can exploit dependence between rows. In a Walsh matrix the product
 
 Counting nonzero coefficients cannot rule this out, since one coefficient could carry nearly all the energy, so we bound the largest coefficient instead. Under that bound the adversary may still discard rows, choose signs and spread the weight over many different scales. The answer is a threshold that depends only on $k$ and $N$. For a guarantee valid for every orthogonal sign array, at least along the orders $N=2^m$, the largest coefficient must be small compared with $D^{-1/2}$, with $D$ defined in~\eqref{eq:setup}; when $k\sim\sqrt N$ this means small compared with $\sqrt{\log\log N/\log N}$. Below that scale, with probability tending to one, every admissible sum is nearly normal, whatever the array. At that scale a random sample from a Sylvester--Walsh matrix typically contains enough pairs with a common product to run the cancellation above. What is new in this direction is the proof that a random sample contains enough such pairs, and the resulting failure of normality for every $s\le CD$.
 
-We prove three results. Theorem~\ref{thm:threshold} finds the size of the largest coefficient at which every such weighted sum becomes nearly normal. Theorem~\ref{thm:signed} applies it to signed sums of the whole sample. Theorem~\ref{thm:cyclic} uses the same method to bound how well random Fourier modes on a cyclic group can fit a $\pm1$ function. Section~\ref{sec:fit} describes the device behind all three.
+We prove four results. Theorem~\ref{thm:threshold} finds the size of the largest coefficient at which every such weighted sum becomes nearly normal. Theorem~\ref{thm:signed} applies it to signed sums of the whole sample. Theorem~\ref{thm:cyclic} uses the same method to bound how well random Fourier modes on a cyclic group can fit a $\pm1$ function. Theorem~\ref{thm:nearorth} shows that the threshold of Theorem~\ref{thm:threshold} comes from pairs of rows with a common product: when products of disjoint pairs are nearly orthogonal, as in Paley matrices of the first kind, it is enough that the largest coefficient tends to zero. Section~\ref{sec:fit} describes the device behind all four.
 
 \subsection{The Gaussian threshold}\label{sec:intro-threshold}
 The first theorem is a threshold. Every admissible weighted sum is nearly normal once the cap $s^{-1/2}$ on the weights is small compared with $D^{-1/2}$, where $D$ is defined in~\eqref{eq:setup}. For Sylvester--Walsh matrices a cap of order $D^{-1/2}$ is not enough.
@@ -148,17 +150,35 @@ Here is the link to signed sums. Put $S^\pm=S\cup(-S)$ and let $E$ be the real s
 \]
 For fixed $f$ the maximum over $X$ is the squared norm of the projection of $f^\circ$ onto $E$, so the identity follows by Parseval. In~\eqref{eq:approx} the approximating signs are uncentered, and $X$ has prescribed coefficient magnitudes. Here all unit vectors in the span compete, and centering gives nearly constant signals the same standing as balanced ones. We prove the lower bound in~\eqref{eq:gap} even for $S^\pm$. For the upper bound, a square wave whose first several odd harmonics, with both signs, lie in the original sample suffices.
 
+\subsection{Arrays with nearly orthogonal pair products}\label{sec:intro-nearorth}
+The Walsh obstruction uses many pairs of rows with one common product. Suppose instead that products of disjoint pairs of rows are nearly orthogonal: for some fixed $C_H$,
+\begin{equation*}
+ |\E h_ih_jh_lh_r|\le C_H/\sqrt N\qquad\text{for distinct }i,j,l,r .
+ \tag{H}\label{eq:H}
+\end{equation*}
+Paley matrices of the first kind satisfy this with $C_H=6$, by Weil's bound for character sums (Corollary~\ref{cor:paley}). Walsh matrices do not, since the product of rows $x$ and $x+u$ is row $u$ for every $x$.
+
+\begin{theorem}[Nearly orthogonal pair products]\label{thm:nearorth}
+Assume~\eqref{eq:H}. Fix $0<\delta<1$ and let $k\to\infty$ with $k\le N^{1-\delta}$. Let $1\le s\le k$ be integers and let $\mathcal A_s(S)$ and $X_a$ be as in Theorem~\ref{thm:threshold}. If $s\to\infty$, then~\eqref{eq:main} holds, and
+\[
+ \sup_{a\in\mathcal A_s(S)}\sup_t|\PP(X_a\le t)-\Phi(t)|\ \xrightarrow{\PP}\ 0 .
+\]
+For each error tolerance the failure probability tends to zero uniformly in $n$ and over arrays satisfying~\eqref{eq:H} with the constant $C_H$. Conversely, for every array and every sample, the first supremum is at least $\sqrt\pi/(4(s+1))$ and the second at least $1/(2(s+1))$.
+\end{theorem}
+
+Nothing weaker suffices, since a sum with $s$ equal weights takes at most $s+1$ values. At $k=\lfloor N^{4/5}\rfloor$, for example, $D\sim N^{3/5}$. On Walsh matrices $s$ must be of larger order than $N^{3/5}$, while on Paley matrices of the first kind $s=\lceil\log N\rceil$ suffices; each family is taken along its own orders. The condition cannot be dropped for Paley matrices. Those of the second kind contain a matching of rows whose sums vanish on half the columns, and a growing number of such pairs defeats normality (Proposition~\ref{prop:typeII}). For equal weights on deterministic sets of shifts of size $N^{o(1)}$, the normal limit follows from earlier work on short character sums~\cite{DE,PG}.
+
 \subsection{How the proofs fit together}\label{sec:fit}
-The weights are chosen after the sample, and the sign patterns alone number $2^k$. So a bound for each fixed choice of weights is not enough; it must hold for all choices at once. Two arguments do most of the work in both problems.
+The weights are chosen after the sample, and the sign patterns alone number $2^k$. So a bound for each fixed choice of weights is not enough; it must hold for all choices at once. Two arguments do most of the work in all of these problems.
 
 The first handles a long sum on one coefficient scale. Keep a small random part of the sum and use it to form an unbiased estimate of the complex exponential of the whole sum. The estimate has a short description. Few sampled labels can have large correlations with anything so described, because there are few such descriptions. Burstein, Iosevich and Krause~\cite[$\S$2.4]{BIK1},~\cite[$\S$1.2]{BIK3} also record the predictions and corrections of a greedy approximation by short histories and take a union bound over all histories; here the described object is an estimate of a characteristic function. On the omitted labels, the linear expansion of the estimate then gives the differential equation of a Gaussian characteristic function.
 
 The second handles many scales. Sort the coefficients, put successive blocks into groups and average over the positions of the group boundaries. This makes the total error from linear terms small even when the number of scales diverges.
 
-Section~\ref{sec:tools} gives the common sampling, expansion and boundary estimates. Sections~\ref{sec:products}--\ref{sec:arbitrary} use a bound on the operator formed from products of distinct rows to prove~\eqref{eq:main}. Section~\ref{sec:onescale} also gives a conditional normal mixture for bounded orthonormal systems at the scale of the whole sample. Section~\ref{sec:walsh} constructs the two Walsh examples. Sections~\ref{sec:cyclic}--\ref{sec:loss} prove~\eqref{eq:gap} independently of Theorems~\ref{thm:threshold} and~\ref{thm:signed}. Section~\ref{sec:mixture} groups frequencies before applying the expansion. Section~\ref{sec:energy} treats bounded lists by heat flow on a torus and combines both estimates into a tail bound. Section~\ref{sec:loss} locates the coefficient scales on which an accurate binary approximation would have to fail.
+Section~\ref{sec:tools} gives the common sampling, expansion and boundary estimates. Sections~\ref{sec:products}--\ref{sec:arbitrary} use a bound on the operator formed from products of distinct rows to prove~\eqref{eq:main}. Section~\ref{sec:onescale} also gives a conditional normal mixture for bounded orthonormal systems at the scale of the whole sample. Section~\ref{sec:walsh} constructs the two Walsh examples. Section~\ref{sec:nearorth} replaces Lemma~\ref{lem:operator} by a bound on the product operator of every large subset of the sample and repeats Sections~\ref{sec:onescale}--\ref{sec:arbitrary} with dyadic blocks starting at size $s$; it also treats Paley matrices of both kinds. Sections~\ref{sec:cyclic}--\ref{sec:loss} prove~\eqref{eq:gap} independently of Theorems~\ref{thm:threshold} and~\ref{thm:signed}. Section~\ref{sec:mixture} groups frequencies before applying the expansion. Section~\ref{sec:energy} treats bounded lists by heat flow on a torus and combines both estimates into a tail bound. Section~\ref{sec:loss} locates the coefficient scales on which an accurate binary approximation would have to fail.
 
 \sub{What can be reused}
-Four statements are stated for general inputs. Lemma~\ref{lem:lists} (predetermined lists) takes a random set with inclusion probabilities at most $(a_0e^{-\ell})^{|E|}$ and at most $\exp(bm\ell+Km)$ lists of length $O(m)$; it bounds by $b'm$ the number of sampled labels on every list, and gives the weighted form~\eqref{eq:weights}. The lists and weights must be fixed before sampling, although the one used by a particular sum may depend on the sample. Lemma~\ref{lem:expansion} (exponential prediction) takes bounded real orthonormal functions satisfying the product condition~\eqref{eq:prodcond} and coefficients of size $O(m^{-1/2})$ in bounded clusters; the clusters cover labels of a set $T$ of size $O(m)$; it shows that, after projection onto the span of $T$, a random partial product equals the complex exponential of the sum plus an explicit linear term, up to an error that is $o(1)$ in mean square, as in~\eqref{eq:expand}. Lemma~\ref{lem:boundary} (boundary averaging) takes dyadic blocks of a sorted sum whose labels correspond to mutually orthogonal subspaces, and at most $\exp(Bm_i\ell)$ predetermined approximants to each increment; averaging over group boundaries bounds the interaction between scales by $C'/W+o(1)$, as in~\eqref{eq:avg}, provided the weighted list bound~\eqref{eq:weights} holds for the approximants, there are $O(1+\ell)$ blocks, $\sum_jw_j^2\le3$, and the approximation error $\eps$ satisfies $\eps(1+\ell)^2=o(1)$. Lemma~\ref{lem:operator} (product-operator bound) holds for any real orthonormal system bounded by $K$; for a uniform $k$-subset in the regime~\eqref{eq:setup} it gives $\|M_S\|_{\rm op}\le32K^2D$ with high probability, and~\eqref{eq:opbound} for all subsets of the sample at once. Theorem~\ref{thm:cyclic} is a second use of the first three: Sections~\ref{sec:cyclic}--\ref{sec:loss} apply them with the inclusion bound of Section~\ref{sec:realspan}, which replaces uniform sampling of rows, and replace Lemma~\ref{lem:operator} by the relation count of Lemma~\ref{lem:longlists}, with each hypothesis checked there.
+Five statements are stated for general inputs. Lemma~\ref{lem:lists} (predetermined lists) takes a random set with inclusion probabilities at most $(a_0e^{-\ell})^{|E|}$ and at most $\exp(bm\ell+Km)$ lists of length $O(m)$; it bounds by $b'm$ the number of sampled labels on every list, and gives the weighted form~\eqref{eq:weights}. The lists and weights must be fixed before sampling, although the one used by a particular sum may depend on the sample. Lemma~\ref{lem:expansion} (exponential prediction) takes bounded real orthonormal functions satisfying the product condition~\eqref{eq:prodcond} and coefficients of size $O(m^{-1/2})$ in bounded clusters; the clusters cover labels of a set $T$ of size $O(m)$; it shows that, after projection onto the span of $T$, a random partial product equals the complex exponential of the sum plus an explicit linear term, up to an error that is $o(1)$ in mean square, as in~\eqref{eq:expand}. Lemma~\ref{lem:boundary} (boundary averaging) takes dyadic blocks of a sorted sum whose labels correspond to mutually orthogonal subspaces, and at most $\exp(Bm_i\ell)$ predetermined approximants to each increment; averaging over group boundaries bounds the interaction between scales by $C'/W+o(1)$, as in~\eqref{eq:avg}, provided the weighted list bound~\eqref{eq:weights} holds for the approximants, there are $O(1+\ell)$ blocks, $\sum_jw_j^2\le3$, and the approximation error $\eps$ satisfies $\eps(1+\ell)^2=o(1)$. Lemma~\ref{lem:operator} (product-operator bound) holds for any real orthonormal system bounded by $K$; for a uniform $k$-subset in the regime~\eqref{eq:setup} it gives $\|M_S\|_{\rm op}\le32K^2D$ with high probability, and~\eqref{eq:opbound} for all subsets of the sample at once. Lemma~\ref{lem:local} (local operator bound) holds for any orthogonal sign array satisfying~\eqref{eq:H} and any $k=o(N)$. Theorem~\ref{thm:cyclic} is a second use of the first three: Sections~\ref{sec:cyclic}--\ref{sec:loss} apply them with the inclusion bound of Section~\ref{sec:realspan}, which replaces uniform sampling of rows, and replace Lemma~\ref{lem:operator} by the relation count of Lemma~\ref{lem:longlists}, with each hypothesis checked there.
 
 \subsection{Earlier work and credit}\label{sec:prior}
 \sub{Choosing a subsystem}
@@ -520,16 +540,38 @@ Realize the independent sample as the first binomially many labels of a uniform 
 \end{proof}
 
 \subsection{A signing with small absolute mean}\label{sec:smallmean}
-On the event of Lemma~\ref{lem:load} take $l=\min(\lfloor s/2\rfloor,\max L_u)$ pairs of one shift and complete arbitrarily to $s$ selected labels. Give each pair one independent random sign, the same for both members, and use independent signs on the remaining labels. In column $y$ the pair contribution before normalization is $\pm h_x(y)(1+h_u(y))$. There are exactly two column laws over these signs, regardless of how the singletons were chosen. Half the columns see no pairs and half see doubled pairs.
+On the event of Lemma~\ref{lem:load} fix a shift $u\ne0$ with the largest count $L_u$. Take $l=\min(\lfloor s/2\rfloor,L_u)$ of its pairs $\{x,x+u\}$ inside $S$ and complete them arbitrarily to $s$ selected labels. Every sum below has the coefficients $\pm\beta$ on these labels, where $\beta=s^{-1/2}$. We compare two rules for choosing the signs. Rule~(A) uses independent uniform signs on all $s$ rows. Rule~(B) gives each pair one independent sign, the same for both members, and uses independent signs on the remaining rows. Under rule~(B) the pair contribution in column $y$ is $\pm\beta h_x(y)(1+h_u(y))$. There are exactly two column laws over these signs, regardless of how the singletons were chosen. Half the columns see no pairs and half see doubled pairs.
 
-If $s\le CD$ and $s\to\infty$, along any subsequence with $l/s\to\alpha$ we have $\alpha\ge\min(1/2,1/(128C))>0$. The independent summands after normalization are bounded by $2/\sqrt s$. The triangular-array central limit theorem and bounded second moments give
+\sub{A cosine test for Theorem~\ref{thm:threshold}}
+Average $\E\cos X$ over the signs, column by column. For independent symmetric signs the average of $\cos$ of a sum is the product of the cosines of the summands' magnitudes. Under rule~(A) every column gives $\cos^s\beta$. Under rule~(B) a column with $h_u(y)=1$ gives $\cos^{s-2l}\beta\,\cos^l2\beta$, and a column with $h_u(y)=-1$ gives $\cos^{s-2l}\beta$. Put $t=\tan^2\beta$, so that $\cos2\beta=\cos^2\beta\,(1-t)$ and $1=\cos^2\beta\,(1+t)$. The two averages of $\E\cos X$ are
+\[
+ E_A=\cos^s\beta,\qquad
+ E_B=\cos^s\beta\,\frac{(1+t)^l+(1-t)^l}2 .
+\]
+Only even powers of $t$ survive in the binomial expansion of $E_B$, so
+\[
+ E_B-E_A\ge\cos^s\beta\binom l2t^2\ge\frac{l(l-1)}{4s^2},
+\]
+since $\tan\beta\ge\beta$ and $\cos^s\beta\ge(1-1/(2s))^s\ge1/2$. Since $\E\cos Z=e^{-1/2}$, one of the two averages differs from $e^{-1/2}$ by at least $l(l-1)/(8s^2)$. So some signing in that rule has $|\E\cos X-e^{-1/2}|\ge l(l-1)/(8s^2)$. Since $\cos$ is $1$-Lipschitz, every coupling of $X$ with $Z$ has $\E|X-Z|$ at least this much. Hence
+\begin{equation}\label{eq:cosgap}
+ W_2(\Law(X),\Nor)\ge\frac{l(l-1)}{8s^2}.
+\end{equation}
+
+For bounded $s$ we use a count of values. Let $\nu$ be a law with at most $s+1$ atoms. Its distribution function is constant between consecutive atoms, below the least atom and above the largest. On an end interval the largest difference from $\Phi$ equals the normal mass of that interval. On an interior interval it is at least half that mass. These masses sum to one, so $\nu$ has Kolmogorov distance at least $1/(2(s+1))$ from $\Nor$. Intervals of radius $\sqrt{2\pi}/(4(s+1))$ about the atoms have total normal mass at most $1/2$, by the density bound. In every coupling, at least half of the normal mass therefore travels at least that radius. Thus
+\begin{equation}\label{eq:atoms}
+ \sup_t|\nu(-\infty,t]-\Phi(t)|\ge\frac1{2(s+1)},\qquad
+ W_2(\nu,\Nor)\ge\frac{\sqrt\pi}{4(s+1)}.
+\end{equation}
+
+Now let $s\le CD$ and put $\alpha_C=\min(1/2,1/(128C))$. By Lemma~\ref{lem:load}, $L_u\ge D/128\ge\alpha_Cs$, so $l\ge\alpha_Cs-1$. If $\alpha_Cs\ge4$, then $l\ge3\alpha_Cs/4$ and $l-1\ge\alpha_Cs/2$, and~\eqref{eq:cosgap} gives $W_2\ge3\alpha_C^2/64$. If $\alpha_Cs<4$, then $s+1<9/(2\alpha_C)$, and~\eqref{eq:atoms} applied to any sum with $s$ equal weights gives $W_2>\sqrt\pi\,\alpha_C/18>3\alpha_C^2/64$. In both cases the sum has exactly $s$ nonzero coefficients $\pm1/\sqrt s$. This proves the remaining assertion of Theorem~\ref{thm:threshold}, with $c(C)=3\alpha_C^2/64$.\qed
+
+\sub{The absolute mean for Theorem~\ref{thm:signed}}
+If $s\le CD$ and $s\to\infty$, along any subsequence with $l/s\to\alpha$ we have $\alpha\ge\alpha_C>0$. Under rule~(B) the independent summands after normalization are bounded by $2/\sqrt s$. The triangular-array central limit theorem and bounded second moments give
 \begin{equation}\label{eq:walshlimit}
  \E_\epsilon\E|X|\longrightarrow
  \kappa\,\frac{\sqrt{1-2\alpha}+\sqrt{1+2\alpha}}2<\kappa.
 \end{equation}
-A zero limiting variance contributes zero by Cauchy--Schwarz. The strict gap is uniform on this compact range of $\alpha$ by strict concavity. Some signing does at least this poorly, proving the assertion of Theorem~\ref{thm:signed} that some $\E|X_{T,\epsilon}|$ is at most $\kappa-c_1(C)$. The absolute value test also separates the law in $W_2$.
-
-For clarity about constants, the compactness argument gives a fixed positive gap depending only on $C$ for all $s$ above some $s_0(C)$ on the matching event. Otherwise a diverging sequence of sizes and a converging subsequence of pair fractions contradict~\eqref{eq:walshlimit}. For smaller $s$ any equal-magnitude signing has at most $s_0(C)+1$ possible values. Intervals of sufficiently small common radius about that many points have total normal mass at most $1/2$ by the density bound. In every coupling at least half the mass travels at least that radius. This proves the remaining assertion of Theorem~\ref{thm:threshold}.\qed
+A zero limiting variance contributes zero by Cauchy--Schwarz. The strict gap is uniform on this compact range of $\alpha$ by strict concavity. Some signing does at least this poorly. For a gap depending only on $C$, note that on the matching event the gap is at least half the minimum over $[\alpha_C,1/2]$ for all $s$ above some $s_0(C)$. Otherwise a diverging sequence of sizes and a converging subsequence of pair fractions contradict~\eqref{eq:walshlimit}. This proves the assertion of Theorem~\ref{thm:signed} that some $\E|X_{T,\epsilon}|$ is at most $\kappa-c_1(C)$.\qed
 
 \subsection{A large absolute mean at positive density}\label{sec:density}
 Let $n=N=4^m$. Give row $(x,y)$ of the Walsh matrix the sign $(-1)^{x\cdot y}$, for $x,y\in\F_2^m$. This is a bent function~\cite{Ro}. Summing first over $y$ gives
@@ -545,6 +587,209 @@ If $k/n\to\lambda<1$ with $\lambda>0$, every fixed linear combination of a pair 
 Couple by a common ordering and a binomial count $K'$. Row orthogonality makes the squared $L^2$ change over columns exactly $|K'-k|/k=o_{\PP}(1)$.
 
 With $\phi,\Phi$ the normal density and distribution function and $t=a/\sqrt{1-a^2}$, differentiation gives $F'(a)=2\Phi(t)-1-2t\phi(t)>0$ for $0<a<1$, since $\int_0^t\phi(x)\,dx>t\phi(t)$. Continuity and $F(0)=\kappa$ prove Theorem~\ref{thm:signed}. The construction gives a lower bound on $\max_\epsilon\E|X_\epsilon|$ at positive density.\qed
+
+\section{Arrays whose pair products are nearly orthogonal}\label{sec:nearorth}
+The Walsh examples use pairs of rows with equal products. Here we assume instead that products of disjoint pairs of rows are nearly orthogonal. Let $h_1,\ldots,h_N$ be mutually orthogonal rows in $\{-1,1\}^n$, as in~\eqref{eq:setup}, and write $g_{ij}=h_ih_j$. The column count $n$ need not equal $N$. We consider the condition
+\begin{equation*}
+ |\langle g_{ij},g_{lr}\rangle|\le C_H/\sqrt N
+ \qquad\text{for disjoint pairs }\{i,j\},\{l,r\}\text{ of distinct labels,}
+ \tag{H}
+\end{equation*}
+with a fixed constant $C_H$. Products of two pairs that share exactly one label are orthogonal automatically, since $\langle g_{ij},g_{il}\rangle=\langle h_j,h_l\rangle$. Negating or permuting rows or columns preserves~\eqref{eq:H}. Walsh matrices violate it, since $h_xh_{x+u}=h_u$ for every $x$. Paley matrices of the first kind satisfy it (Corollary~\ref{cor:paley}).
+
+We prove Theorem~\ref{thm:nearorth}, stated in Section~\ref{sec:intro-nearorth}.
+Under~\eqref{eq:H} and for polynomial samples below $N^{1-\delta}$, the condition $s\to\infty$ is necessary and sufficient. The theorem uses no property of the array beyond~\eqref{eq:H}. Paley matrices of the first kind are the example we give. The proof replaces Lemma~\ref{lem:operator} by a bound on the product operator of each large subset of the sample, and then repeats Sections~\ref{sec:onescale} and~\ref{sec:arbitrary} with three changes.
+
+\subsection{A local bound for the product operator}\label{sec:local}
+For a set $T$ of labels let $M_T$ be the operator of Section~\ref{sec:products} with $T$ in place of $S$, and put
+\[
+ A_T=\tfrac12M_T=\sum_{e\subseteq T}g_e\otimes g_e^*,
+\]
+where $e=\{i,j\}$ runs over unordered pairs of distinct labels in $T$ and $g_e=g_{ij}$. Lemma~\ref{lem:operator} bounds $\|A_T\|$ by $16D$ for all $T\subseteq S$ at once. This is not $o(|T|)$ when $|T|$ is at most of order $D$. Under~\eqref{eq:H} we get $o(|T|)$ for every large $T$.
+
+\begin{lemma}[Local operator bound]\label{lem:local}
+Assume~\eqref{eq:H} and $k=o(N)$. Fix $\tau>0$ and put $m_0=\lceil2/\tau\rceil$. With probability tending to one,
+\begin{equation}\label{eq:local}
+ \|A_T\|\le\tau|T|\qquad\text{for every }T\subseteq S\text{ with }|T|\ge m_0 .
+\end{equation}
+The failure probability tends to zero uniformly in $n$ and over arrays satisfying~\eqref{eq:H} with the constant $C_H$.
+\end{lemma}
+
+The operator $A_T$ acts on functions of the column and has trace $|T|(|T|-1)/2$, so $\|A_T\|\ge|T|(|T|-1)/(2n)$. When $n$ is of order $N$, as for Paley matrices, the condition $k=o(N)$ is therefore needed already at $T=S$.
+
+\begin{proof}
+All operators here are real symmetric. So we may compute norms and top eigenvectors on real functions.
+
+\emph{Three facts.} For fixed $i$ the products $g_{ij}$, $j\ne i$, are orthonormal, since $h_i^2=1$. Bessel's inequality applied to $vh_i$ gives $\sum_{j\ne i}\langle v,g_{ij}\rangle^2\le\|v\|_2^2$. Summing over $i\in T$,
+\begin{equation}\label{eq:halfbound}
+ \|A_T\|\le|T|/2 .
+\end{equation}
+Next let $F$ be a set of $L$ distinct unordered pairs. The Gram matrix $(\langle g_e,g_f\rangle)_{e,f\in F}$ has unit diagonal and zero entries for pairs that meet in one label. Its other entries are at most $C_H/\sqrt N$ in absolute value. Its norm is at most its largest absolute row sum. The map $v\mapsto(\langle v,g_e\rangle)_{e\in F}$ is the adjoint of $c\mapsto\sum_ec_eg_e$, and the square of its norm is the norm of the Gram matrix. Hence for every $v$
+\begin{equation}\label{eq:gram}
+ \sum_{e\in F}\langle v,g_e\rangle^2\le\Big(1+\frac{(L-1)C_H}{\sqrt N}\Big)\|v\|_2^2 .
+\end{equation}
+With $F$ the pairs inside $T$ this gives $\|A_T\|\le1+C_H|T|^2/(2\sqrt N)$.
+
+\emph{Reduction to large sets.} Write $m=|T|$ and $\lambda=\|A_T\|$. Suppose $\lambda>\tau m$ and $m\ge m_0$. Then
+\[
+ \tau m/2\le\tau m-1<\lambda-1\le C_Hm^2/(2\sqrt N),
+\]
+so $m>m_1=\tau\sqrt N/C_H$. It suffices to show that with high probability no $T\subseteq S$ with $m_1<|T|\le k$ has $\|A_T\|>\tau|T|$. Below, $N$ is large in terms of $\tau$ and $C_H$, so $m$ is large. Fix such a set $T$ and a real unit vector $v$ with $A_Tv=\lambda v$.
+
+\emph{First description: a few labels locate the top eigenvector.} Let $r=\lceil m^{3/4}\rceil$ and $\pi_j=(r)_j/(m)_j$. This is the probability that $j$ given labels of $T$ lie in a uniform $r$-subset $B$ of $T$. Then $\E_BA_Bv=\pi_2A_Tv=\pi_2\lambda v$. Expand
+\[
+ \|A_Bv\|_2^2=\sum_{e,f\subseteq B}\langle v,g_e\rangle\langle v,g_f\rangle\langle g_e,g_f\rangle .
+\]
+Terms with $e=f$ contribute $\langle A_Bv,v\rangle$, and terms with $|e\cap f|=1$ vanish. The remaining terms have $|e\cup f|=4$. The same expansion of $\|A_Tv\|_2^2=\lambda^2$ shows that the terms with disjoint $e,f\subseteq T$ total $\lambda^2-\lambda$. Hence
+\[
+ \E_B\|A_Bv\|_2^2=\pi_2\lambda+\pi_4(\lambda^2-\lambda),\qquad
+ \E_B\|A_Bv-\pi_2\lambda v\|_2^2\le\pi_2\lambda+(\pi_4-\pi_2^2)\lambda^2\le\pi_2\lambda,
+\]
+because the ratios $(r-a)/(m-a)$ decrease in $a$, so $\pi_4\le\pi_2^2$. Fix $B$ with $\|A_Bv-\pi_2\lambda v\|_2\le(\pi_2\lambda)^{1/2}$.
+
+Let $P$ be the orthogonal projection onto the span of the eigenvectors of $A_B$ with eigenvalues at least $\pi_2\tau m/2$. It depends only on $B$ and $m$. Since $\lambda>\tau m$, we have $\pi_2\lambda-A_B\ge\pi_2\lambda/2$ on the range of $I-P$. As $P$ commutes with $A_B$,
+\[
+ (\pi_2\lambda/2)\|(I-P)v\|_2\le\|(I-P)(\pi_2\lambda v-A_Bv)\|_2\le(\pi_2\lambda)^{1/2}.
+\]
+As $r\ge2$, $\pi_2\ge r^2/(2m^2)\ge m^{-1/2}/2$. So $\pi_2\lambda\ge\tau m^{1/2}/2$ and $\|(I-P)v\|_2\le2\sqrt2\,\tau^{-1/2}m^{-1/4}$.
+
+The range of $P$ has small dimension. Its dimension is at most $\operatorname{tr}(A_B^2)/(\pi_2\tau m/2)^2$. By~\eqref{eq:H},
+\[
+ \operatorname{tr}(A_B^2)=\sum_{e,f\subseteq B}\langle g_e,g_f\rangle^2\le\frac{r^2}2+\frac{C_H^2r^4}{4N},
+\]
+and $\pi_2\tau m/2\ge\tau r^2/(4m)$. Using $r^2\ge m^{3/2}$ and $m\le k$,
+\[
+ \dim\operatorname{ran}P\le\frac{8m^2}{\tau^2r^2}+\frac{4C_H^2m^2}{\tau^2N}\le\eta_Nm,\qquad
+ \eta_N=\tau^{-2}\big(8m_1^{-1/2}+4C_H^2k/N\big)\to0 .
+\]
+Before sampling, fix for every $r$-subset $B$ of $[N]$ and every $m$ a $\tau/8$-net $\mathcal W(B,m)$ of the unit sphere of the range of $P$, with at most $(1+16/\tau)^{\eta_Nm}$ points. Put $u=Pv/\|Pv\|_2$. Then $\|v-u\|_2\le2\|(I-P)v\|_2\le\tau/8$ for large $N$. So some $w\in\mathcal W(B,m)$ has $\|v-w\|_2\le\tau/4$. By~\eqref{eq:halfbound},
+\[
+ \langle A_Tw,w\rangle\ge\lambda-2\|A_T\|\,\|v-w\|_2\ge\lambda-\tau m/4>\tau m/2 .
+\]
+So the pair $(B,w)$ gives a direction in which $T$ carries much product energy. This description does not record $T$.
+
+\emph{Second description: a few labels predict many others.} Fix $w$. Put $a_{ij}=\langle w,g_{ij}\rangle^2$ for distinct labels and $a_{ii}=0$. This matrix is symmetric, and its row sums are at most one by Bessel's inequality. Call a pair heavy if $a_{ij}>\eta=N^{-1/4}$. Applying~\eqref{eq:gram} to $L$ heavy pairs gives $L\eta<1+LC_H/\sqrt N$, so $L<2/\eta$ for large $N$. Applying~\eqref{eq:gram} again, the heavy pairs carry total weight at most $1+2C_HN^{-1/4}\le2$. Let $a'_{ij}$ be $a_{ij}$ with the heavy entries replaced by zero. The ordered weight $\sum_{i\ne j\in T}a_{ij}=2\langle A_Tw,w\rangle$ exceeds $\tau m$, so $\sum_{i,j\in T}a'_{ij}\ge\tau m-4\ge\tau m/2$. Every score $\sigma(j)=\sum_{i\in T}a'_{ij}$ is at most one. So the set $G$ of $j\in T$ with $\sigma(j)\ge\tau/4$ has $|G|\ge\tau m/4$.
+
+Retain each label of $T$ independently with probability $\theta=N^{-1/8}$, and call the retained set $U$. For $j\in G$ the retained score $\sum_{i\in U}a'_{ij}$ has mean at least $\theta\tau/4$. Its variance is at most $\theta\sum_ia_{ij}'^2\le\theta\eta$. By Chebyshev's inequality it falls below $\theta\tau/8$ with probability at most $64\eta/(\theta\tau^2)=64N^{-1/8}/\tau^2$. By Markov's inequality, the probability that more than half of $G$ fails tends to zero. Also $|U|$ has mean $\theta m\ge\theta m_1\to\infty$ and variance at most $\theta m$, so $|U|\le2\theta m$ with probability tending to one. Fix $U$ for which both events hold. Define
+\[
+ \Lambda(w,U)=\Big\{j\in[N]:\ \sum_{i\in U}a'_{ij}\ge\theta\tau/8\Big\}.
+\]
+This list depends only on $w$ and $U$, and it contains at least $|G|/2\ge\tau m/8$ labels of $T$. Since the row sums are at most one, $\sum_{j\in[N]}\sum_{i\in U}a'_{ij}\le|U|$. Hence $|\Lambda(w,U)|\le8|U|/(\theta\tau)\le16m/\tau$.
+
+\emph{Counting.} If~\eqref{eq:local} fails, some $T$ with $m_1<|T|\le k$ yields a description $(m,B,w,U)$ as above whose list contains at least $\tau m/8$ sampled labels. The descriptions range over all $r$-subsets $B$ of $[N]$, all $w\in\mathcal W(B,m)$ and all $U\subseteq[N]$ of size at most $2\theta m$. They are fixed before sampling. At size $m$ their number is at most
+\[
+ N^r(1+16/\tau)^{\eta_Nm}(2\theta m+1)N^{2\theta m}\le e^{\eps_Nm}.
+\]
+Here $\eps_N\to0$ depends only on $\tau$, $C_H$, $N$ and $k/N$, since $r\log N\le2m^{3/4}\log N$, $m_1^{-1/4}\log N\to0$ and $\theta\log N\to0$. Fix one list of at most $16m/\tau$ labels and put $t=\lceil\tau m/8\rceil$. Take a union over its subsets of size $t$, and bound the inclusion probabilities by $(k)_t/(N)_t\le(k/N)^t$. This gives
+\[
+ \PP\{|\Lambda\cap S|\ge\tau m/8\}\le2^{16m/\tau}e^{-\tau m\ell/8}.
+\]
+Summing over descriptions and over $m>m_1$ gives at most
+\[
+ \sum_{m\ge1}\exp\{-m(\tau\ell/8-16\tau^{-1}\log2-\eps_N)\}=o(1),
+\]
+since $\ell=\log(N/k)\to\infty$. The bound depends only on $\tau$, $C_H$, $N$ and $k$. Sets with $m_0\le|T|\le m_1$ were excluded deterministically.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:nearorth}}\label{sec:nearorthproof}
+\begin{lemma}[A block and its prefix under~\eqref{eq:H}]\label{lem:blockH}
+Assume~\eqref{eq:H}. Fix $0<\delta<1$ and let $k\le N^{1-\delta}$. Then Lemma~\ref{lem:block} holds with its hypothesis $D=o(m)$ replaced by $m\to\infty$. That is, for $m\to\infty$ with $m\le k$, and for $B$, $P$ and $C_0$ as in Lemma~\ref{lem:block}, the conclusion~\eqref{eq:block} holds on good samples, and the squares $B^2$ are uniformly integrable.
+\end{lemma}
+
+\begin{proof}
+By Lemmas~\ref{lem:local} and~\ref{lem:diag}, good samples may also be required to satisfy~\eqref{eq:local} for every rational $\tau>0$. Take $T\subseteq S$ with $|T|\le C_0m$. If $|T|\ge m_0(\tau)$, then $\|M_T\|=2\|A_T\|\le2\tau C_0m$. Otherwise $\|M_T\|\le|T|<m_0(\tau)$ by~\eqref{eq:halfbound}. Since $\tau$ is arbitrary,
+\begin{equation}\label{eq:Mo}
+ \sup\{\|M_T\|:\ T\subseteq S,\ |T|\le C_0m\}=o(m)\quad\text{on good samples}.
+\end{equation}
+The proof of Lemma~\ref{lem:block} uses the hypothesis $D=o(m)$ in exactly three steps. We repeat its argument in order and give the replacement in each of them.
+
+\emph{(a) Information in the predictor.} The labels $F$, the predictor $Y$ and the coin event are as before. At most $J=(2C_0+1)pm$ labels need describing. In the original count, the bound $\log(N/m)\le2\ell$ came from $m\ge D\ge\mu$. Instead, use $\ell=\log(N/k)\ge\delta\log N$. Since $j\log(eN/j)$ increases for $j\le N$, an unordered set of $j\le J$ labels costs at most $J(1+\ell/\delta)$ in log cardinality. The predictors therefore have a predetermined $L^2$ net of accuracy $\rho$ whose log size is at most
+\[
+ C_2pm\ell+C_{p,t,u,C_0,\rho}m,\qquad C_2=(2C_0+1)/\delta .
+\]
+The membership flags, the coefficient net and the Lipschitz bound are unchanged.
+
+\emph{(b) Lists.} Lemma~\ref{lem:lists}(i) applies to the lists of the $\lceil Am\rceil$ largest correlations exactly as before. It applies with any fixed $C_3>C_2$, which now depends on $C_0$ and $\delta$ but not on $p$, $A$ or $\rho$. One event covers all $m\ge1$, since the failure sum is
+\[
+ \sum_{m\ge1}\exp\{-m[(C_3-C_2)p\ell-C_{p,t,u,C_0,\rho,A}]\}=o(1).
+\]
+This replaces the sum from $\lceil D\rceil$. The bound $|J_0|\le C_3pm$ and~\eqref{eq:netcorr} follow as before.
+
+\emph{(c) Products.} Let $T$ be the combined support of $B$ and $P$, so $|T|\le C_0m$. For $|v|\le1$, test $M_T$ on $v$ and on $vh_l$ for each $l\in T$. This gives
+\[
+ \sum_{i\ne j\in T}|\langle vh_i,h_j\rangle|^2\le\|M_T\|,\qquad
+ \sum_{i\ne j\in T}\|\Pi_T(vh_ih_j)\|_2^2\le|T|\,\|M_T\| .
+\]
+By~\eqref{eq:Mo} the second sum is $o(m^2)$. This is~\eqref{eq:prodcond}, so Lemma~\ref{lem:expansion} applies. The first sum replaces $D$ in the off-diagonal estimate after~\eqref{eq:netcorr}. That term now has mean square at most
+\[
+ \frac{1-p}p\max_{i\notin F}|x_i|^2\,\|M_T\|=O_{p,t,u,C_0}(\|M_T\|/m)=o(1).
+\]
+The rest of the proof is unchanged. This includes~\eqref{eq:omitted} and the order of limits $N\to\infty$, $\rho\downarrow0$, $A\to\infty$, $p\downarrow0$. Lemma~\ref{lem:diag} covers the rational values of $\tau$ together with the other requirements.
+\end{proof}
+
+\sub{Sufficiency}
+We follow Section~\ref{sec:arbitrary} with three changes.
+
+\emph{(i) Blocks.} Use Section~\ref{sec:boundary} with $d=s$, padding with zeros up to $k$ entries. Every coefficient is at most $s^{-1/2}$, so $w_0^2=s\max_{X_0}a^2\le1$. The inequality $w_j^2\le2\|X_{j-1}\|_2^2$ then gives $\sum_jw_j^2\le3$. There are at most $2+\log_2k\le2+\ell/(\delta\log2)$ blocks, which is $O_\delta(1+\ell)$. These are the hypotheses of Lemma~\ref{lem:boundary}. With $d=\lceil D\rceil$ in Section~\ref{sec:arbitrary} we had $w_0^2=o(1)$. Here the first block may carry a fixed share of the energy, and~(iii) covers it.
+
+\emph{(ii) Approximants.} To encode $D_i$, choose fewer than $2m_i$ labels, flag those in block $i$ and take a Euclidean net of accuracy $e^{-2\ell}$ for the coefficients. In Section~\ref{sec:arbitrary} the cost $O(m_i\ell)$ came from $m_i\ge\mu$. Here the labels cost at most $2m_i(1+\ell/\delta)$, as in~(a) above. The net costs at most $2m_i\log(1+2e^{2\ell})\le2m_i(2\ell+2)$. For $\ell\ge1$ the total is at most $B m_i\ell$, with $B$ depending only on $\delta$. Lipschitz continuity gives error $O_t(e^{-2\ell})$, and~\eqref{eq:weights} holds for the $O((1+\ell)^2)$ pairs of block sizes. Lemma~\ref{lem:boundary} applies, with constants depending on $t$ and $\delta$. The constant part of $g$ is treated as in Section~\ref{sec:arbitrary}.
+
+\emph{(iii) Runs.} Claim~\eqref{eq:run} now holds along every sequence of runs, not only along those whose starting indices tend to infinity. Indeed, if $j$ starts the run, Lemma~\ref{lem:blockH} applies with $m=\min(m_j,k)\ge s\to\infty$. The bounds on $Y=B'/b$, on the prefix and on the combined size $(2^W+1)m$ are as in Section~\ref{sec:arbitrary}. So are the two cases $b\to b_*>0$ and $b\to0$. As there, the remainder errors divided by $b^2$ are bounded by $C_t$. Given a tolerance, for large $N$ they are below it for every run. Otherwise a sequence of runs would contradict~\eqref{eq:run}. Since $\sum_{\rm runs}b^2=\sum_jw_j^2\le3$, the total remainder error is $o(1)$. No initial blocks need to be discarded.
+
+The telescoping identity, the average over offsets and the limit $W\to\infty$ then give~\eqref{eq:main} as in Section~\ref{sec:arbitrary}. The requirements on good samples hold with probabilities that depend on the array only through $C_H$. So Lemma~\ref{lem:diag} rules out a violating sequence of arrays satisfying~\eqref{eq:H}, samples and weights. The remark after Theorem~\ref{thm:threshold} gives the Kolmogorov form.
+
+\sub{Necessity}
+Take any $s$ sampled labels with equal weights $s^{-1/2}$. The sum takes at most $s+1$ values. So~\eqref{eq:atoms} gives both lower bounds, for every array and every sample. This proves Theorem~\ref{thm:nearorth}.\qed
+
+\subsection{Paley matrices}\label{sec:paley}
+Let $q\equiv3\bmod4$ be a prime power and $\chi$ the quadratic character of $\F_q$, with $\chi(0)=0$. Then $\chi(-1)=-1$. Paley's construction of the first kind~\cite{Pa} gives a Hadamard matrix of order $N=q+1$. We use the following form. Index rows and columns by $\F_q\cup\{\infty\}$. For $x\in\F_q$ put
+\[
+ h_x(y)=\chi(x-y)\ \ (y\in\F_q,\ y\ne x),\qquad h_x(x)=1,\qquad h_x(\infty)=-1,
+\]
+and let $h_\infty$ be the constant row $1$.
+
+\begin{corollary}[Paley matrices of the first kind]\label{cor:paley}
+These rows are mutually orthogonal and satisfy~\eqref{eq:H} with $C_H=6$. Hence Theorem~\ref{thm:nearorth} holds for them along the prime powers $q\equiv3\bmod4$. It also holds for every matrix obtained from them by permuting and negating rows and columns.
+\end{corollary}
+
+\begin{proof}
+The matrix is $I+Q$, where $Q$ has zero diagonal, $Q_{xy}=\chi(x-y)$ for distinct $x,y\in\F_q$, $Q_{x\infty}=-1$ and $Q_{\infty y}=1$. It is skew symmetric, since $\chi(-1)=-1$. For distinct $x,x'\in\F_q$, the term $y=x$ vanishes, and substituting $y=x+(x'-x)/(1-z)$ for the other terms gives $\sum_{y\in\F_q}\chi((y-x)(y-x'))=\sum_{z\ne1}\chi(z)=-1$. The column $\infty$ adds $1$, so these rows of $Q$ are orthogonal. Row $x$ of $Q$ is orthogonal to row $\infty$, since $\sum_{y\ne x}\chi(x-y)=0$. Every row of $Q$ has $q$ nonzero entries. Thus $QQ\Tr=qI$, and $(I+Q)(I+Q)\Tr=I+Q+Q\Tr+QQ\Tr=(q+1)I$.
+
+For~\eqref{eq:H}, take four distinct finite labels $x_1,\ldots,x_4$. Off the columns $x_1,\ldots,x_4,\infty$, the product of the four rows is $\chi(f(y))$ with $f(y)=\prod_i(y-x_i)$. This is a monic quartic with four distinct roots, so it is not a constant times a square. Weil's bound~\cite[Theorem~5.41]{LN} states the following. Let $\psi$ be a multiplicative character of order $m>1$ and let $f$ be a polynomial that is not of the form $cg^m$, with $d$ distinct roots in a splitting field. Then $|\sum_{y\in\F_q}\psi(f(y))|\le(d-1)\sqrt q$. Here this gives at most $3\sqrt q$. The five exceptional columns change the column sum by at most $5$. With the row $\infty$ and three finite labels, the product is $-\chi(g(y))$ for a monic cubic $g$ with distinct roots. This gives at most $2\sqrt q+4$. Divide by $N$. Every two disjoint pairs then satisfy $|\langle g_e,g_f\rangle|\le(3\sqrt q+5)/(q+1)$, and
+\[
+ \frac{3\sqrt q+5}{\sqrt{q+1}}<3+\frac5{\sqrt{q+1}}\le\frac{11}2<6 .
+\]
+Negating rows changes only the signs of these inner products. Negating or permuting columns leaves them unchanged. Permuting rows relabels them, and the uniform sample does not see labels.
+\end{proof}
+
+\sub{Comparison with Walsh matrices}
+Take $k=\lfloor N^{4/5}\rfloor$. Then $\mu\sim N^{3/5}$ and $D\sim N^{3/5}$. Along the Walsh orders $N=2^m$, Theorem~\ref{thm:threshold} needs $s/N^{3/5}\to\infty$. Every $s\le D$ fails with high probability, for example $s=\lceil\log N\rceil$. Along the Paley orders $N=q+1$ with $q\equiv3\bmod4$, Corollary~\ref{cor:paley} with $\delta=1/5$ allows $s=\lceil\log N\rceil$. So one may choose $\lceil\log N\rceil$ rows from the sample, sign them arbitrarily, and the sum stays nearly normal. This compares two families, each along its own orders. The difference lies in the products of pairs. In a Walsh matrix many pairs have the same product. In a Paley matrix of the first kind, products of disjoint pairs are nearly orthogonal.
+
+\sub{Paley matrices of the second kind}
+Condition~\eqref{eq:H} cannot be dropped, even for Paley matrices. Let $q\equiv1\bmod4$ be a prime power, so that $\chi(-1)=1$. Let $Q$ be the symmetric matrix indexed by $\F_q\cup\{\infty\}$ with zero diagonal, $Q_{xy}=\chi(x-y)$ for distinct $x,y\in\F_q$, and $Q_{x\infty}=Q_{\infty x}=1$. The computation above gives $Q^2=qI$. Paley's construction of the second kind~\cite{Pa} gives the Hadamard matrix
+\[
+ H_{\rm II}=\begin{pmatrix}Q+I&Q-I\\ Q-I&-Q-I\end{pmatrix}
+\]
+of order $N=2(q+1)$. Indeed $(Q+I)^2+(Q-I)^2=2(q+1)I$, and the off-diagonal block is $(Q+I)(Q-I)-(Q-I)(Q+I)=0$. For a label $z$ of $Q$, let $h_z^+$ and $h_z^-$ be the rows of $H_{\rm II}$ with label $z$ in the upper and lower halves. Then
+\[
+ h_z^++h_z^-=(2Q_z,\,-2e_z),\qquad h_z^+h_z^-=(\ones-2e_z,\,-\ones+2e_z),
+\]
+where $Q_z$ is row $z$ of $Q$ and $e_z$ is the unit row. So the matched products have mutual inner products $1-8/N$, and~\eqref{eq:H} fails. The sum of a matched pair vanishes on the second half of the columns, except in column $z$.
+
+\begin{proposition}\label{prop:typeII}
+Let $q\equiv1\bmod4$ run through the prime powers, and let $N=2(q+1)$. Take the rows of $H_{\rm II}$, or of any matrix obtained from it by permuting and negating rows and columns. Suppose $k/\sqrt N\to\infty$ and $k=o(N)$. Then with probability tending to one, the following holds for every even $s$ with $2\le s\le k^2/(4N)$. Some $a\in\mathcal A_s(S)$ with exactly $s$ nonzero coefficients $\pm1/\sqrt s$ has $X_a=0$ on at least a fraction $1/2-s/(2N)$ of the columns. Its Kolmogorov distance from $\Phi$ is at least $1/4-s/(4N)$. In particular~\eqref{eq:main} fails for $s=2\lfloor k^2/(8N)\rfloor$, although this $s$ tends to infinity.
+\end{proposition}
+
+\begin{proof}
+Let $L$ count the matched pairs $\{h_z^+,h_z^-\}$ contained in $S$. The $N/2$ matched pairs are disjoint, and each lies in $S$ with probability $(k)_2/(N)_2$. So $\E L=k(k-1)/(2(N-1))\ge k^2/(4N)$ for $k\ge2$. Two disjoint pairs both lie in $S$ with probability $(k)_4/(N)_4\le((k)_2/(N)_2)^2$. So the covariances are nonpositive and $\operatorname{Var}L\le\E L$. Since $\E L\to\infty$, Chebyshev's inequality gives $L\ge\E L/2\ge k^2/(8N)$ with probability tending to one.
+
+On this event let $s\le k^2/(4N)$ be even and $l=s/2\le L$. Take $l$ matched pairs in $S$ and put the coefficient $1/\sqrt s$ on all $2l$ rows. Then $X_a$ vanishes in the second-half columns whose labels are not among the $l$ chosen labels. These columns form a fraction $1/2-l/N$ of all columns. A distribution function with an atom of mass $\alpha$ has Kolmogorov distance at least $\alpha/2$ from $\Phi$. The coefficient signs absorb row negations. Column negations preserve zeros, and permutations only relabel. Since $s/N\to0$, the remark after Theorem~\ref{thm:threshold} shows that~\eqref{eq:main} fails.
+\end{proof}
+
+Theorem~\ref{thm:threshold} still applies to these matrices, so $s/D\to\infty$ suffices. When $k\ge\sqrt{N\log N}$, $D$ is of order $\mu=k^2/N$. In that range, $s/\mu\to\infty$ suffices for Paley matrices of the second kind, and every even $s\le\mu/4$ fails, by Proposition~\ref{prop:typeII}. The two kinds of Paley matrices therefore behave differently at $k=\lfloor N^{4/5}\rfloor$. There every even $s\le k^2/(4N)$, a range of order $N^{3/5}$, fails for the second kind, while for the first kind $s\to\infty$ suffices.
+
+\sub{Earlier work on short character sums}
+For a finite label $x$ the row $h_x$ takes the value $\chi(x-y)$ at the column $y$, except at the diagonal and the border. So a sum of the rows with labels in a set $I$ agrees, outside $|I|+1$ columns, with the character sum $\sum_{x\in I}\chi(x-y)$ over a translate of $I$ by a uniform point. Davenport and Erdős~\cite{DE} treated the Legendre symbol modulo a prime $q$ and intervals $I$ of length $H$. They proved that these sums, divided by $\sqrt H$, are asymptotically normal when $H\to\infty$ and $\log H=o(\log q)$. Perret-Gentil~\cite[Theorem~2.14 and Proposition~7.5]{PG} proved the same limit for arbitrary sets $I\subseteq\F_q$ with $|I|\to\infty$ and $\log|I|=o(\log q)$. His theorem applies to a class of trace functions that includes multiplicative characters, and~\cite[Theorem~2.16]{PG} adds a rate. These results cover equal weights on deterministic sets of shifts of size $q^{o(1)}$. Both proofs use moments and Weil's bound. In a $d$th moment of a unit sum on $m$ shifts, the terms in which some shift occurs an odd number of times total at most $O_d(m^{d/2}/\sqrt q)$. This bound controls every fixed moment only when $m=q^{o(1)}$. Harper~\cite[Theorem~1]{Ha} showed that for the Legendre symbol and intervals of length $q/(\log q)^A$, with $A>0$ fixed, the normalized sums do not converge to the normal law along a sequence of primes. So in the nearly linear range a deterministic choice of shifts can defeat normality. These results leave open what happens for deterministic sets of polynomial size $q^\beta$ with $\beta<1$. Corollary~\ref{cor:paley} concerns random samples of polynomial size up to $N^{1-\delta}$. The weights are chosen after sampling and are restricted only by $s\to\infty$. For equal weights on a sample of size $N^{o(1)}$, it is a special case of Perret-Gentil's theorem.
 
 \section{Random cyclic frequencies}\label{sec:cyclic}
 We now return to Theorem~\ref{thm:cyclic} and fix $\gamma$ for the rest of the proof. A square wave proves the upper bound. For the lower bound we need three properties of a typical sample: linear relations on bounded lists, clusters formed by a few shifts, and products on long lists.
@@ -841,8 +1086,14 @@ No rate is proved in Theorems~\ref{thm:threshold} and~\ref{thm:signed}. How quic
 \sub{Other arrays at positive density}
 At fixed positive density the bent signing of Section~\ref{sec:density} gives only a lower bound on the maximum, and only for Walsh matrices of order $4^m$. Does the maximum stay above $\kappa$ at positive density for Paley matrices, or for generic orthogonal arrays?
 
-\sub{Arrays with a weaker threshold}
-The threshold in Theorem~\ref{thm:threshold} is necessary for Walsh matrices. Which arrays, for example Paley matrices, allow a smaller spread parameter than $D$? A large product operator detects correlation among products. The Walsh construction also uses exact equalities between them. It would be useful to distinguish these effects.
+\sub{Nearly linear samples}
+Lemma~\ref{lem:local} needs only $k=o(N)$, and its trace bound shows that this condition is necessary when $n$ is of order $N$. The proof of Theorem~\ref{thm:nearorth} stops earlier, at the cost of naming labels. Take $k=\lfloor N/\log N\rfloor$ and a block of size $m=\lfloor\sqrt N\rfloor$. Naming $pm$ labels then costs about $(pm\log N)/2$ in log cardinality, while Lemma~\ref{lem:lists}(i) pays only about $pm\ell\approx pm\log\log N$. For arrays satisfying~\eqref{eq:H}, does $s\to\infty$ suffice whenever $k=o(N)$?
+
+\sub{Paley matrices of the second kind}
+For these matrices, Theorem~\ref{thm:threshold} gives sufficiency when $s/D\to\infty$. Proposition~\ref{prop:typeII} gives failure for every even $s\le k^2/(4N)$ when $k/\sqrt N\to\infty$. The two bounds meet in order only when $k\ge\sqrt{N\log N}$. What is the threshold for $N^{1/2-o(1)}\le k\le\sqrt{N\log N}$, where $D$ grows but a typical sample holds few matched pairs?
+
+\sub{Weaker product conditions}
+Does Theorem~\ref{thm:nearorth} hold when $C_H/\sqrt N$ in~\eqref{eq:H} is replaced by a quantity that tends to zero more slowly, or when~\eqref{eq:H} holds only for most pairs? The Walsh matrices and the Paley matrices of the second kind both contain a matching of pairs with equal or nearly equal products. Which other arrays satisfy~\eqref{eq:H}?
 
 \sub{The constant in Theorem~\ref{thm:cyclic}}
 In Theorem~\ref{thm:cyclic} the square wave supplies the upper bound. Is it asymptotically optimal as $\gamma$ decreases after the large-order limit? The proof of the lower bound loses constants in the tail estimate and in the final choice of cut. Even the existence of a limiting minimum for each fixed $\gamma$ is a separate question.
@@ -868,6 +1119,7 @@ AI assisted the derivations, numerical checks, the literature search and the exp
 \bibitem{Bou} J.~Bourgain, Bounded orthogonal systems and the $\Lambda(p)$-set problem, \emph{Acta Math.} \textbf{162} (1989), 227--245. \href{https://doi.org/10.1007/BF02392838}{doi:10.1007/BF02392838}.
 \bibitem{Br} F.~Barthe, On a reverse form of the Brascamp--Lieb inequality, \emph{Invent. Math.} \textbf{134} (1998), 335--361. \href{https://arxiv.org/abs/math/9705210}{arXiv:math/9705210}.
 \bibitem{BS} T.~A. Brown and J.~H. Spencer, Minimization of $\pm1$ matrices under line shifts, \emph{Colloq. Math.} \textbf{23} (1971), 165--171. \href{https://doi.org/10.4064/cm-23-1-165-171}{doi:10.4064/cm-23-1-165-171}.
+\bibitem{DE} H.~Davenport and P.~Erdős, The distribution of quadratic and higher residues, \emph{Publ. Math. Debrecen} \textbf{2} (1952), 252--265. \href{https://doi.org/10.5486/PMD.1952.2.3-4.18}{doi:10.5486/PMD.1952.2.3-4.18}.
 \bibitem{DGJSV} I.~Diakonikolas, P.~Gopalan, R.~Jaiswal, R.~A. Servedio and E.~Viola, Bounded independence fools halfspaces, \emph{SIAM J. Comput.} \textbf{39} (2010), 3441--3462. \href{https://doi.org/10.1137/100783030}{doi:10.1137/100783030}.
 \bibitem{Fo} J.~Forster, A linear lower bound on the unbounded error probabilistic communication complexity, \emph{J. Comput. System Sci.} \textbf{65} (2002), 612--625. \href{https://www.sciencedirect.com/science/article/pii/S0022000002000193}{Journal article}.
 \bibitem{FS} P.~C. Fishburn and N.~J.~A. Sloane, The solution to Berlekamp's switching game, \emph{Discrete Math.} \textbf{74} (1989), 263--290. \href{https://doi.org/10.1016/0012-365X(89)90141-6}{doi:10.1016/0012-365X(89)90141-6}.
@@ -875,15 +1127,19 @@ AI assisted the derivations, numerical checks, the literature search and the exp
 \bibitem{GMPT} O.~Guédon, S.~Mendelson, A.~Pajor and N.~Tomczak-Jaegermann, Majorizing measures and proportional subsets of bounded orthonormal systems, \emph{Rev. Mat. Iberoam.} \textbf{24} (2008), 1075--1095. \href{https://ems.press/content/serial-article-files/38266?nt=1}{Journal text}.
 \bibitem{GN} D.~Gross and V.~Nesme, Note on sampling without replacing from a finite collection of matrices, \href{https://arxiv.org/abs/1001.2738v2}{arXiv:1001.2738v2} (2010).
 \bibitem{Go} G.~H. Gonnet, Expected length of the longest probe sequence in hash code searching, \emph{J. ACM} \textbf{28} (1981), 289--304. \href{https://doi.org/10.1145/322248.322254}{doi:10.1145/322248.322254}.
+\bibitem{Ha} A.~J. Harper, A note on character sums over short moving intervals, \emph{J. Inst. Math. Jussieu} \textbf{24} (2025), 1395--1427. \href{https://doi.org/10.1017/S1474748025000039}{doi:10.1017/S1474748025000039}; \href{https://arxiv.org/abs/2203.09448}{arXiv:2203.09448}.
 \bibitem{Ho} W.~Hoeffding, Probability inequalities for sums of bounded random variables, \emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13--30.
 \bibitem{K1} J.~Kline, Partial Hadamard matrices with deficit near $n^{2/3}$, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25221567}{doi:10.5281/zenodo.25221567}.
 \bibitem{K2} J.~Kline, Which deficits occur for maximal partial Hadamard matrices?, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25263931}{doi:10.5281/zenodo.25263931}.
 \bibitem{K3} J.~Kline, Prescribing the size of maximal partial Hadamard matrices, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25257488}{doi:10.5281/zenodo.25257488}.
 \bibitem{Lev} S.~V. Levizov, Lacunary Walsh series, \emph{Math. Notes} \textbf{51}, no.~3 (1992), 265--273; Russian original in \emph{Mat. Zametki} \textbf{51}, no.~3 (1992), 63--74. \href{https://doi.org/10.1007/BF01206390}{doi:10.1007/BF01206390}.
+\bibitem{LN} R.~Lidl and H.~Niederreiter, \emph{Finite Fields}, 2nd ed., Encyclopedia Math. Appl.~20, Cambridge University Press, 1997. \href{https://doi.org/10.1017/CBO9780511525926}{doi:10.1017/CBO9780511525926}.
 \bibitem{Li} J.~W. Lindeberg, Eine neue Herleitung des Exponentialgesetzes in der Wahrscheinlichkeitsrechnung, \emph{Math. Z.} \textbf{15} (1922), 211--225.
 \bibitem{Mc} C.~McDiarmid, On the method of bounded differences, in \emph{Surveys in Combinatorics, 1989}, 148--188.
 \bibitem{Mo} G.~W. Morgenthaler, A central limit theorem for uniformly bounded orthonormal systems, \emph{Trans. Amer. Math. Soc.} \textbf{79} (1955), 281--311. \href{https://doi.org/10.1090/S0002-9947-1955-0070876-6}{doi:10.1090/S0002-9947-1955-0070876-6}.
 \bibitem{Or} W.~P. Orrick, Switching operations for Hadamard matrices, \emph{SIAM J. Discrete Math.} \textbf{22} (2008), 31--50. \href{https://doi.org/10.1137/050641727}{doi:10.1137/050641727}.
+\bibitem{Pa} R.~E.~A.~C. Paley, On orthogonal matrices, \emph{Journal of Mathematics and Physics} \textbf{12} (1933), 311--320. \href{https://doi.org/10.1002/sapm1933121311}{doi:10.1002/sapm1933121311}.
+\bibitem{PG} C.~Perret-Gentil, Gaussian distribution of short sums of trace functions over finite fields, \emph{Math. Proc. Cambridge Philos. Soc.} \textbf{163} (2017), 385--422. \href{https://doi.org/10.1017/S0305004117000020}{doi:10.1017/S0305004117000020}; \href{https://arxiv.org/abs/1609.09334}{arXiv:1609.09334}.
 \bibitem{Ro} O.~S. Rothaus, On ``bent'' functions, \emph{J. Combin. Theory Ser.~A} \textbf{20} (1976), 300--305. \href{https://doi.org/10.1016/0097-3165(76)90024-8}{doi:10.1016/0097-3165(76)90024-8}.
 \bibitem{RS} M.~Raab and A.~Steger, ``Balls into bins''---a simple and tight analysis, in \emph{RANDOM 1998}, Lecture Notes in Comput. Sci.~1518, 159--170.
 \bibitem{St} C.~Stein, A bound for the error in the normal approximation to the distribution of a sum of dependent random variables, in \emph{Proc. Sixth Berkeley Symp. Math. Statist. Probab.}, vol.~2 (1972), 583--602.
