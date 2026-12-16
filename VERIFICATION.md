@@ -8,7 +8,7 @@ The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 
 
 ## Lean formalization
 
-`make lean` builds `lean/` (Lean 4 v4.36.0, Mathlib v4.36.0 at revision fc4f59e5 as pinned in `lean/lake-manifest.json`) and prints the axioms of each pinned theorem. On the `lean` branch, GitHub Actions run 49906480734 (commit 859f0bd) built it with no placeholders; every pinned theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. The run on `main` after the merge is recorded below when it exists. The statement-fidelity audit is [audit/reports/lean-statement-fidelity.md](audit/reports/lean-statement-fidelity.md) and the prose check is [audit/lean-prose-check.md](audit/lean-prose-check.md).
+`make lean` builds `lean/` (Lean 4 v4.36.0, Mathlib v4.36.0 at revision fc4f59e5 as pinned in `lean/lake-manifest.json`) and prints the axioms of each pinned theorem. On the `lean` branch, GitHub Actions run 49906480734 (commit 859f0bd) built it with no placeholders; every pinned theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. On `main`, GitHub Actions run 49920968149 (commit 7585bc0, 16 December 2026) built it with the same result: no placeholders, and all 23 pinned theorems depend only on `propext`, `Classical.choice` and `Quot.sound`. The statement-fidelity audit is [audit/reports/lean-statement-fidelity.md](audit/reports/lean-statement-fidelity.md) and the prose check is [audit/lean-prose-check.md](audit/lean-prose-check.md).
 
 ## Candidate record
 
