@@ -1,6 +1,6 @@
 # Release plan
 
-Paper: *When are weighted sums of random Hadamard rows Gaussian?* (title chosen by the author 16 December 2026, "for now"). Slug: `gaussian-threshold-random-hadamard-rows` (chosen by the author 16 December 2026). Version 1.0.0. License GPL-3.0-only. Sequence based on the author's standard prose-first release prompt.
+Paper: *Uniform Gaussian approximation for weighted sums of random Hadamard rows* (title approved by the author later on 16 December 2026, replacing *When are weighted sums of random Hadamard rows Gaussian?*, chosen earlier that day "for now"). Slug: `gaussian-threshold-random-hadamard-rows` (chosen by the author 16 December 2026). Version 1.0.0. License GPL-3.0-only. Sequence based on the author's standard prose-first release prompt.
 
 ## Ownership
 

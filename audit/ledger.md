@@ -94,3 +94,7 @@ The drafting agent's comparison, [gaposhkin-priority-2026-12-16.md](reports/gapo
 Morgenthaler (1955), supplied by the author, was then read and his Theorem II cited directly in place of the credit through Gaposhkin's survey; a second cold check found no error (see the second section of [gaposhkin-credit-check.md](reports/gaposhkin-credit-check.md)).
 
 Levizov (1992), found by the drafting agent's follow-up search ([note](reports/gaposhkin-walsh-extensions-2026-12-16.md)) and read by the coordinator in the Russian original, is now credited in Sections 1 and 6.1 and the README; a third cold check found two gaps and two documentation points, all fixed (see the third section of [gaposhkin-credit-check.md](reports/gaposhkin-credit-check.md)). Gaposhkin (1971), Part II, was read and recorded in the P1 log. No theorem or proof changed.
+
+### New title, abstract and introduction (16 December 2026, later)
+
+The author approved the title *Uniform Gaussian approximation for weighted sums of random Hadamard rows* and a new abstract ([record](approved-prose-2026-12-16.md)). The paper's abstract, the first three paragraphs of its Introduction, a remark after Theorem 1 (equivalence of $W_2$ and distribution-function convergence for these sums) and the README introduction were updated. A cold check ([retitle-claims-check.md](reports/retitle-claims-check.md)) found no mathematical error; three gaps and the documentation points were fixed. No theorem or proof changed.

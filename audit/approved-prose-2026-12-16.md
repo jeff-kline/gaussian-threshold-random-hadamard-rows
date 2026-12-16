@@ -50,3 +50,11 @@ Both proofs keep a small random part of a sum and use it to predict the characte
 - Gale–Berlekamp link: Brown–Spencer DOI 10.4064/cm-23-1-165-171 verified on Crossref 2026-12-16.
 - Bobkov citation: the paper cites [Bo] Theorems 1.1–1.2; confirm "under conditions on the system" matches (centering, third-moment bound, law of large numbers for squares).
 - Priority: full texts of Bobkov–Chistyakov–Götze, Banica, Bazarova–Berkes–Raseta compared in §1.5 by the drafting agent; independent P1 pass pending.
+
+## Revision approved 16 December 2026 (later): title and abstract
+
+After the Gaposhkin, Morgenthaler and Levizov comparisons the author asked for a fresh framing. Two fresh Opus agents drafted proposals from a results-and-context packet without the current text (`reviews/partial-trilogy-2026-12-15/framing-2026-12-16/`); the author then iterated with the drafting agent and the release agent.
+
+- Title approved: *Uniform Gaussian approximation for weighted sums of random Hadamard rows* (no question in the title).
+- Abstract approved verbatim as in `paper/main.tex` and the README introduction: no formula for $D$, no game, history in the first paragraph (Morgenthaler, Gaposhkin), distribution-function (Kolmogorov) form of the conclusion, the $k\sim\sqrt N$ example, the common-product mechanism, signed sums and the cyclic result. Review status, positive-density exception and detailed credit left to the introduction and README.
+- The Kolmogorov form needs the remark after Theorem 1 (equivalence with $W_2$ for second-moment-one laws), added the same day.

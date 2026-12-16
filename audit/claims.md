@@ -62,7 +62,7 @@ No sentence found that presents someone else's step as the author's.
 
 ## 5. Title, author, date, version, license: PASS
 
-- Title "When are weighted sums of random Hadamard rows Gaussian?" is identical in main.tex (\title, pdftitle, left header), README H1, CITATION.cff and ADMISSION.md.
+- (Superseded later on 16 December 2026: the title is now "Uniform Gaussian approximation for weighted sums of random Hadamard rows"; the new title, abstract and introduction had their own cold check, recorded in the ledger.) Title "When are weighted sums of random Hadamard rows Gaussian?" was identical in main.tex (\title, pdftitle, left header), README H1, CITATION.cff and ADMISSION.md.
 - Author "Jeffery Kline" in all four. Date: paper "December 16, 2026", README and ADMISSION 16 December 2026 (format differs only). Version 1.0.0 in README, CITATION.cff, CORRECTIONS.md.
 - License: CITATION.cff and README say GPL-3.0-only; LICENSE begins "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007". Note: the file is the GPL v3 text; "-only" is expressed in README/CFF, not in a header, which is fine.
 12. (documentation) CITATION.cff has no `date-released`, no `doi`/`identifiers` and no `abstract`, and lacks `url`. Add `date-released` when the tag exists and the version DOI afterward; the keywords list is fine. The type is "software" for a paper-plus-repository release; acceptable but consider `preferred-citation` with the paper title once the DOI exists.

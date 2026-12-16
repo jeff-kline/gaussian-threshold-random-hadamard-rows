@@ -1,22 +1,22 @@
-# When are weighted sums of random Hadamard rows Gaussian?
+# Uniform Gaussian approximation for weighted sums of random Hadamard rows
 
 Jeffery Kline
 
 **Status.** Local release candidate draft for version 1.0.0, 16 December 2026. It has no tag, archive or DOI yet. The proofs passed process-separated AI reviews, first of each result and then of the whole paper. Admission is a release decision, not peer review. [Release record](ADMISSION.md)
 
-Take $N$ mutually orthogonal rows with entries $\pm1$, for example rows of a Hadamard matrix, and choose $k$ of them at random, with $k\to\infty$ and $k/N\to0$. Treat each row as a function of a column chosen uniformly at random. [Bobkov](https://doi.org/10.1214/009117904000000720) showed that, under conditions on the system, the sum of the rows of a typical random subset, suitably normalized, is nearly normal. We ask how much an adversary who sees the sample can change this. The adversary puts real weights on the sampled rows, with squares summing to one and each weight at most $1/\sqrt s$ in absolute value. We show that if $s/D\to\infty$, where
+Extending an earlier result of Morgenthaler, Gaposhkin showed that every infinite orthonormal sequence of sign functions contains a subsequence on which normalized weighted sums are asymptotically Gaussian whenever the largest absolute coefficient tends to zero. These results do not determine how small the largest coefficient must be when the subsystem is sampled uniformly at random from a finite array. We determine the sharp threshold explicitly.
+
+Let $S$ be a uniform sample of $k$ rows from an array of $N$ mutually orthogonal sign vectors, where $k\to\infty$ and $k=o(N)$. The threshold depends only on $k$ and $N$. For any coefficient bound of smaller order, the distribution functions across columns of all normalized weighted sums satisfying that bound converge uniformly to the standard normal distribution function, in probability over the choice of $S$. The result holds uniformly over all such arrays.
+
+The threshold is sharp for Sylvester–Walsh matrices. For example, when $k\sim\sqrt N$, the threshold for the largest absolute coefficient is of order $\sqrt{\log\log N/\log N}$. At the threshold, the sample typically contains enough pairs of rows with the same entrywise product to construct a normalized sum that stays a fixed distance from normal.
+
+As a consequence, the smallest and largest mean absolute values of normalized signed sums of the entire sample both tend to $\sqrt{2/\pi}$ in probability. The same method gives the sharp order of a Fourier approximation problem on cyclic groups. For fixed $0<\gamma<1$, the smallest fraction of variance that a nonconstant sign function leaves outside a uniform sample of $\lfloor n^{1-\gamma}\rfloor$ nonzero frequencies on $\mathbb Z/n$ is of order $\gamma$, with high probability.
+
+In Theorem 1 the threshold is the scale $D^{-1/2}$ for the largest coefficient, where
 
 ```math
-D=1+\frac{k^2}{N}+\frac{\log N}{\log(2+N\log N/k^2)},
+D=1+\frac{k^2}{N}+\frac{\log N}{\log(2+N\log N/k^2)}.
 ```
-
-then, for every array and every fixed $\varepsilon>0$, with probability tending to one every such weighted sum is within $\varepsilon$ in distribution of a standard normal variable. For Sylvester–Walsh matrices this fails when $s/D$ stays bounded: some signed sum of $s$ chosen rows with equal weights stays a fixed distance from normal. When $s$ is large, the reason is that the sample contains many pairs of rows with the same product. Up to constant factors, $D$ is the classical maximum load when $k^2$ balls are thrown into $N$ bins; at $k\approx\sqrt N$ it is about $\log N/\log\log N$.
-
-In particular, with probability tending to one, every signed sum of all $k$ sampled rows has mean absolute value $(\sqrt{2/\pi}+o(1))\sqrt k$ over the columns, as a sum of $k$ independent random signs would. For Walsh matrices of order $4^m$ this fails at every fixed positive sampling density, so the condition $k/N\to0$ cannot be dropped.
-
-The same method answers a question about random Fourier modes. Choose $\lfloor n^{1-\gamma}\rfloor$ distinct nonzero frequencies modulo $n$ at random, for fixed $0<\gamma<1$. With probability tending to one, the smallest fraction of its variance that a nonconstant $\pm1$ function on the integers modulo $n$ leaves outside these frequencies lies between $10^{-23}\gamma$ and $32\gamma$. So the order $\gamma$ is sharp.
-
-Both proofs keep a small random part of a sum and use it to predict the characteristic function of the whole sum. So short a prediction can correlate with only a few of the randomly chosen rows, and this forces the characteristic function of a normal law, or, in the cyclic case, of a mixture of normal laws.
 
 ## What is new
 

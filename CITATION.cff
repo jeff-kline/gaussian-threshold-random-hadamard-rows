@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the version DOI of the release you use."
-title: "When are weighted sums of random Hadamard rows Gaussian?"
+title: "Uniform Gaussian approximation for weighted sums of random Hadamard rows"
 type: software
 version: "1.0.0"
 repository-code: "https://github.com/jeff-kline/gaussian-threshold-random-hadamard-rows"

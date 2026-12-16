@@ -2,7 +2,7 @@
 
 Current verdict: NOT YET ADMITTED
 
-December 16, 2026. This is the release candidate draft for version 1.0.0 of *When are weighted sums of random Hadamard rows Gaussian?* The author approved the abstract and the README introduction on 16 December 2026 ([approved text](audit/approved-prose-2026-12-16.md)); the title was chosen the same day "for now". Jeffery Kline's [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) governs the release decision. Independent human expert review remains outstanding.
+December 16, 2026. This is the release candidate draft for version 1.0.0 of *Uniform Gaussian approximation for weighted sums of random Hadamard rows*. The author approved this title, the abstract and the README introduction on 16 December 2026 ([approved text](audit/approved-prose-2026-12-16.md)), replacing an earlier title and abstract approved the same day. Jeffery Kline's [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) governs the release decision. Independent human expert review remains outstanding.
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
