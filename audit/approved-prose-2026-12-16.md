@@ -1,5 +1,7 @@
 # Prose checkpoint 1
 
+> **Note (16 December 2026, latest):** the abstract and README introduction were trimmed after the entries below; the last two sections of this file give the text now in force, and earlier abstract wordings recorded here are superseded.
+
 APPROVED by the author 2026-12-16 ("approved."): the abstract below, with the README introduction repeating it (Bobkov link, formula in a GitHub math block, no Brown–Spencer link). Title: option 1, chosen "for now". Slug: not yet chosen. Revised 2026-12-16 (author: "approved."): the Walsh sentence now ends "…stays a fixed distance from normal. When $s$ is large, the reason is that the sample contains many pairs of rows with the same product." Paper to state that no rate is proved and list the rate as an open question (author agreed to qualitative release).
 
 16 December 2026. Replaces the agent draft's title and abstract. Claims checked against manuscript.md Theorems 1–3 and §1.5.
@@ -110,3 +112,21 @@ The author approved ("approved") wordings 1–7 and 9–12 of the draft for Theo
 > More generally, for samples of size at most $N^{1-\delta}$ from any array, the sums whose largest coefficient is at most $1/\sqrt s$ are uniformly close to normal exactly when every set of at least $s$ sampled rows has pair products whose Gram matrix has norm small relative to the size of the set. For nearly linear samples, no condition on four rows at a time can decide this.
 
 After the claims check ([report](reports/theorem6-claims-check.md)) and the round 2 Lean prose check ([report](lean-prose-check.md)), the author approved ("approved", 16 December 2026) changes A–D: the abstract and README introduction now say "For nearly linear samples, of size $N^{1-o(1)}$, rectangular examples show that no condition on four rows at a time can decide this." followed by the Lean sentence, moved from the third paragraph and reworded: "Lean 4 checks the comparison of two sign rules behind the Sylvester–Walsh converse and the moment computation behind the nearly linear examples; the rest is proved on paper." The introduction opening and roadmap name the rectangular arrays and define nearly linear; the README What is new entry defines $t$ and $r$ and says square arrays and Paley matrices remain open.
+
+## Trimmed abstract approved 16 December 2026
+
+The author approved ("approved with the lean update") a trimmed abstract of about 270 words, mirrored in the README introduction, replacing the 469-word version. The Lean sentence reads: "Lean 4 checks how pairs of Sylvester–Walsh rows with a common product yield a lower bound on how far a weighted sum is from normal, and the moment computation behind the nearly linear examples; the rest is proved on paper." Full text:
+
+> Extending an earlier result of Morgenthaler, Gaposhkin showed that every infinite orthonormal sequence of sign functions contains a subsequence on which normalized weighted sums are asymptotically Gaussian whenever the largest absolute coefficient tends to zero. We determine how small that coefficient must be when the sign functions are rows sampled uniformly at random from a finite array.
+
+> Let $S$ be a uniform sample of $k$ rows from an array of $N$ mutually orthogonal sign vectors, where $k\to\infty$ and $k=o(N)$. We find an explicit threshold depending only on $k$ and $N$. For any coefficient bound of smaller order, the distribution functions across columns of all normalized weighted sums satisfying that bound converge uniformly to the standard normal distribution function, in probability over the sample and uniformly over all such arrays. For Sylvester–Walsh matrices this condition is also necessary.
+
+> For example, when $k\sim N^{4/5}$, the largest absolute coefficient must be $o(N^{-3/10})$ for Sylvester–Walsh matrices, while for Paley matrices of the first kind it need only tend to zero.
+
+> For $k\le N^{1-\delta}$, with $\delta>0$ fixed, we characterize uniform Gaussian approximation for any array and any prescribed coefficient bound using only joint moments of order at most four. For nearly linear samples, we construct two arrays with identical moments through order four and opposite Gaussian behavior.
+
+> As a consequence, the smallest and largest mean absolute values of normalized signed sums of the whole sample both tend to $\sqrt{2/\pi}$ in probability. The same method gives the sharp order of a Fourier approximation problem for sign functions on cyclic groups.
+
+> Lean 4 checks how pairs of Sylvester–Walsh rows with a common product yield a lower bound on how far a weighted sum is from normal, and the moment computation behind the nearly linear examples; the rest is proved on paper.
+
+After the claims check of the trimmed abstract ([report](reports/abstract-trim-check.md)), the author approved ("approved", 16 December 2026) three fixes, in the abstract and README introduction: "For Sylvester–Walsh matrices, whose orders are powers of 2, no larger coefficient bound suffices."; "...using only joint moments of order at most four of the sampled rows."; "For nearly linear samples, of size $N^{1-o(1)}$, we construct two rectangular arrays with identical moments through order four and opposite Gaussian behavior."
