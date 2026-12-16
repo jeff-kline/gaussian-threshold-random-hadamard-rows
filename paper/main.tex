@@ -1,0 +1,892 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=.88in,top=.85in,bottom=.8in,headheight=14pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
+\definecolor{ink}{HTML}{184965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={When are weighted sums of random Hadamard rows Gaussian?},pdfauthor={Jeffery Kline}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}When are weighted sums of random Hadamard rows Gaussian?}
+\fancyhead[R]{\small\color{ink}Draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{^{\mathsf T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Nor}{\mathcal N}
+\newcommand{\ii}{\mathrm i}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+
+\title{\vspace{-2.15em}\bfseries When are weighted sums of random Hadamard rows Gaussian?}
+\author{Jeffery Kline}
+\date{December 16, 2026\\[3pt]\small Release candidate draft}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\maketitle
+\begin{abstract}
+Take $N$ mutually orthogonal rows with entries $\pm1$, for example rows of a Hadamard matrix, and choose $k$ of them at random, with $k\to\infty$ and $k/N\to0$. Treat each row as a function of a column chosen uniformly at random. Bobkov showed that, under conditions on the system, the sum of the rows of a typical random subset, suitably normalized, is nearly normal. We ask how much an adversary who sees the sample can change this. The adversary puts real weights on the sampled rows, with squares summing to one and each weight at most $1/\sqrt s$ in absolute value. We show that if $s/D\to\infty$, where
+\[
+D=1+\frac{k^2}{N}+\frac{\log N}{\log(2+N\log N/k^2)},
+\]
+then, for every array and every fixed $\eps>0$, with probability tending to one every such weighted sum is within $\eps$ in distribution of a standard normal variable. For Sylvester--Walsh matrices this fails when $s/D$ stays bounded: some signed sum of $s$ chosen rows with equal weights stays a fixed distance from normal. When $s$ is large, the reason is that the sample contains many pairs of rows with the same product. Up to constant factors, $D$ is the classical maximum load when $k^2$ balls are thrown into $N$ bins; at $k\approx\sqrt N$ it is about $\log N/\log\log N$.
+
+In particular, with probability tending to one, every signed sum of all $k$ sampled rows has mean absolute value $(\sqrt{2/\pi}+o(1))\sqrt k$ over the columns, as a sum of $k$ independent random signs would. For Walsh matrices of order $4^m$ this fails at every fixed positive sampling density, so the condition $k/N\to0$ cannot be dropped.
+
+The same method answers a question about random Fourier modes. Choose $\lfloor n^{1-\gamma}\rfloor$ distinct nonzero frequencies modulo $n$ at random, for fixed $0<\gamma<1$. With probability tending to one, the smallest fraction of its variance that a nonconstant $\pm1$ function on the integers modulo $n$ leaves outside these frequencies lies between $10^{-23}\gamma$ and $32\gamma$. So the order $\gamma$ is sharp.
+
+Both proofs keep a small random part of a sum and use it to predict the characteristic function of the whole sum. So short a prediction can correlate with only a few of the randomly chosen rows, and this forces the characteristic function of a normal law, or, in the cyclic case, of a mixture of normal laws.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Take $N$ mutually orthogonal rows of length $n$ with entries $\pm1$, for example rows of a Hadamard matrix, and choose $k$ of them at random. Treat each row as a function of a column chosen uniformly at random. Bobkov~\cite[Theorems~1.1--1.2]{Bo} proved that for most subsets the sum of the chosen rows, suitably normalized, is nearly normal, provided the system is centered and satisfies a third moment bound and a law of large numbers for the squares. His normalized sum gives every chosen row the same positive weight. We ask how much an adversary who sees the sample can change this.
+
+The adversary can exploit dependence between rows. In a Walsh matrix the product of any two rows is another row. Suppose the sample contains many pairs of rows with the same product, and give the two members of each pair equal weights. Then all the pairs cancel on the same half of the columns. Such a sum can have second moment one and still vanish on half of the columns.
+
+How many rows must a weighted sum use before a random sample rules out this behavior? Counting nonzero coefficients cannot suffice, since one coefficient could carry nearly all the energy. We bound the largest coefficient instead. Under that bound the adversary may still discard rows, choose signs and spread the weight over many different scales.
+
+We prove three results. Theorem~\ref{thm:threshold} finds the size of the largest coefficient at which every such weighted sum becomes nearly normal. Theorem~\ref{thm:signed} applies it to signed sums of the whole sample. Theorem~\ref{thm:cyclic} uses the same method to bound how well random Fourier modes on a cyclic group can fit a $\pm1$ function. Section~\ref{sec:fit} describes the device behind all three.
+
+\subsection{The Gaussian threshold}\label{sec:intro-threshold}
+The first theorem is a threshold. Every admissible weighted sum is nearly normal once the cap $s^{-1/2}$ on the weights is small compared with $D^{-1/2}$, where $D$ is defined in~\eqref{eq:setup}. For Sylvester--Walsh matrices a cap of order $D^{-1/2}$ is not enough.
+
+Let $h_1,\ldots,h_N$ be mutually orthogonal rows in $\{-1,1\}^n$. Regard them as random variables on a uniform column. Write $\E$ for expectation on this space and $\Law$ for law there. Thus $\E h_i h_j=\ones_{\{i=j\}}$. We impose no condition on the row means. Independently choose a uniform $k$-subset $S$ of $[N]$. Throughout the sparse regime,
+\begin{equation}\label{eq:setup}
+ k\to\infty,\quad k=o(N),\quad
+ \mu=k^2/N,\quad H=\log N,\quad \ell=\log(N/k),\quad
+ D=1+\mu+\frac{H}{\log(2+H/\mu)}.
+\end{equation}
+Logs are natural. Write $Z$ for a standard normal variable, $\Nor$ for its law and $\kappa=\E|Z|=\sqrt{2/\pi}$. The distance $W_2$ between two laws is the infimum of the root mean square difference over couplings, that is, the smallest value of $(\E(U-V)^2)^{1/2}$ over pairs $(U,V)$ with the two given laws.
+
+\begin{theorem}[Weights chosen after sampling]\label{thm:threshold}
+For integers $1\le s\le k$ put
+\[
+ \mathcal A_s(S)=\{a\in\R^N:\ \operatorname{supp}a\subseteq S,\
+ \|a\|_2=1,\ \|a\|_\infty\le s^{-1/2}\},\qquad X_a=\sum_i a_i h_i .
+\]
+If $s/D\to\infty$, then
+\begin{equation}\label{eq:main}
+ \sup_{a\in\mathcal A_s(S)} W_2(\Law(X_a),\Nor)
+ \ \xrightarrow{\PP}\ 0.
+\end{equation}
+For each error tolerance the failure probability tends to zero uniformly in $n$ and the array. Conversely, for the Sylvester--Walsh matrices of orders $n=N=2^m$, if $s\le CD$ for fixed $C>0$, then with probability tending to one the supremum is at least $c(C)>0$. One may take exactly $s$ nonzero entries, each $\pm1/\sqrt s$.
+\end{theorem}
+
+Every $X_a$ has $\E X_a^2=\|a\|_2^2=1=\E Z^2$. So for these sums convergence in $W_2$ is convergence in distribution with matching second moments. The converse shows that the condition $s/D\to\infty$ is necessary for a guarantee that holds for every array along these orders: if the ratio fails to diverge, pass to a subsequence on which $s/D$ is bounded. The theorem gives a scale, not a limiting value of the supremum at a fixed ratio $s/D$. It gives no rate of convergence.
+
+Up to constant factors, $D$ is the typical maximum load when $k^2$ balls are thrown independently into $N$ bins. Gonnet~\cite{Go} treated $k^2=N$, and Raab and Steger~\cite{RS} treated $k^2\ge N/\operatorname{polylog}N$; in the sparser range the comparison follows from the first and second moment method. The quantity that matters here is the number of sampled pairs of rows with a common product; for Walsh matrices Section~\ref{sec:frequent} shows that its maximum is at least $D/128$ with high probability. Three regimes illustrate the result. For $k\le N^{1/2-c}$ with $c>0$ fixed, $D$ is bounded in terms of $c$, so any diverging $s$ works. For $k\sim\sqrt N$, $D\sim H/\log H$. For $k\ge\sqrt{N\log N}$, $D$ is comparable to $\mu$. In particular, at the square-root scale one may choose just $\lceil\log N\rceil$ rows from the sample and sign them arbitrarily, and the sum stays nearly normal. On Walsh matrices a choice of $\lceil\log N/\log\log N\rceil$ rows can keep the column law a fixed distance from the normal law.
+
+\subsection{Signed sums of the whole sample}\label{sec:intro-signed}
+The second theorem concerns the simplest weights: equal weights $\pm1/\sqrt k$ on all $k$ sampled rows. With probability tending to one, every such signed sum has mean absolute value close to $\kappa=\sqrt{2/\pi}$, as a sum of $k$ independent random signs would. For $T\subseteq S$ of size $s$ and signs $\epsilon\in\{-1,1\}^T$ put
+\begin{equation}\label{eq:Xdef}
+ X_{T,\epsilon}=s^{-1/2}\sum_{i\in T}\epsilon_i h_i,\qquad
+ X_\epsilon=X_{S,\epsilon}=k^{-1/2}\sum_{i\in S}\epsilon_i h_i .
+\end{equation}
+The mean absolute value measures how closely such a sum can be approximated by a $\pm1$ function of the column. Each of these sums $X$ has $\E X^2=1$, and the best $\pm1$ function takes the sign of $X$ at each column, so
+\begin{equation}\label{eq:approx}
+ \min_{f:\,[n]\to\{\pm1\}}\E(X-f)^2=2-2\E|X|.
+\end{equation}
+The normal limit fixes this distance for every sufficiently spread combination. In game terms, $n\sqrt s\,\E|X_{T,\epsilon}|$ is the best total that column switches can reach in the Gale--Berlekamp switching game of Brown and Spencer~\cite{BS}, played on the rows $\epsilon_i h_i$, $i\in T$, since each column can take the sign of its sum.
+
+\begin{theorem}[Signed sums]\label{thm:signed}
+Under~\eqref{eq:setup}, with $\epsilon$ ranging over $\{-1,1\}^S$, in probability,
+\[
+ \min_\epsilon\E|X_\epsilon|\longrightarrow\kappa,
+ \qquad
+ \max_\epsilon\E|X_\epsilon|\longrightarrow\kappa .
+\]
+More generally $\E|X_{T,\epsilon}|\to\kappa$ uniformly over all $T\subseteq S$ of size $s$ and all $\epsilon\in\{-1,1\}^T$ when $s/D\to\infty$. On Walsh matrices of order $2^m$, if $s\to\infty$ and $s\le CD$, some choice of $T,\epsilon$ has $\E|X_{T,\epsilon}|\le\kappa-c_1(C)$ with high probability, for $c_1(C)>0$. Outside the sparse regime, at positive density, for Walsh orders $4^m$ and $k/N\to\lambda\in(0,1]$, a signing $\epsilon$ of the entire sample has $\E|X_\epsilon|$ converging in probability to
+\[
+ \E|\sqrt\lambda+\sqrt{1-\lambda}\,Z|>\kappa .
+\]
+\end{theorem}
+
+The sparse upper and lower limits follow together from~\eqref{eq:main}, since the absolute first moment changes by at most $W_2$ and $D=o(k)$. Indeed $\mu=o(k)$, and the fraction in~\eqref{eq:setup} is bounded for $k\le N^{1/3}$ and otherwise $O(\log N)=o(k)$. Section~\ref{sec:walsh} proves both Walsh assertions. For independent uniform random signs $\epsilon$, the average of $\E|X_{T,\epsilon}|$ over $\epsilon$ is $\kappa+o(1)$ on any array of $s$ sign rows as $s\to\infty$, by the ordinary central limit theorem and bounded second moments. This gives a lower bound on the maximum. The uniform conclusion supplies its upper bound and the lower bound on the minimum. The full-sample maximum does not involve $s$. The bad signing on a smaller sublist gives no upper bound on the best signing of that sublist. An absolute first moment alone cannot imply a Gaussian law.
+
+For comparison, suppose all $kn$ entries were independent fair signs. For any given row signing, changing one entry changes $\E|X_\epsilon|$ by at most $2/(n\sqrt k)$. The bounded differences inequality~\cite{Mc} and a union bound put the probability of any deviation above $\eps$ from the common mean at most $2^{k+1}e^{-n\eps^2/2}$. This vanishes for $k=o(n)$. Theorem~\ref{thm:signed} obtains the same limits by sampling rows of an arbitrary fixed orthogonal array, where this independence argument is unavailable.
+
+\subsection{A cyclic Fourier question}\label{sec:intro-cyclic}
+Now allow \emph{all} coefficients, including one large coefficient. Take $f$ on $\Z/n$ with values in $\{-1,1\}$ and fit it by a constant and a sum of characters at sampled frequencies. A constant alone leaves squared error $\operatorname{Var}f$. What fraction of this error must remain even for the signal best suited to the sample?
+
+Use uniform measure, $e_j(x)=\exp(2\pi\ii jx/n)$ and $\widehat f(j)=\E f\overline{e_j}$. For a set $S$ of nonzero frequencies define
+\[
+ \Delta(S)=\min_{\operatorname{Var}f>0,\ f:\Z/n\to\{\pm1\}}
+ \frac{\sum_{j\notin S\cup\{0\}}|\widehat f(j)|^2}{\operatorname{Var} f}.
+\]
+By Parseval the numerator is the least squared error of the fit, allowing complex coefficients. Both signs of a frequency count separately.
+
+\begin{theorem}[Cyclic energy gap]\label{thm:cyclic}
+Fix $0<\gamma<1$. For a uniform set $S$ of $\lfloor n^{1-\gamma}\rfloor$ distinct nonzero frequencies on $\Z/n$,
+\begin{equation}\label{eq:gap}
+ \PP\{10^{-23}\gamma\le\Delta(S)\le32\gamma\}\longrightarrow1.
+\end{equation}
+\end{theorem}
+
+The theorem concerns cyclic groups only, and the limit runs through all cyclic orders $n$. Section~\ref{sec:group} shows that on $\F_3^m$ even the order of the gap changes. The constants $10^{-23}$ and $32$ are absolute, and the limit is taken for each fixed $\gamma$. So the order $\gamma$ is sharp. The leading constant is open.
+
+Here is the link to signed sums. Put $S^\pm=S\cup(-S)$ and let $E$ be the real span of the sines and cosines at these frequencies. For a nonconstant sign $f$ write $f^\circ=(f-\E f)/\sqrt{\operatorname{Var} f}$. Then
+\[
+ 1-\Delta(S^\pm)=
+ \max_{X\in E,\ \|X\|_2=1}\ \max_{f\ \mathrm{nonconstant\ sign}}
+ |\E[X f^\circ]|^2 .
+\]
+For fixed $f$ the maximum over $X$ is the squared norm of the projection of $f^\circ$ onto $E$, so the identity follows by Parseval. In~\eqref{eq:approx} the approximating signs are uncentered, and $X$ has prescribed coefficient magnitudes. Here all unit vectors in the span compete, and centering gives nearly constant signals the same standing as balanced ones. We prove the lower bound in~\eqref{eq:gap} even for $S^\pm$. For the upper bound, a square wave whose first several odd harmonics, with both signs, lie in the original sample suffices.
+
+\subsection{How the proofs fit together}\label{sec:fit}
+The weights are chosen after the sample, and the sign patterns alone number $2^k$. So a bound for each fixed choice of weights is not enough; it must hold for all choices at once. Two arguments do most of the work in both problems.
+
+The first handles a long sum on one coefficient scale. Keep a small random part of the sum and use it to form an unbiased estimate of the complex exponential of the whole sum. The estimate has a short description. Few sampled labels can have large correlations with anything so described, because there are few such descriptions. Burstein, Iosevich and Krause~\cite[$\S$2.4]{BIK1},~\cite[$\S$1.2]{BIK3} also record the predictions and corrections of a greedy approximation by short histories and take a union bound over all histories; here the described object is an estimate of a characteristic function. On the omitted labels, the linear expansion of the estimate then gives the differential equation of a Gaussian characteristic function.
+
+The second handles many scales. Sort the coefficients, put successive blocks into groups and average over the positions of the group boundaries. This makes the total error from linear terms small even when the number of scales diverges.
+
+Section~\ref{sec:tools} gives the common sampling, expansion and boundary estimates. Sections~\ref{sec:products}--\ref{sec:arbitrary} use a bound on the operator formed from products of distinct rows to prove~\eqref{eq:main}. Section~\ref{sec:onescale} also gives a conditional normal mixture for bounded orthonormal systems at the scale of the whole sample. Section~\ref{sec:walsh} constructs the two Walsh examples. Sections~\ref{sec:cyclic}--\ref{sec:loss} prove~\eqref{eq:gap} independently of Theorems~\ref{thm:threshold} and~\ref{thm:signed}. Section~\ref{sec:mixture} groups frequencies before applying the expansion. Section~\ref{sec:energy} treats bounded lists by heat flow on a torus and combines both estimates into a tail bound. Section~\ref{sec:loss} locates the coefficient scales on which an accurate binary approximation would have to fail.
+
+\sub{What can be reused}
+Four statements are stated for general inputs. Lemma~\ref{lem:lists} (predetermined lists) takes a random set with inclusion probabilities at most $(a_0e^{-\ell})^{|E|}$ and at most $\exp(bm\ell+Km)$ lists of length $O(m)$; it bounds by $b'm$ the number of sampled labels on every list, and gives the weighted form~\eqref{eq:weights}. The lists and weights must be fixed before sampling, although the one used by a particular sum may depend on the sample. Lemma~\ref{lem:expansion} (exponential prediction) takes bounded real orthonormal functions satisfying the product condition~\eqref{eq:prodcond} and coefficients of size $O(m^{-1/2})$ in bounded clusters; the clusters cover labels of a set $T$ of size $O(m)$; it shows that, after projection onto the span of $T$, a random partial product equals the complex exponential of the sum plus an explicit linear term, up to an error that is $o(1)$ in mean square, as in~\eqref{eq:expand}. Lemma~\ref{lem:boundary} (boundary averaging) takes dyadic blocks of a sorted sum whose labels correspond to mutually orthogonal subspaces, and at most $\exp(Bm_i\ell)$ predetermined approximants to each increment; averaging over group boundaries bounds the interaction between scales by $C'/W+o(1)$, as in~\eqref{eq:avg}, provided the weighted list bound~\eqref{eq:weights} holds for the approximants, there are $O(1+\ell)$ blocks, $\sum_jw_j^2\le3$, and the approximation error $\eps$ satisfies $\eps(1+\ell)^2=o(1)$. Lemma~\ref{lem:operator} (product-operator bound) holds for any real orthonormal system bounded by $K$; for a uniform $k$-subset in the regime~\eqref{eq:setup} it gives $\|M_S\|_{\rm op}\le32K^2D$ with high probability, and~\eqref{eq:opbound} for all subsets of the sample at once. Theorem~\ref{thm:cyclic} is a second use of the first three: Sections~\ref{sec:cyclic}--\ref{sec:loss} apply them with the inclusion bound of Section~\ref{sec:realspan}, which replaces uniform sampling of rows, and replace Lemma~\ref{lem:operator} by the relation count of Lemma~\ref{lem:longlists}, with each hypothesis checked there.
+
+\subsection{Earlier work and credit}\label{sec:prior}
+\sub{Choosing a subsystem}
+Bobkov and Götze~\cite[Theorem~1.1]{BG} gave conditions under which an orthonormal sequence contains a subsequence whose normalized sums are asymptotically normal; such subsequences form a set of full measure for suitable random selections. Bobkov~\cite[Theorems~1.1--1.2]{Bo} proved concentration for sums over uniform subsets of orthogonal variables. Under centering, a third moment bound and a law of large numbers for the squares, he also proved a central limit theorem for most subsets. The normalized sum in~\cite{Bo} gives each selected index the same positive weight. Applying such a result after a prescribed change of signs treats one signing rule at a time. In a different direction, according to Gaposhkin's survey~\cite{Ga}, the subsequence theory of Morgenthaler~\cite{Mo} and Gaposhkin treats whole arrays of weights on a suitably extracted subsystem. Here the size of the random subsystem is prescribed. Theorem~\ref{thm:threshold} measures how much freedom remains to choose coefficients on the sampled subsystem.
+
+\sub{Choosing a direction}
+Bobkov, Chistyakov and Götze bounded the average error of normal approximation over directions on a sphere~\cite[Theorem~1.1]{BCG1},~\cite[Theorem~1.1]{BCG2}. Their second-order correlation parameter is particularly relevant. For sign rows the diagonal products are constant and the off-diagonal products have mean zero. The Gram matrix of the off-diagonal products is precisely the nontrivial block of the covariance matrix in~\cite[(1.3)]{BCG2}. It has the same nonzero eigenvalues as the operator in Section~\ref{sec:products}. We estimate this operator after sampling and use it to control the worst admissible direction.
+
+\sub{Switching}
+In the Gale--Berlekamp game on a sign rectangle, switching a row or column changes the sign of every entry on that line. Brown and Spencer~\cite{BS} studied square sign matrices under these line switches. Fishburn and Sloane~\cite{FS} solved the original ten-by-ten game. The random-sign lower bound after Theorem~\ref{thm:signed} is the unbalancing argument of Alon and Spencer~\cite{AS}. Banica~\cite[Definition~1.2 and Theorem~1.6]{Ba} studied the scalar bilinear form of a square Hadamard matrix with two random sign vectors. Theorem~\ref{thm:signed} instead samples rows from a fixed orthogonal array. Its empirical distribution runs over columns, and in the language of the game the column switches are optimized, by~\eqref{eq:approx}. The extremal square-board problem is separate. These line switches also differ from Orrick's closed-quadruple operations~\cite{Or}, which change selected entries to construct Hadamard matrices.
+
+\sub{Selection and Fourier sums}
+Bourgain~\cite[Theorem~1]{Bou} selected a subsystem of size on the scale $n^{2/p}$ with an $L^p$ estimate for $p>2$. Burstein, Iosevich and Krause~\cite{BIK1} gave polynomial failure bounds for uniform sampling at this scale and allowed all coefficients in the norm inequality. Talagrand~\cite{Ta}, Guédon, Mendelson, Pajor and Tomczak-Jaegermann~\cite{GMPT}, and Burstein, Iosevich and Krause~\cite{BIK3} compared $L^1$ and $L^2$ norms on large selected spans. Theorem~\ref{thm:signed} gives a specific ratio on a restricted set of coefficients. A single sign row already has ratio one. For the cyclic problem, an $L^p$ bound $C_p$ on norm-one sums would bound the energy above $M$ by $C_p^p M^{2-p}$. At $p=2/(1-\gamma)$ this exponent tends to zero with $\gamma$. Section~\ref{sec:energy} obtains decay proportional to $1/M$ in the limit, with an explicit dependence on $\gamma$.
+
+The Walsh construction in~\cite[Appendix, Lemma~4]{GMPT} finds a subgroup translate in a dense set. Their appendix credits Bourgain and Rodríguez-Piazza. Section~\ref{sec:walsh} needs only many disjoint pairs with one common shift, which can occur in a much sparser set. The restricted isometry results of~\cite{BIK2} concern preservation of norms under sampling. Here orthogonality already fixes the full second moment. The issue is how that energy is distributed over columns.
+
+Mixed Gaussian limits for random frequencies have a substantial history. Bobkov and Götze~\cite[Theorem~1.1]{BG2} drew one index uniformly from each of a sequence of growing blocks and proved almost sure limit theorems for the resulting sums; for the cosine system with blocks of length two~\cite[Theorem~1.2]{BG2}, the almost sure limit of the normalized sums is a mixture of centered normal laws. Bazarova, Berkes and Raseta~\cite[Theorem~1]{BBR} chose one independent uniform integer from each of disjoint blocks of a fixed length. For centered sine sums they proved an almost sure mixed normal limit over the continuous spatial variable, with explicit mixing variance. Section~\ref{sec:mixture} allows a sublist, phases, coefficients and a shorter accompanying sum to be chosen from a single random set in a finite cyclic group. Its conditional conclusion is what lets us compare the sum with two prescribed values.
+
+\sub{Partial Hadamard matrices}
+Kline~\cite{K1,K2,K3} constructed large orthogonal sign arrays and determined when they can be maximal. Removing rows from such an array leaves their span available for possible replacements. The question of which signs lie close to that span motivates the short descriptions used here to predict coefficients on omitted labels. We give the argument here in full. The present theorems concern distributions and approximation errors and impose no maximality hypothesis.
+
+\section{Three tools for choices made after sampling}\label{sec:tools}
+Use $\langle f,g\rangle=\E f\overline g$, linear in the first argument. The symbol $\E$ always integrates on the underlying space, such as columns or a cyclic group. A subscript marks expectation over the sample or over auxiliary coins. The letter $C$ in estimates denotes a finite constant which may change between occurrences. It may depend on fixed parameters where indicated.
+
+\subsection{Predetermined lists}\label{sec:lists}
+\begin{lemma}[Diagonal selection]\label{lem:diag}
+Suppose each of countably many sample requirements holds with probability tending to one. There are events of probability tending to one such that every sequence of samples in those events meets each fixed requirement eventually. If a uniform conclusion fails with probability bounded below on a subsequence, we may choose deterministic samples satisfying these eventual requirements and a violating object on each.
+\end{lemma}
+
+\begin{proof}
+For each $r$, choose increasing thresholds beyond which the first $r$ requirements hold together with probability at least $1-1/r$. Use this intersection up to the next threshold. It intersects any failure event of probability bounded away from zero for all large indices of the subsequence.
+\end{proof}
+
+We call such sequences \emph{good samples}. The requirements below use integer sizes, rational test parameters and tolerances, and fixed grids. Bounds on supports, coefficients or Lipschitz constants can be rounded up. A rule that constructs a list from a description must be fixed before sampling. The description used by a particular sum may depend on the entire sample. This distinction lets us use a union bound without conditioning on the chosen sum.
+
+\begin{lemma}[Lists and weights]\label{lem:lists}
+Suppose a random set $R$ satisfies
+\[
+ \PP(E\subseteq R)\le (a_0 e^{-\ell})^{|E|}
+\]
+for every fixed set $E$, with fixed $a_0\ge1$ and $\ell\to\infty$.
+
+\textup{(i)} At size $m\ge1$, consider at most $\exp(bm\ell+Km)$ lists, each of at most $Am$ population labels. For fixed $b'>b>0$, with high probability all the lists at every size contain at most $b'm$ sampled labels.
+
+\textup{(ii)} For at most $\exp(Bm\ell)$ predetermined nonnegative weight vectors at each size $m$, rank the entries of each vector $w$ in decreasing order, breaking ties deterministically. For a cutoff $M\ge1$,
+\begin{equation}\label{eq:weights}
+ \sum_{i\in R,\ \operatorname{rank}(i)>M} w_i
+ \le C_B(m/M+e^{-\ell/2})\sum_i w_i .
+\end{equation}
+This holds with high probability simultaneously over those families and any prescribed collection of at most $\exp(B_0\ell)$ pairs $(m,M)$, with the constant also depending on $B_0,a_0$.
+\end{lemma}
+
+\begin{proof}
+For (i), take a union over subsets of a list. For large $\ell$ the total failure probability is at most
+\[
+ \sum_{m\ge1}\exp\{-m[(b'-b)\ell-K-A\log 2-b'\log a_0]\}=o(1).
+\]
+For (ii), normalize nonzero total weight to one and set the first $M$ entries to zero, leaving $0\le u_i\le1/M$. Expand the exponential as a product with nonnegative coefficients. The inclusion bound and convexity give
+\[
+ \E_R\exp\left(\frac{M\ell}{2}\sum_{i\in R}u_i\right)
+ \le\prod_i[1+a_0e^{-\ell}(e^{M\ell u_i/2}-1)]
+ \le\exp(a_0 M e^{-\ell/2}).
+\]
+Indeed $e^{M\ell u/2}-1\le Mu(e^{\ell/2}-1)$. Exponential Markov bounds the failure probability for one vector by
+\[
+ \exp\{-C_Bm\ell/2-(C_B\ell/2-a_0)M e^{-\ell/2}\}.
+\]
+Take $C_B>2(B+B_0+1)$. This directly handles sampling without replacement, a setting also treated by Hoeffding~\cite{Ho}.
+\end{proof}
+
+For $S$ in~\eqref{eq:setup}, take $a_0=1$, since the probability of including $r$ specified labels is $(k)_r/(N)_r\le(k/N)^r$, using falling factorials. For the cyclic application Section~\ref{sec:cyclic} gives a slightly different inclusion bound.
+
+\subsection{Estimating an exponential from a few terms}\label{sec:expansion}
+Let $T$ index real orthonormal functions $h_i$ bounded by a constant. Write $\Pi_T$ for orthogonal projection on their complex span. Suppose $|T|=O(m)$, $m\to\infty$, and uniformly for complex $|w|\le1$,
+\begin{equation}\label{eq:prodcond}
+ \sum_{i\ne j\in T}\|\Pi_T(w h_i h_j)\|_2^2=o(m^2).
+\end{equation}
+Partition some or all labels in $T$ into disjoint sets $C$ of bounded size. Set $U_C=\sum_{i\in C}x_i h_i$ with real $|x_i|\le K_0/\sqrt m$. Let $U$ be any fixed function of modulus one and $v=U\exp(\ii\sum_C U_C)$. For independent indicators $I_C$ of fixed mean $p\in(0,1)$ put
+\[
+ Y=U\prod_C[1+I_C(e^{\ii U_C}-1)/p],\qquad \xi_C=I_C/p-1 .
+\]
+Then $Y$ predicts $v$ in the precise sense that $\E_I Y=v$, and its value uses only $U$ and the retained sets.
+
+\begin{lemma}[Projected expansion]\label{lem:expansion}
+Under~\eqref{eq:prodcond},
+\begin{equation}\label{eq:expand}
+ \E_I\left\|\Pi_T\left(Y-v-\ii v\sum_C\xi_C U_C\right)\right\|_2^2=o(1).
+\end{equation}
+All partial products are bounded in sup norm by a constant independent of $m$.
+\end{lemma}
+
+\begin{proof}
+Put $r_C=1-e^{-\ii U_C}$. Then $Y=v\prod_C(1+\xi_C r_C)$. The squared modulus of a retained factor in the original formula is
+\[
+ 1+2(p^{-2}-p^{-1})(1-\cos U_C)\le \exp(U_C^2/p^2).
+\]
+Here $\max_C\|U_C\|_\infty=O(m^{-1/2})$ and $\sum_C\|U_C\|_\infty^2\le K_1$ for a fixed $K_1$. Products of the centered coins indexed by distinct subsets are orthogonal in coin space. A degree $d$ subset has squared norm $((1-p)/p)^d$. In degree one, replacing $r_C$ by $\ii U_C$ costs at most $O(p^{-1}\sum_C\|U_C\|_\infty^4)=o(1)$ in mean square.
+
+At fixed degree $d\ge2$, single out two sets in each monomial. Summing over all such choices overcounts by $\binom d2$. Divide the other factors by their sup norms and absorb them into $v$, omitting zero terms. The resulting multiplier $w$ has modulus at most one. Replacing $r_C r_{C'}$ by $-U_C U_{C'}$ costs $O(m^{-3/2})$ in norm per pair and $O(m^{-1})$ in summed squares. By Cauchy--Schwarz within each pair of sets, the main projected sum of squares is at most a constant times
+\[
+ m^{-2}\sum_{i\ne j\in T}\|\Pi_T(w h_i h_j)\|_2^2=o(1).
+\]
+The remaining squared sup norms sum over subsets to at most $K_1^{d-2}/(d-2)!$. Finally the tail beyond degree $d_0$, even before projection, costs at most $\sum_{d>d_0}(K_1/p)^d/d!$. Let $d_0$ tend to infinity after $m$.
+\end{proof}
+
+We recognize the limit by the following Gaussian identity, in the spirit of Stein and Tikhomirov~\cite{St,Ti}. Suppose $X,A,V$ are real, $X$ integrable and $V$ bounded and nonnegative. If
+\begin{equation}\label{eq:stein}
+ \E[(X-\ii tV)e^{\ii(tX+uA+zV)}]=0
+\end{equation}
+for all rational triples, then $(A,V,X)$ has the law of $(A,V,\sqrt V Z)$ with $Z$ independent of $(A,V)$. Indeed continuity extends the identity to all real parameters. Fourier uniqueness in $(A,V)$ gives the conditional identity for each rational $t$, simultaneously outside one null set. The conditional first moment of $|X|$ is finite there, so the conditional characteristic function satisfies $\varphi'(t)=-tV\varphi(t)$ for all real $t$ and $\varphi(0)=1$. Solve this equation. In applications, bounded second moments allow passage of the linear term to weak limits. If the second moments converge to that of the limit, the squares are uniformly integrable, by truncation.
+
+\subsection{Averaging the boundaries between coefficient scales}\label{sec:boundary}
+Sort the coefficients of a norm-one sum in decreasing absolute value. Use successive blocks $X_j$ of nominal sizes $m_j=2^j d$ starting at $j=0$, shortening only the last. Write $P_j=\sum_{i<j}X_i$ and $w_j=\sqrt{m_j}\max_{X_j}|a|$. Then
+\[
+ \|X_j\|_2\le w_j,\qquad w_j^2\le2\|X_{j-1}\|_2^2\quad(j\ge1).
+\]
+For a Lipschitz function $g$, set $D_i=g(P_i+X_i)-g(P_i)$. Suppose that for each $i$ we have predetermined approximants to $D_i$ of $L^2$ error at most $\eps$, numbering at most $\exp(B m_i\ell)$. Assume the labels correspond to mutually orthogonal subspaces, one unit vector chosen in each, and use as weights the squared projection norms of an approximant on these population subspaces.
+
+\begin{lemma}[Boundary estimate]\label{lem:boundary}
+Suppose~\eqref{eq:weights} holds for these weights at $m=m_i$, $M=\lceil\sqrt{m_i m_j}\rceil$, $i<j$. If there are $O(1+\ell)$ blocks, $\sum_j w_j^2\le3$ and $\eps(1+\ell)^2=o(1)$, then
+\begin{equation}\label{eq:pair}
+ |\E[X_j D_i]|
+ \le C w_iw_j(2^{-(j-i)/4}+e^{-\ell/4})+O(\eps).
+\end{equation}
+Cut into runs of $W$ consecutive blocks by putting boundaries in one residue class modulo $W$, allowing shorter end runs. For each run write $B'$ for its sum and $P$ for everything preceding it. Averaging uniformly over boundary positions gives
+\begin{equation}\label{eq:avg}
+ \operatorname{avg}\sum_{\rm runs}|\E[B'(g(P)-g(0))]|
+ \le C'/W+o(1).
+\end{equation}
+The constants may depend on the description and Lipschitz bounds but are independent of $W$.
+\end{lemma}
+
+\begin{proof}
+The approximant has norm at most $\operatorname{Lip}(g)w_i+\eps$. On the top $M$ labels the coefficient norm of $X_j$ is at most $w_j\sqrt{M/m_j}$. On the others use~\eqref{eq:weights}, Bessel and Cauchy--Schwarz. Both $\sqrt{M/m_j}$ and $\sqrt{m_i/M}$ are $O(2^{-(j-i)/4})$. This proves~\eqref{eq:pair}, including the approximation error. Telescope $g(P)-g(0)$ over earlier blocks. Blocks $i,j$ occur in different runs for a proportion at most $(j-i)/W$ of offsets. Since $\sum_i w_i w_{i+r}\le3$ and $\sum_{r\ge1}r2^{-r/4}<\infty$, the geometric terms give $O(1/W)$. The other errors sum to $O((1+\ell)e^{-\ell/4}+(1+\ell)^2\eps)$.
+\end{proof}
+
+\section{How often can products repeat?}\label{sec:products}
+For a real orthonormal system $h_1,\ldots,h_N$ on any probability space with $|h_i|\le K$, define the positive operator
+\[
+ M_S=\sum_{i\ne j\in S}(h_i h_j)\otimes(h_i h_j)^*,\qquad
+ (g\otimes g^*)w=\langle w,g\rangle g .
+\]
+The pairs are ordered. In a Walsh system this operator is diagonal in the character basis, and each diagonal entry counts the ordered pairs giving that character. For arbitrary rows the operator also accounts for products that correlate without being equal.
+
+\begin{lemma}\label{lem:operator}
+Under~\eqref{eq:setup}, with high probability $\|M_S\|_{\rm op}\le32K^2D$. On that event, for every $T\subseteq S$ and $|v|\le1$ simultaneously,
+\begin{equation}\label{eq:opbound}
+ \sum_{i\ne j\in T}|\langle v h_i,h_j\rangle|^2\le32K^2D,\qquad
+ \sum_{i\ne j\in T}\|\Pi_T(v h_i h_j)\|_2^2\le32K^2|T|D.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use a matrix Chernoff argument~\cite{AW,Tr}, exposing the sample without replacement directly~\cite{GN}. All traces below are on the finite span of population products. Split $S$ uniformly into balanced parts $I,J$ of sizes $\lfloor k/2\rfloor,\lceil k/2\rceil$. Given $I$, put
+\[
+ B_j=K^{-2}\sum_{i\in I}(h_i h_j)\otimes(h_i h_j)^*\quad(j\notin I).
+\]
+Bessel applied to $w h_j$ gives $0\le B_j\le\mathrm{Id}$, and $\operatorname{tr} B_j\le |I|$. For signs and $K=1$ this is a projection since $h_j^2=1$. Applying Bessel to $w h_i$ and summing over $i\in I$ gives $\sum_{j\notin I}B_j\le |I|\mathrm{Id}$. Draw $J$ successively. At least $N-k$ labels remain before each draw, so the next conditional mean is bounded by $k\mathrm{Id}/(N-k)$.
+
+For Hermitian $A$ and $0\le B\le\mathrm{Id}$ let $f(t)=\operatorname{tr}e^{A+tB}$. Differentiating the power series gives $f'(t)=\operatorname{tr}(B e^{A+tB})$ and, in an eigenbasis with eigenvalues $\lambda_i$ of $A+tB$, the divided-difference formula~\cite[$\S$V.3]{Bh}
+\[
+ f''(t)=\sum_{i,j}|B_{ij}|^2\int_0^1 e^{u\lambda_i+(1-u)\lambda_j}\,du
+ \le\operatorname{tr}(B^2e^{A+tB})\le f'(t).
+\]
+Convexity bounds each integral by the average at the two endpoints. Hence $f(\theta)-f(0)\le (e^\theta-1)f'(0)$ for $\theta>0$.
+
+Let $Q$ be the running sum and $T_Q=\operatorname{tr}(e^{\theta Q}-\mathrm{Id})$. Set $y=e^\theta-1$. In $\operatorname{tr}(B e^{\theta Q})$ bound $\operatorname{tr}B$ by $k$ and average only $\operatorname{tr}(B(e^{\theta Q}-\mathrm{Id}))$. Positivity of $Q$ gives
+\[
+ \E[T_{Q+B}\mid\text{past}]\le(1+yk/(N-k))T_Q+yk .
+\]
+Starting from zero, iteration over at most $k$ draws gives, for large $N$,
+\[
+ \E e^{\theta\|Q_{\rm final}\|}\le1+\E T_{Q_{\rm final}}
+ \le1+yk^2\exp(2\mu y).
+\]
+The first inequality keeps only the largest eigenvalue in the nonnegative trace. Subtracting the identity has removed the ambient dimension.
+
+Given $S$, the split average of $Q_{\rm final}$ is $|I||J| M_S/(K^2k(k-1))\ge M_S/(4K^2)$. Jensen transfers the same exponential estimate to $\|M_S\|/(4K^2)$. Take $\theta=\log(1+H/\mu)$. Then
+\[
+ \PP\{\|M_S\|>20K^2H/\theta\}\le e^{-5H}(1+N^3 H)=o(1).
+\]
+We have $H/\theta\le1.6D$. For $x=H/\mu\le1$ use $\log(1+x)\ge x\log2$, and for $x\ge1$ use $\log(2+x)/\log(1+x)\le\log3/\log2$ by monotonicity. This proves the norm bound. The first inequality in~\eqref{eq:opbound} follows by testing $M_S$ on $v$, and the second by testing on $v h_l$ for each $l\in T$, each of norm at most one.
+\end{proof}
+
+For sign rows and $\sum a_i^2=1$ the estimate gives $\|X_a^2-1\|_2^2\le\|M_S\|$, by applying the synthesis operator of the products to $(a_i a_j)_{i\ne j}$. Thus a bounded $D$ gives an $L^4$ bound. When $D$ grows we will use~\eqref{eq:opbound} divided by a block size. The resulting normal approximation does not require a bounded fourth moment of the finite sums.
+
+\section{Gaussian limits on one coefficient scale}\label{sec:onescale}
+The next lemma allows an arbitrary preceding sum on a comparable number of sampled labels. We need this when many small blocks contribute to a single weighted sum.
+
+\subsection{The effect of a preceding sum}\label{sec:prefix}
+\begin{lemma}[A block and its prefix]\label{lem:block}
+In the sign setting of~\eqref{eq:setup}, take $D=o(m)$, $m\le k$. Let $B=\sum b_i h_i$ and $P$ be real sums with disjoint supports in $S$, combined size at most $C_0m$ and norms at most one. Assume $\max|b_i|\le C_0/\sqrt m$. On good samples, whenever $\|B\|_2^2\to\sigma^2$ and $P\Rightarrow P_*$,
+\begin{equation}\label{eq:block}
+ (P,B)\Rightarrow(P_*,\sigma Z),\qquad Z\ \text{independent of }P_* .
+\end{equation}
+In particular the sequence of squares $B^2$ is uniformly integrable. The coefficients of $P$ need no individual upper bound beyond its norm.
+\end{lemma}
+
+\begin{proof}
+Fix rational $t,u$ and write $v=e^{\ii(tB+uP)}$, $tB+uP=\sum_{i\in T}x_i h_i$ on the combined support. Fix a small rational $p>0$. Keep separately the $\lfloor pm\rfloor$ largest coefficients of $P$ in absolute value, or all if fewer. Call their labels $F$. Then $|x_i|=O_{p,t,u,C_0}(m^{-1/2})$ off $F$, and $\sum x_i^2\le t^2+u^2$. Form $Y$ of Section~\ref{sec:expansion} using the exact exponential on $F$ for $U$, and singletons elsewhere. In particular no label of $B$ belongs to $F$.
+
+\emph{How much information does the predictor use?} Except on a coin event of probability $o(1)$, at most $(2C_0+1)pm$ labels need describing, including $F$. This follows from the variance bound $C_0pm$ for the number retained outside $F$. For any fixed $\rho>0$ the corresponding predictors have a predetermined $L^2$ net of accuracy $\rho$ whose log size is at most
+\[
+ C_2 p m\ell + C_{p,t,u,C_0,\rho}m,\qquad C_2=C_2(C_0).
+\]
+Indeed for $m\ge D\ge\mu$, $\log(N/m)\le2\ell$. An unordered set of size $j$ costs at most $j\log(eN/j)$ in log cardinality. Sum over sizes up to the bound above and add one flag per label for membership in $F$. A Euclidean net at fixed accuracy in a ball of fixed radius in dimension $j$ costs $O(j)$ in log cardinality, by packing disjoint balls of half that accuracy. Take the centers inside the allowed set.
+
+For the exact exponential on $F$, orthogonality and $|e^{\ii x}-e^{\ii y}|\le |x-y|$ suffice. For the retained small coefficients use the local logarithm at zero
+\[
+ \log(1+(e^{\ii x}-1)/p)=\ii x/p+R_p(x),\qquad
+ |R_p'(x)|\le C_p |x|.
+\]
+All arguments lie in this neighborhood for large $m$. For two coefficient vectors $x,x'$ the difference of linear parts in the summed logs has norm at most $\|x-x'\|_2/p$. The difference of remainders is bounded pointwise by $C_p\sum_i(|x_i|+|x'_i|)|x_i-x'_i|$, hence by a fixed multiple of $\|x-x'\|_2$. Exponentiate along the segment between the two logs. Their real parts are bounded above by the partial product estimate. This proves the required Lipschitz bound independent of $m$. For each fixed parameter tuple we need only $m$ above a fixed threshold.
+
+For each net point list the $\lceil Am\rceil$ largest absolute population correlations, or the whole population if smaller. Lemma~\ref{lem:lists}(i) bounds the intersection $J_0$ with $S$ by $C_3pm$, for any fixed $C_3>C_2$. In particular $C_3$ is independent of $p,A,\rho$. One event covers all relevant $m\ge\lceil D\rceil$, since the failure sum is bounded by
+\[
+ \sum_{m\ge\lceil D\rceil}\exp\{-m[(C_3-C_2)p\ell-C_{p,t,u,C_0,\rho,A}]\}=o(1).
+\]
+By Bessel each correlation outside the list is at most $\|Y_{\rm net}\|_2/\sqrt{Am}$. On the good coin event we have
+\begin{equation}\label{eq:netcorr}
+ \|(\langle Y,h_j\rangle)_{j\in T\setminus J_0}\|_2
+ \le\rho+C_{p,t,u,C_0}/\sqrt A.
+\end{equation}
+Here and below take $\rho\le1$. The exceptional labels may depend on the coins.
+
+\emph{What do omitted coefficients recover?} By~\eqref{eq:opbound}, condition~\eqref{eq:prodcond} holds. In~\eqref{eq:expand} the off-diagonal part of the linear term has mean square at most
+\[
+ \frac{1-p}{p}\max_{i\notin F}|x_i|^2
+ \sum_{i\ne j\in T}|\langle v h_i,h_j\rangle|^2=O_{p,t,u,C_0}(D/m)=o(1).
+\]
+Here $x$ is zero off $T$. The diagonal uses $\E[v h_j^2]=\E v$. Thus on omitted labels of $B$,
+\[
+ \langle Y,h_j\rangle=c_j+e_j,\qquad
+ c_j=\langle v,h_j\rangle-\ii t b_j\E v,\qquad
+ \E_I\|e\|_2^2=o(1).
+\]
+On the support of $B$, $\|c\|_2\le1+|t|$ and $\sum_j b_j c_j=\E[Bv]-\ii t\|B\|_2^2\E v$. Taking expectation of the omitted sum of $b_j c_j$ multiplies it by $1-p$. On good coins use Cauchy--Schwarz on $J_0$ and~\eqref{eq:netcorr} off $J_0$. On bad coins bound the entire sum by $\|c\|_2$. Hence
+\begin{equation}\label{eq:omitted}
+ \begin{aligned}
+ (1-p)\left|\sum_j b_j c_j\right|
+ &\le C_0\sqrt{C_3p}\,(1+|t|)+\rho+C_{p,t,u,C_0}/\sqrt A\\
+ &\quad+\E_I\|e\|_2+(1+|t|)\PP_I(\text{bad coins}).
+ \end{aligned}
+\end{equation}
+Take $N\to\infty$, then $\rho\downarrow0$, $A\to\infty$, and finally $p\downarrow0$. Lemma~\ref{lem:diag} covers the rational tests, list parameters and integer $C_0$ at once. Tightness and~\eqref{eq:stein} with $V=\sigma^2$ give~\eqref{eq:block} in each joint limit. Matching second moments give the assertion about squares.
+\end{proof}
+
+\subsection{What survives without the sign assumption?}\label{sec:nonsign}
+\begin{proposition}\label{prop:bounded}
+For the real system of Section~\ref{sec:products} take $\sum_{i\in S}a_i^2=1$, $\max|a_i|\le B_0/\sqrt{k}$ with fixed $B_0$, and set $X=\sum a_i h_i$, $V=\sum a_i^2 h_i^2$. Let $A$ be a real sum on at most $r_N=o(k)$ population labels, with bounded coefficient norm and an optional bounded constant. The labels may overlap $S$. For each fixed real triple, uniformly over these choices,
+\[
+ \E[(X-\ii t V)e^{\ii(tX+uA+zV)}]=o_{\PP}(1).
+\]
+As a consequence, every joint limit along good samples has the form $(A_*,V_*,\sqrt{V_*}Z)$ in the order $(A,V,X)$, with $Z$ independent of $(A_*,V_*)$ and $\E V_*=1$.
+\end{proposition}
+
+\begin{proof}
+Use $T=S$, $m=k$, $U=e^{\ii(uA+zV)}$ and singleton arguments $t a_i h_i$ for all of $S$. We give the changes to~\eqref{eq:netcorr}--\eqref{eq:omitted}. The partial products are bounded by $\exp(t^2K^2/(2p^2))$. With probability $1-o(1)$ at most $2pk$ labels are retained. Their unordered support costs at most $2pk\ell+C_p k$, and the same coefficient net works, with $K^2$ in the remainder estimate. For $r=r_N>0$ the additional support costs at most
+\[
+ r\log(eN/r)+O(\log(r+1))=r\ell+r\log(ek/r)+O(\log(r+1))=o(k\ell).
+\]
+Use a fixed-accuracy net for those coefficients and the constant. Approximate $V$ by the average of $h_i^2$ over $l$ independent choices of index with probabilities $a_i^2$. Its expected squared $L^2$ error is at most $K^4/l$, so some fixed-size list suffices at any fixed accuracy. This costs $l\log N=o(k\ell)$. No relation between $\ell$ and $\log k$ is needed beyond $\ell\to\infty$. Choose accuracies so the total error is $\rho$.
+
+The log count is at most $(2p+o(1))k\ell+C_{p,t,u,z,K,B_0,\rho,\mathrm{bounds}}k$, where the last bounds are those on $A$. Thus lists of length $\lceil A_0 k\rceil$ for fixed $A_0$ meet $S$ in at most $4pk$ labels, by Lemma~\ref{lem:lists}(i). By~\eqref{eq:opbound} and $D=o(k)$ the same off-diagonal estimate holds, and~\eqref{eq:expand} gives on omitted labels
+\[
+ \langle Y,h_j\rangle=c_j+e_j,\qquad c_j=\langle v,h_j\rangle-\ii t a_j\E[vh_j^2],
+ \qquad v=e^{\ii(tX+uA+zV)} .
+\]
+Now $\|c\|_2\le1+|t|K^2$. The three contributions in~\eqref{eq:omitted} give
+\[
+ (1-p)|\E[(X-\ii tV)v]|
+ \le 2B_0\sqrt p(1+|t|K^2)+\rho+C_{p,t,K}/\sqrt{A_0}+o(1).
+\]
+The last term includes the mean norm of the error and the probability of more than $2pk$ retentions times $1+|t|K^2$. Use the same order of limits as in~\eqref{eq:omitted}. Apply~\eqref{eq:stein}, using $0\le V\le K^2$ and $\E V=1$.
+\end{proof}
+
+\section{From one scale to arbitrary weights}\label{sec:arbitrary}
+We prove the sufficient part of Theorem~\ref{thm:threshold}. A bound of order $1/\sqrt s$ can be much larger than $1/\sqrt k$. Many scales of coefficients may carry appreciable total energy even when no one scale does. We use~\eqref{eq:avg} to pay for interactions between scales and~\eqref{eq:block} to replace a group of adjacent scales at once.
+
+Use Section~\ref{sec:boundary} with $d=\lceil D\rceil$, padding with zeros up to $k$ entries. Then
+\[
+ w_0^2\le d/s\le2D/s=o(1),\qquad
+ \sum_jw_j^2\le2+o(1),\qquad k/d\le N/k .
+\]
+There are $O(1+\ell)$ blocks, and any fixed initial number of blocks have total squared weights tending to zero, since $w_j^2\le2^jd/s$.
+
+Fix rational $t$ and set $F(x)=e^{\ii tx}$, $g=F'$. To encode $D_i$ of Section~\ref{sec:boundary}, choose fewer than $2m_i$ labels, flag those in block $i$ and take a Euclidean net of accuracy $e^{-2\ell}$ for the coefficients. The support and net together cost $O(m_i\ell)$, since $m_i\ge\mu$ and $\log(N/m_i)\le2\ell$. Lipschitz continuity gives error $O_t(e^{-2\ell})$ in $L^2$. Apply~\eqref{eq:weights} to the squared population correlations for the $O((1+\ell)^2)$ pairs of block sizes. Lemma~\ref{lem:boundary} applies. For the constant part of $g$, Cauchy--Schwarz over labels gives for every offset
+\[
+ \sum_{\rm runs}|\E[B' g(0)]|
+ \le |t|\left(\sum_{l\in S}|\E h_l|^2\right)^{1/2}=o(1)
+\]
+on good samples, since the sample expectation of the sum inside is at most $k/N$ by Bessel. Thus the average of $\sum|\E[B'F'(P)]|$ is at most $C_t/W+o(1)$.
+
+For a run with sum $B'$ put $b^2=\sum_{\rm run}w_j^2$ and omit zero runs. We claim
+\begin{equation}\label{eq:run}
+ \E F(P+B')-e^{-t^2\|B'\|_2^2/2}\E F(P)
+ =\E[B'F'(P)]+o(1)b^2
+\end{equation}
+along any sequence of runs whose starting indices tend to infinity, for fixed $W$. Indeed $Y=B'/b$ has norm at most one and maximum coefficient at most $1/\sqrt{m_j}$ if $j$ starts the run. The prefix has fewer than $m_j$ labels and the run at most $2^W m_j$. Use Lemma~\ref{lem:block} with $m=\min(m_j,k)$, so $m/D\to\infty$ and the combined size is at most $(2^W+1)m$. This also covers a shortened last block. Extract limits of $b,\|Y\|_2$ and a weak limit of $P$.
+
+If $b$ has positive limit,~\eqref{eq:block} gives~\eqref{eq:run} by independence and centering, with the linear term converging by bounded second moments. If $b\to0$, Taylor expansion through degree two costs at most
+\[
+ C_t b^2\E[Y^2\min(1,b|Y|)]=o(b^2)
+\]
+in remainder, by uniform integrability of $Y^2$. Since $F''=-t^2F$, expansion of the scalar exponential leaves the quadratic difference
+\[
+ -\frac{t^2 b^2}{2}\big(\E[Y^2F(P)]-\|Y\|_2^2\E F(P)\big)=o(b^2),
+\]
+again by~\eqref{eq:block} and uniform integrability. This proves~\eqref{eq:run} by the subsequence criterion.
+
+The sum of absolute remainder errors is $o(1)$. Indeed the errors divided by $b^2$ are bounded by $C_t$ by a second-order bound. Given a tolerance, for all sufficiently large starting indices and sufficiently large sample sizes these ratios are below it; otherwise one could contradict~\eqref{eq:run} along a sequence. The remaining bounded starting indices have total $b^2=o(1)$.
+
+For run $r$ let $q_r=e^{-t^2\|B'_r\|_2^2/2}$. Orthogonality gives $\prod_r q_r=e^{-t^2/2}$. The telescoping argument, in the spirit of Lindeberg's replacement method~\cite{Li}, takes the form
+\[
+ \E F(X_a)-e^{-t^2/2}
+ =\sum_r\big(\E F(P_r+B'_r)-q_r\E F(P_r)\big)
+ \prod_{l>r}q_l ,
+\]
+where $P_r$ here denotes the prefix of run $r$. Take absolute values and average over offsets. By~\eqref{eq:run} and~\eqref{eq:avg} the limsup is at most $C_t/W$. Now send $W$ to infinity. The characteristic functions are uniformly Lipschitz since $\E X_a^2=1$, so rational tests suffice. Weak convergence and equality of second moments give $W_2$ convergence. Lemma~\ref{lem:diag} rules out a violating sequence of arrays, samples and weights. This proves~\eqref{eq:main}.\qed
+
+\section{Two ways the Walsh system can defeat normality}\label{sec:walsh}
+For $N=2^m$ index rows and columns by $\F_2^m$ and put $h_x(y)=(-1)^{x\cdot y}$. The first example selects pairs from a sparse sample. The second uses the entire sample at positive density.
+
+\subsection{A frequent product}\label{sec:frequent}
+Every nonzero shift $u$ partitions the labels into pairs $\{x,x+u\}$. Let $L_u$ count the pairs contained in $S$. Then $\|M_S\|=2\max_{u\ne0} L_u$. The expression $D$ resembles the maximum occupancy scale in independent allocation~\cite{Go,RS}. Here the $\binom{k}{2}$ pair sums are dependent, so we prove a lower bound directly.
+
+\begin{lemma}\label{lem:load}
+In the regime~\eqref{eq:setup}, with high probability $\max L_u\ge D/128$.
+\end{lemma}
+
+\begin{proof}
+If $\mu\ge H$, average over the $N-1$ shifts to get $\binom{k}{2}/(N-1)\sim\mu/2$, while $D\le3\mu$ for large $N$. Otherwise put $R=H/\log(2+H/\mu)$. For $x=H/\mu>1$, $\log(2+x)/x\le\log3$, so $\mu\le R\log3$ and $D\le1+2.1R$. When $R<32$ any pair suffices. We keep the remaining argument uniform down to $R=32$.
+
+Select labels independently with probability $q=k/(2N)$, and put $r=\lfloor R/16\rfloor\ge R/32$. A configuration consists of $r$ edges from one matching. If $U$ counts fully selected configurations, comparing the probabilities for one and two configurations gives
+\[
+ \frac{\E U^2}{(\E U)^2}
+ =\E_{E,E'} q^{-|V(E)\cap V(E')|},
+\]
+where $E,E'$ are independent uniform configurations and $V$ denotes their endpoints. Write $M_0=N/2$.
+
+The shifts agree with probability $1/(N-1)$. Then $|V(E)\cap V(E')|=2|E\cap E'|$. Expanding over subsets of the first $r$ edges and bounding inclusion of $j$ specified edges by $(r/M_0)^j$ gives conditional expectation at most
+\[
+ (1+(r/M_0)q^{-2})^r=(1+8r/\mu)^r\le e^{H/2}.
+\]
+Indeed $\log(1+8r/\mu)\le4\log(2+H/\mu)$. The same-shift contribution tends to zero.
+
+Two distinct shifts give disjoint four-cycles, the cosets of the plane they generate. Let $U_2$ count cycles with both first-matching edges in $E$. In the second matching $2U_2$ edges have both endpoints touched by $E$ and at most $2r$ have one endpoint touched. The same expansion over specified edges bounds the conditional expectation given $E$ and the shifts by
+\[
+ \exp(2r^2/(M_0q))\,(1+8r/\mu)^{2U_2}.
+\]
+Expanding over disjoint cycles yields for $z\ge1$
+\[
+ \E z^{U_2}\le\exp\left(\frac N4(r/M_0)^2(z-1)\right)
+ =\exp((r^2/N)(z-1)).
+\]
+Here $M_0 q=k/4$. Since $R\ge32$, $H/\mu\le N^{1/32}$, so $k\ge\sqrt{NH}\,N^{-1/64}$ and $z=(1+8r/\mu)^2=O(N^{1/16})$. With $r=O(H)$ both exponential bounds tend to one. The second moment ratio is therefore $1+o(1)$, and $U>0$ with high probability.
+
+Realize the independent sample as the first binomially many labels of a uniform ordering. Its size has mean $k/2$ and variance at most $k/2$, so it lies inside the first $k$ labels with high probability. Since $r\ge D/128$ in this range, the lemma follows.
+\end{proof}
+
+\subsection{A signing with small absolute mean}\label{sec:smallmean}
+On the event of Lemma~\ref{lem:load} take $l=\min(\lfloor s/2\rfloor,\max L_u)$ pairs of one shift and complete arbitrarily to $s$ selected labels. Give each pair one independent random sign, the same for both members, and use independent signs on the remaining labels. In column $y$ the pair contribution before normalization is $\pm h_x(y)(1+h_u(y))$. There are exactly two column laws over these signs, regardless of how the singletons were chosen. Half the columns see no pairs and half see doubled pairs.
+
+If $s\le CD$ and $s\to\infty$, along any subsequence with $l/s\to\alpha$ we have $\alpha\ge\min(1/2,1/(128C))>0$. The independent summands after normalization are bounded by $2/\sqrt s$. The triangular-array central limit theorem and bounded second moments give
+\begin{equation}\label{eq:walshlimit}
+ \E_\epsilon\E|X|\longrightarrow
+ \kappa\,\frac{\sqrt{1-2\alpha}+\sqrt{1+2\alpha}}2<\kappa.
+\end{equation}
+A zero limiting variance contributes zero by Cauchy--Schwarz. The strict gap is uniform on this compact range of $\alpha$ by strict concavity. Some signing does at least this poorly, proving the assertion of Theorem~\ref{thm:signed} that some $\E|X_{T,\epsilon}|$ is at most $\kappa-c_1(C)$. The absolute value test also separates the law in $W_2$.
+
+For clarity about constants, the compactness argument gives a fixed positive gap depending only on $C$ for all $s$ above some $s_0(C)$ on the matching event. Otherwise a diverging sequence of sizes and a converging subsequence of pair fractions contradict~\eqref{eq:walshlimit}. For smaller $s$ any equal-magnitude signing has at most $s_0(C)+1$ possible values. Intervals of sufficiently small common radius about that many points have total normal mass at most $1/2$ by the density bound. In every coupling at least half the mass travels at least that radius. This proves the remaining assertion of Theorem~\ref{thm:threshold}.\qed
+
+\subsection{A large absolute mean at positive density}\label{sec:density}
+Let $n=N=4^m$. Give row $(x,y)$ of the Walsh matrix the sign $(-1)^{x\cdot y}$, for $x,y\in\F_2^m$. This is a bent function~\cite{Ro}. Summing first over $y$ gives
+\[
+ \sum_{x,y}(-1)^{x\cdot y+x\cdot u+y\cdot v}=\sqrt n\,(-1)^{u\cdot v}.
+\]
+Restrict the signing to the sample. First use independent selectors of probability $k/n$, normalize by $\sqrt k$, and flip each column by its full sum sign. Every column now has mean $\sqrt{k/n}$ and variance $1-k/n$. Distinct columns have zero covariance by column orthogonality of this square matrix.
+
+If $k/n\to\lambda<1$ with $\lambda>0$, every fixed linear combination of a pair of centered columns is a sum of independent terms bounded by $O(k^{-1/2})$. Thus each pair converges jointly to independent normals with the indicated limiting means and variances. The argument holds for any sequence of distinct pairs. At $\lambda=1$ convergence to constants follows from the variance. Fourth moments are uniformly bounded, since for the centered sums the sum of fourth moments is $O(1/k)$ and the paired terms are bounded by three times the squared variance. Hence covariances of distinct absolute values tend uniformly to zero. The average absolute value converges in probability to $F(\sqrt\lambda)$, where
+\[
+ F(a)=\E|a+\sqrt{1-a^2}\,Z|.
+\]
+Couple by a common ordering and a binomial count $K'$. Row orthogonality makes the squared $L^2$ change over columns exactly $|K'-k|/k=o_{\PP}(1)$.
+
+With $\phi,\Phi$ the normal density and distribution function and $t=a/\sqrt{1-a^2}$, differentiation gives $F'(a)=2\Phi(t)-1-2t\phi(t)>0$ for $0<a<1$, since $\int_0^t\phi(x)\,dx>t\phi(t)$. Continuity and $F(0)=\kappa$ prove Theorem~\ref{thm:signed}. The construction gives a lower bound on $\max_\epsilon\E|X_\epsilon|$ at positive density.\qed
+
+\section{Random cyclic frequencies}\label{sec:cyclic}
+We now return to Theorem~\ref{thm:cyclic} and fix $\gamma$ for the rest of the proof. A square wave proves the upper bound. For the lower bound we need three properties of a typical sample: linear relations on bounded lists, clusters formed by a few shifts, and products on long lists.
+
+\subsection{Capturing a square wave}\label{sec:square}
+For $\gamma\le1/8$ put $b_0=\lfloor1/(4\gamma)\rfloor$. For each $a$ of order $q>4b_0$ request the $2b_0$ distinct frequencies $\pm(2j-1)a$, $1\le j\le b_0$. There are $n-O_{b_0}(1)$ eligible $a$, since $la=0$ has at most $l$ solutions for $l\ge1$. Each request intersects only $O_{b_0}(1)$ others, by the same count for inhomogeneous equations. A greedy choice leaves at least $c_{b_0}n$ disjoint requests. Each occurs in $S$ with probability asymptotic to $n^{-2b_0\gamma}$. Conditioning on one complete request lowers the inclusion probability of each disjoint request, by the falling-factorial formula. The count has variance at most its mean, which grows at least as a constant times $\sqrt n$. With high probability one request succeeds.
+
+On $\Z/q$ use $+1$ on $0,\ldots,\lfloor q/2\rfloor-1$ and $-1$ elsewhere. Pull this wave back via $e_a$, identifying $e^{2\pi\ii j/q}$ with $j$. At harmonic $l$, $1\le |l|\le q/2$, the geometric sum gives magnitude
+\[
+ \frac{2|\sin(\pi l\lfloor q/2\rfloor/q)|}{q|\sin(\pi l/q)|}
+ \le 1/|l|.
+\]
+For even $l$ it is zero for even $q$, and $1/(q|\cos(\pi l/(2q))|)\le\pi/(2q)$ for odd $q$. Thus the omitted energy is at most $2/(2b_0-1)+\pi^2/(4q)$, by summing the squared tail and the even terms. The variance is at least $1-1/q^2$, so the ratio is at most $4/b_0\le32\gamma$. For larger $\gamma$ use $\Delta(S)\le1$.
+
+\subsection{The real span and its small configurations}\label{sec:realspan}
+Enlarge the fitted frequencies to $S\cup(-S)$. This can only decrease the error. Discard the event of probability $o(1)$ that $n/2$ occurs when $n$ is even. Take one label $1\le i<n/2$ for each represented pair and denote the label set by $R$. By a union over choices of signs,
+\[
+ \PP(E\subseteq R)\le(3n^{-\gamma})^{|E|}.
+\]
+Use Lemma~\ref{lem:lists} with $\ell=\gamma\log n$ and $a_0=3$. In particular~\eqref{eq:weights} holds for $n^{O(m)}$ descriptions and all $1\le m,M\le n$. Use weights $|\widehat Y(i)|^2+|\widehat Y(-i)|^2$ for a function $Y$. These are the energies on mutually orthogonal two-dimensional complex subspaces. Any real sum on these pairs can be written using one real unit vector per pair,
+\[
+ h_i(x)=\sqrt2\cos(2\pi ix/n+\phi_i),\qquad X=\sum_{i\in T}a_i h_i,\quad T\subseteq R .
+\]
+Allow arbitrary phases. A bounded-norm sum on at most $m$ labels can be specified within $O(n^{-6})$ in sup norm by gridding the real sine and cosine coefficients at mesh $n^{-10}$. This takes $n^{O(m)}$ choices, including the support. The same holds for a fixed Lipschitz function of finitely many such sums and bounded constants. The Lipschitz function may be unbounded.
+
+Set $L=\lceil2/\gamma\rceil$. The following two properties hold on good samples.
+
+\sub{Finite relations}
+For any fixed homogeneous integer system on $v$ distinct labels, of rational rank $v-r$, there are $O(n^r)$ solutions. To see this, fix the free variables and use a nonsingular minor of determinant $\Delta$. By Smith normal form its kernel modulo $n$ has size at most $|\Delta|$. When $r<\gamma v$ the inclusion bound therefore excludes such a system eventually. This applies to each fixed system, including those on sublists. In particular no label of bounded order survives.
+
+\sub{Clusters}
+For any set $\mathcal D$ of at most $h$ shifts, join distinct labels in $T$ if some $\pm i\pm j$ belongs to $\mathcal D$. For fixed $h$, all components have bounded size, and at most $O_{h,\gamma}(1)$ vertices belong to components of size greater than $L$. Indeed a connected list of size $l$ has $O_{h,l}(n^{h+1})$ descriptions by shifts, root and signed spanning tree. Take $l>(h+1)/\gamma$. For $r$ disjoint connected lists of size $L+1$ there are $O_{h,r,L}(n^{h+r})$ descriptions. Take $r$ large enough that $h+r<\gamma r(L+1)$. The inclusion bound excludes both configurations with high probability. The counts cover all choices of $\mathcal D$ and all induced subgraphs.
+
+\subsection{Products on long lists}\label{sec:long}
+\begin{lemma}\label{lem:longlists}
+On good samples~\eqref{eq:prodcond} holds for every sequence $T\subseteq R$ with $m=|T|\to\infty$, uniformly in the phases.
+\end{lemma}
+
+\begin{proof}
+First, the number of signed relations $\pm i\pm j\pm k\pm l=0$ on four distinct labels of $T$ is $o(m^3)$. Otherwise for some fixed $c>0$ at least $cm$ vertices each have at least $cm^2$ incident triples, since any vertex has $O(m^2)$ such triples. Form a seed by independently selecting vertices with small fixed probability $q_0$. For each such vertex the number of its incident triples inside the seed has expectation at least $q_0^3 cm^2$ and variance $O(m^3)$. Indeed a fixed triple overlaps only $O(m)$ other incident triples, by fixing a shared label and one further label. By Chebyshev and averaging, for small enough $q_0$ some seed of size at most $2q_0m$ predicts at least $cm/2$ vertices outside it, each with at least $q_0^3 cm^2/2$ triples. Indeed the expected number of heavy vertices failing the count is $O_{q_0,c}(1)$, and the seed size exceeds $2q_0m$ with probability $o(1)$.
+
+Over the entire population the predicted list has size $O_{q_0,c}(m)$, since each seed triple yields boundedly many possibilities. The probability of such a seed and outside labels is bounded by
+\[
+ (m+1)n^{2q_0m}2^{O_{q_0,c}(m)}(3n^{-\gamma})^{cm/2}.
+\]
+Choose $2q_0<\gamma c/2$. The bound sums to $o(1)$ over large $m$. Use countably many positive rational thresholds $c$ in Lemma~\ref{lem:diag}.
+
+Form $M_T$ as in Section~\ref{sec:products}. Its squared Hilbert--Schmidt norm is the sum of $|\langle h_i h_j,h_k h_l\rangle|^2$ over ordered pairs of pairs. Expanding into characters restricts distinct labels to the relations just counted. Terms with at most two labels cost $O(m^2)$. With three distinct labels, fixing the repeated label and one other leaves boundedly many possibilities for the third. Consequently $\|M_T\|_{\rm HS}^2=o(m^3)$. For multiplication $M_w$ by $w$ with $|w|\le1$, the sum in~\eqref{eq:prodcond} is $\operatorname{tr}(M_{\bar w}\Pi_T M_w M_T)$. The first three factors form a contraction of rank at most $m$, giving the bound $\sqrt m\,\|M_T\|_{\rm HS}=o(m^2)$.
+\end{proof}
+
+\section{A conditional normal mixture for cyclic sums}\label{sec:mixture}
+For even $n$, the waves with labels $i$ and $i+n/2$ differ by the factor $(-1)^x$ when written as characters. Their sum cancels on odd points and doubles on even points. Such pairs, represented up to sign, can occur even though the order-two label itself is absent. Many pairs sharing a shift can leave a random variance. We keep their contributions together before tossing any coins.
+
+\begin{proposition}\label{prop:mixture}
+On good cyclic samples let $X=\sum_{i\in T}a_i h_i$ with $m=|T|\to\infty$ and $\max|a_i|\le K/\sqrt m$ for fixed $K$. Let $A$ be a bounded-$L^2$ real sum on $o(m)$ other sampled labels, with an optional bounded constant. Along a subsequence with $\|X\|_2^2\to\sigma^2$ one can extract a further subsequence with
+\begin{equation}\label{eq:mixture}
+ (A,X)\Rightarrow(A_*,\sqrt V Z),\qquad
+ 0\le V\le2L\sigma^2,\qquad\E V=\sigma^2,
+\end{equation}
+where $Z$ is independent of $(A_*,V)$. The squares of $X$ are uniformly integrable on this subsequence and the fourth moment of the limit is at most $6L\sigma^4$.
+\end{proposition}
+
+The variance may depend on $A_*$. Independence of the standard normal is essential, because we will use $A_*$ as a random center for a two-point approximation.
+
+\subsection{Finding the shifts that matter}\label{sec:shifts}
+For shifts $\mathcal D$ use the components of Section~\ref{sec:realspan} on $T$, splitting every oversized component into singletons. Write
+\[
+ X_C=\sum_{i\in C}a_i h_i,\qquad V_{\mathcal D}=\sum_C X_C^2,\qquad
+ B_{\mathcal D}=\sum_C\sum_{i,j\in C}|a_i a_j|.
+\]
+Then $\E V_{\mathcal D}=\|X\|_2^2$ and $0\le V_{\mathcal D}\le2 B_{\mathcal D}\le2L\|X\|_2^2$.
+
+For fixed $h=|\mathcal D|$, $V_{\mathcal D}$ is within $O_{h,L,K}(m^{-1/2})$ in $L^2$ of a real sum of boundedly many characters. Indeed inside a component $j=\pm i+d$ with $d$ a signed sum of at most $L$ shifts, by following a path. One frequency pair of $h_i h_j$ belongs to a bounded list and the other has the form $\pm2i+d'$ with $d'$ from a bounded list. This includes $i=j$. The latter contributions have bounded multiplicity, because doubling has kernel of size at most two and there are at most $L$ choices of $j$ per $i$. There are $O_L(m)$ terms of size $O_K(1/m)$, giving squared error $O_{h,L,K}(1/m)$. The absolute Fourier coefficients retained sum to at most $2B_{\mathcal D}$.
+
+Enumerate the rational triples $(t,u,z)$. Starting with $\mathcal D_1$ empty, enlarge $\mathcal D_r$ to $\mathcal D_{r+1}$ by adjoining all frequencies whose coefficient has modulus at least $1/r$ in
+\[
+ v_r=\exp(\ii(tX+uA+zV_r)),\qquad V_r=V_{\mathcal D_r},
+\]
+for the first $r$ triples. Parseval adds at most $r^3$ shifts. For every fixed stage this construction is covered by Section~\ref{sec:realspan}, regardless of the data used to choose the shifts.
+
+Pass to a common subsequence giving joint weak limits of $A,X,V_1,V_2,\ldots$ and numerical limits $\beta_r=\lim B_{\mathcal D_r}$. This is possible by tightness and diagonal selection. For fixed $l>r$, pairs together at $r$ stay together at $l$ unless the later component is oversized. The lost pairs carry total absolute coefficient weight $O_{l,\gamma,K}(1/m)$. Thus $\beta_r$ increases to a limit at most $L\sigma^2$, and
+\[
+ \limsup_n\|V_l-V_r\|_\infty\le2(\beta_l-\beta_r).
+\]
+The same inequalities hold almost surely in the joint limit, by closedness, simultaneously for all $l>r$. Hence the limiting $V_r^*$ converge in essential sup norm to a variable $V$ with the bounds and expectation in~\eqref{eq:mixture}.
+
+Fix one triple and take $r$ greater than its index. For this stage delete from $T$ all vertices in oversized components. Their number is $O_{r,\gamma}(1)$, so $X$ changes by $O_{r,\gamma,K}(m^{-1/2})$ in sup norm and $V_r$ by $O_{r,\gamma,K}(1/m)$. We keep the original lists of shifts and use the reduced $X,V_r,v_r$ in the rest of the stage. This deletion changes no limiting law. Labels now in different clusters had none of their four signed sums in $\mathcal D_r$. The corresponding Fourier coefficients of the original $v_{r-1}$ were smaller than $1/(r-1)$. Expanding $h_i h_j$ into four exponentials and comparing the two variances gives
+\begin{equation}\label{eq:tau}
+ \limsup_n\max_{C(i)\ne C(j)}|\langle v_r h_i,h_j\rangle|
+ \le\tau_r=\frac{2}{r-1}+2|z|(\beta_r-\beta_{r-1})\longrightarrow0 .
+\end{equation}
+The threshold depends on the triple and the chosen subsequence. It is uniform over all remaining pairs at that stage.
+
+\subsection{Predicting by clusters}\label{sec:clusters}
+Fix rational $p\in(0,1)$ and a positive integer $A_0$. Use Lemma~\ref{lem:expansion} with arguments $tX_C$ and prefactor $\exp(\ii(uA+zV_r))$. The sup norms of the predictor $Y$ and its partial products are bounded by $C_{p,t,K,L}$. The number of retained labels has expectation at most $pm$ and variance at most $pLm$, so it exceeds $2pm$ with probability $o(1)$.
+
+On the remaining coin outcomes $Y$ can be approximated in $L^2$ to $o(1)$ with at most $n^{bpm}$ predetermined descriptions, for an absolute $b$. Encode the retained labels, gridded sine and cosine coefficients and one cluster identifier per label. Encode $A$ allowing at most $pm$ labels, which is eventually enough since its length is $o(m)$. Finally encode the bounded character approximation to $V_r$ and its gridded coefficients. The last cost is $n^{O_{r,L}(1)}$, absorbed for fixed $r,p$ as $m\to\infty$. Each gridded coefficient takes at most a fixed power of $n$ choices for large $n$. The mesh in Section~\ref{sec:realspan} changes the product by $o(1)$ by telescoping, since partial products remain bounded also after rounding, by the squared-argument bound of Lemma~\ref{lem:expansion}. The variance approximation changes the prefactor by $o(1)$ in $L^2$. Keep only descriptions with norm at most $C_{p,t,K,L}+1$. The exponent constant $b$ is independent of $p,r,A_0$.
+
+List the top $A_0m$ population pairs by energy of each approximant. Lemma~\ref{lem:lists}(i) with $b$ there replaced by $bp/\gamma$ shows that at most $2bpm/\gamma$ sampled labels lie on each list. Take $J$ to be those in $T$. Off $J$, each pair has approximant energy at most $(C_{p,t,K,L}+1)^2/(A_0m)$ by Parseval. Consequently
+\begin{equation}\label{eq:list}
+ |J|\le2bpm/\gamma,\qquad
+ \|(\langle Y,h_j\rangle)_{j\in T\setminus J}\|_2
+ \le C'_{p,t,K,L}/\sqrt{A_0}+o(1).
+\end{equation}
+When the population is smaller, list it all. The rule is fixed even though $J$ depends on every coin.
+
+\subsection{Noise on the exceptional list}\label{sec:noise}
+By Lemmas~\ref{lem:longlists} and~\ref{lem:expansion}, writing $v=v_r$,
+\[
+ \Pi_T Y=\Pi_T\left(v+\ii t v\sum_C\xi_C X_C\right)+e,\qquad
+ \E_I\|e\|_2^2=o(1).
+\]
+For $j$ in an omitted cluster the coefficient before the error is $c_j+Z_j$, where
+\[
+ c_j=\langle v(1-\ii tX_{C(j)}),h_j\rangle,\qquad
+ Z_j=\ii t\sum_{C\ne C(j)}\xi_C\langle v X_C,h_j\rangle .
+\]
+Now $\sum_j a_j c_j=\E[(X-\ii tV_r)v]$ exactly. Bessel and $\sum_C |C|\|X_C\|_2^2\le LK^2$ bound $\|c\|_2$ independently of $p,r$. The noise has mean zero conditional on omission of $C(j)$. This alone gives no cancellation on the random list $J$.
+
+For a fixed $j$, let $d_C=\ii t\langle v X_C,h_j\rangle$ for $C\ne C(j)$. Equation~\eqref{eq:tau} gives $\max|d_C|\le C_{t,K,L}(\tau_r+o(1))/\sqrt m$. Cauchy--Schwarz within each cluster and Bessel applied to $\bar v h_j$ give
+\[
+ \sum_C|d_C|^2
+ \le t^2 LK^2 m^{-1}\sum_i|\langle v h_i,h_j\rangle|^2\le t^2 LK^2/m.
+\]
+In the fourth moment expansion only two pairs or a single repeated index survive. Using $\E_I\xi_C^2\le p^{-1}$ and $\E_I\xi_C^4\le p^{-3}$ gives
+\begin{equation}\label{eq:fourth}
+ \E_I|Z_j|^4\le C_{t,K,L}m^{-2}
+ \left(p^{-2}+(\tau_r+o(1))^2p^{-3}\right).
+\end{equation}
+Hölder on any list obeying~\eqref{eq:list}, then expectation, bounds the absolute noise contribution on omitted labels of that list by
+\[
+ \frac K{\sqrt m}(2bpm/\gamma)^{3/4}
+ \left(\sum_j\E_I|Z_j|^4\right)^{1/4}
+ \le C_{\gamma,t,K,L}(p^{1/4}+\sqrt{\tau_r})+o(1).
+\]
+The deterministic part on $J$ costs at most $K\sqrt{2bp/\gamma}\|c\|_2$.
+
+Take the coin expectation of the sum of $a_j\langle Y,h_j\rangle$ over all omitted labels. The expansion gives $(1-p)\sum_j a_j c_j+o(1)$ by conditional centering. To bound the same sum, use~\eqref{eq:list} off $J$, the estimates above on $J$, and $K\|Y\|_2$ on bad coins. The mean norm of $e$ tends to zero. Thus
+\[
+ \begin{aligned}
+ (1-p)\limsup_n|\E[(X-\ii tV_r)v_r]|
+ &\le C_{p,t,K,L}''
+ /\sqrt{A_0}\\
+ &\quad +C_{\gamma,t,K,L}(\sqrt{p/\gamma}+p^{1/4}+\sqrt{\tau_r}).
+ \end{aligned}
+\]
+To specify the limits, first choose the joint subsequence, then the triple, stage $r$, $p$ and $A_0$. Take $n\to\infty$ as displayed, then $A_0\to\infty$, $r\to\infty$ and finally $p\downarrow0$. The left side passes to the joint limit by bounded second moments of $X$ and essential uniform convergence of $V_r^*$. Equation~\eqref{eq:stein} proves~\eqref{eq:mixture}. Since $\E V=\sigma^2$, the squares are uniformly integrable, and $3\E V^2\le6L\sigma^4$ bounds the fourth moment of the limit.\qed
+
+\section{Energy at large values}\label{sec:energy}
+A fourth moment bound on all finite sums would be too much to ask. For example, align all phases at zero and give the $|R|$ waves equal coefficients $1/\sqrt{|R|}$. The point zero alone contributes $4|R|^2/n$ to the fourth moment, which diverges for $\gamma<1/2$, even though it contributes just $2|R|/n$ to the second moment. We use fourth moments only for limits of normalized groups of blocks. Proposition~\ref{prop:mixture} covers growing groups. We next treat groups of bounded size.
+
+\subsection{A torus estimate for bounded lists}\label{sec:torus}
+Fix the length $v$ of a list. Pass to a subsequence on which the phases and bounded coefficients converge and each fixed integer relation among the labels eventually holds or eventually fails. Let $\Lambda\subseteq\Z^v$ be the lattice of eventual relations. The vector of angles $(i x/n)_i$ modulo one converges in law to Haar measure on $G=\Lambda^\perp\subseteq(\R/\Z)^v$. Indeed integration of every character converges to the indicator of $\Lambda$.
+
+By integer diagonalization the identity component $G_0$ is a torus, and the coordinate characters on it have integer frequency vectors $u_i$. One can take as columns a lattice basis of the integer nullspace of a matrix of generators of $\Lambda$ and read the $u_i$ from its rows. On every sublist $J$,
+\begin{equation}\label{eq:rank}
+ \operatorname{rank}\{u_i:i\in J\}\ge\gamma |J|.
+\end{equation}
+Indeed the space of dependencies supported on $J$ is the intersection of the real span of $\Lambda$ with the coordinate space on $J$. It has a rational basis which, after clearing denominators and multiplying by fixed integers, lies in $\Lambda$. Section~\ref{sec:realspan} applied to those fixed relations gives~\eqref{eq:rank}. In particular no $u_i$ vanishes. Distinct characters can coincide on $G_0$, as in the order-two example of Section~\ref{sec:mixture}. Orthogonality of the waves holds on all of $G$ by passage to the limit.
+
+\begin{lemma}\label{lem:torus}
+For each limiting real sum $Y$ on this list, and also for a difference of two translates,
+\begin{equation}\label{eq:L4}
+ \E Y^4\le12L\|Y\|_2^4.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use a change of metric related to radial isotropic position~\cite{Br,Fo}. Minimize over real $t_i$ the function
+\[
+ \log\det\left(I+\sum_i e^{t_i}u_i u_i\Tr\right)-L^{-1}\sum_i t_i .
+\]
+By Cauchy--Binet the log determinant is at least the maximum weight of an independent subset, since nonzero Gram determinants are positive integers. Greedily select independent vectors in decreasing order of positive weight. At each positive threshold those selected above it span all vectors above it. Integrating the rank bound~\eqref{eq:rank} over thresholds gives weight at least $\gamma\sum t_i^+$. As $1/L\le\gamma/2$, the function tends to infinity with $\|t\|$.
+
+At the minimum call the matrix inside the determinant $M$. Differentiating gives $e^{t_i}\|M^{-1/2}u_i\|^2=1/L$. For the unit directions $v_i$ of $M^{-1/2}u_i$,
+\[
+ \sum_i v_i v_i\Tr=L(I-M^{-1})\le LI .
+\]
+Use the heat semigroup $P_t$ with gradient $M^{-1/2}\nabla$ in torus coordinates on each coset of $G_0$. Write this gradient as $\nabla_M$. It damps the $i$th wave by $e^{-\lambda_i t}$ with $\lambda_i=4\pi^2\|M^{-1/2}u_i\|^2$. Applying the direction bound to the sine factors in the gradient gives
+\[
+ \|\nabla_M P_tY\|_\infty^2\le2L\sum_i a_i^2\lambda_i e^{-2\lambda_i t}.
+\]
+Every wave decays because $u_i\ne0$. Differentiate $\E(P_tY)^4$, integrate by parts on each component and average. Since $\|P_tY\|_2\le\|Y\|_2$ on $G$,
+\[
+ \E Y^4=12\int_0^\infty\E[(P_tY)^2|\nabla_M P_tY|^2]\,dt
+ \le12L\|Y\|_2^4 .
+\]
+Here $\int_0^\infty\lambda_i e^{-2\lambda_i t}dt=1/2$ and $\sum a_i^2=\|Y\|_2^2$. Differences of translates only change the amplitudes and phases on the original labels.
+\end{proof}
+
+\subsection{Summing the scales without a logarithmic loss}\label{sec:scales}
+\begin{proposition}\label{prop:tail}
+For every norm-one real sum $Y$ on $R$ along good samples and every fixed $0<t\le1$,
+\begin{equation}\label{eq:tail}
+ \limsup_n\E[Y^2\ones_{\{|Y|>4/t\}}]
+ \le12\sqrt{12}\,\sqrt L\,t<42\sqrt L\,t .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the nonnegative function
+\[
+ F(x)=x^2/2+(\cos(tx)-1)/t^2,\qquad g=F',\qquad
+ 0\le F''(x)=1-\cos(tx)\le\min(2,t^2x^2/2).
+\]
+Then $F(x)\ge x^2/4$ for $|x|>4/t$, and $F''(x)^2\le t^2 x^2$. Use Section~\ref{sec:boundary} with $d=1$, so $\sum w_j^2\le3$. The grid in Section~\ref{sec:realspan} encodes each $D_i$ there to $O(n^{-6})$ with $n^{O(2^i)}$ descriptions. As $\ell=\gamma\log n$, Lemma~\ref{lem:boundary} applies with constants depending on $\gamma$. We can take rational $t$ first and extend~\eqref{eq:tail} by taking rational parameters decreasing to $t$ for $t<1$. Since $g(0)=0$, the average total absolute linear cost is at most $C_\gamma/W+o(1)$.
+
+For a run $B'$ after prefix $P$ put $a^2=\sum_{\rm run}w_j^2$. For $a>0$ the normalized run $U=B'/a$ has norm at most one. If it starts at $j$ and contains $m$ labels, its maximum coefficient is at most $2^{-j/2}\le2^{W/2}/\sqrt m$. For fixed $W$, every sequence of runs has a subsequence on which $U$ has a limit of fourth moment at most $12L$ and $U^2$ is uniformly integrable. For growing $m$ use Proposition~\ref{prop:mixture} with zero accompanying sum. For bounded $m$ use Lemma~\ref{lem:torus} and uniform boundedness.
+
+The Taylor remainder of $\E F(P+B')$ after the linear term is bounded above by
+\[
+ a^2\int_0^1\E[U^2 F''(P+uB')]\,du .
+\]
+For any $0\le u\le1$, $\E F''(P+uB')^2\le t^2$ by orthogonality. Replace $U^2$ by $\min(U^2,M)$ and use Cauchy--Schwarz. Along the extracted subsequence the truncated fourth moment converges and is bounded in the limit by $12L$. The discarded term costs at most $2\E[U^2\ones_{\{U^2>M\}}]$. Let $M\to\infty$. This bounds the remainder by $(\sqrt{12L}\,t+o(1))a^2$ uniformly over runs and $u$, since a violating sequence would admit the same extraction.
+
+Telescope from zero and average over offsets. Using $\sum_{\rm runs}a^2=\sum_j w_j^2\le3$ gives
+\[
+ \limsup_n\E F(Y)\le3\sqrt{12L}\,t+C_\gamma/W .
+\]
+Send $W$ to infinity after $n$. Multiplication by four gives~\eqref{eq:tail}. The sampling constants disappear in this order of limits.
+\end{proof}
+
+\section{Where a binary approximation must lose energy}\label{sec:loss}
+We prove the lower bound of Theorem~\ref{thm:cyclic}. Suppose on good samples that a nonconstant sign $f$ has mean $m_f$, variance $v>0$ and projection $m_f+Y$ on the constant and the enlarged sample. Write $e=f-m_f-Y$. We will rule out
+\begin{equation}\label{eq:rule}
+ \delta=\|e\|_2^2\le d_0 v/L .
+\end{equation}
+Use the absolute constants
+\[
+ v_0=10^{-10},\qquad \theta_0=10^{-12},\qquad b_1=10^{-16},\qquad
+ \eta=10^{-3},\qquad d_0=10^{-22}.
+\]
+Pass to subsequences whenever needed. We have $\|Y\|_2^2=v-\delta$. The strategy is to cut off a tail with a small prescribed energy. If much of that energy lies far beyond the cut, the tail cannot correlate with a rounding of the prefix. If the energy stays near the cut, the conditional normal component forces error.
+
+\subsection{Neither a rare sign nor a bounded head suffices}\label{sec:head}
+First, $v\ge v_0/L$ eventually. Otherwise the minority sign has mass at least $v/4$, since $v=4p(1-p)$ for minority mass $p$. There $|f-m_f|\ge1$. Outside a set of mass at most $4\delta$ we have $|e|\le1/2$, forcing $|Y|\ge1/2$ on at least $v/8$ of the space. Thus $Y/\|Y\|_2$ has at least $1/32$ of its energy at magnitudes at least $\sqrt{L/v_0}/2$. Equation~\eqref{eq:tail} with $t=10\sqrt{v_0/L}$ bounds the limsup by $420\sqrt{v_0}<1/32$.
+
+Put $r=b_1/L$ and sort the coefficients of $Y$ by decreasing magnitude. Suppose a bounded head $H_0$ leaves squared tail at most $r$. Then $\|H_0\|_2^2\ge v_0/(2L)$ and $\|f-m_f-H_0\|_2^2\le(d_0+b_1)/L$. Pass to the torus limit of Section~\ref{sec:torus}, including a limit of the mean. Using the same symbols there,
+\[
+ \E\operatorname{dist}(m_f+H_0,\{-1,1\})^2\le(d_0+b_1)/L.
+\]
+As $y$ varies on the identity component, the squared norm of $D_y=H_0(\cdot+y)-H_0$ varies continuously from zero and has average $2\|H_0\|_2^2$, since every wave is nonconstant there. Connectedness gives a $y$ with $\|D_y\|_2^2=\theta_0/L$. Its squared distance from $\{0,\pm2\}$ has expectation at most $4(d_0+b_1)/L$, by subtracting two nearest signs. For $|D_y|\le1$ this distance equals $|D_y|$. For larger magnitudes bound the energy by the fourth moment in~\eqref{eq:L4}. We obtain
+\[
+ \theta_0\le4(d_0+b_1)+12\theta_0^2<\theta_0 ,
+\]
+a contradiction. This translation takes place only in the limiting group.
+
+\subsection{The cut and the distant tail}\label{sec:distant}
+Let $k_*$ be the least rank after which the squared tail is at most $r$. By the preceding argument $k_*\to\infty$, and the tail tends to $r$, since the square at rank $k_*$ is at most $1/k_*$. Pad by zeros as needed. Extract all limits
+\[
+ q_j=\lim_n\sum_{l>\lfloor2^j k_*\rfloor}a_l^2\quad(j\in\Z),
+ \qquad q=\lim_{j\to\infty}q_j .
+\]
+Thus $q_0=r$ and $0\le q\le r$.
+
+Suppose $q\ge\eta r$. Choose integers $J_n\to\infty$ slowly enough that the tails at $s=2^{J_n}k_*$ and $s'=2^{2J_n}k_*$ both tend to $q$. For instance, keep $J_n=j$ until convergence at the next pair of fixed indices is within $1/(j+1)$ thereafter. Split $m_f+Y=P+M+B$ at these cuts. Then $\|M\|_2\to0$ and $\|B\|_2^2\to q$. Use the clipped function $g(x)=\max(-1,\min(1,2x))$.
+
+We claim $\langle B,g(P)\rangle\to0$. Grid $P$ as in Section~\ref{sec:realspan}. Among the top $A_0s$ pair energies of the resulting approximation to $g(P)$, the coefficients of $B$ have squared sum at most $A_0s/s'$ by their ranks. Beyond these pairs,~\eqref{eq:weights} bounds the sampled energy of the approximation by $O_\gamma(1/A_0+n^{-\gamma/2})$. Use Cauchy--Schwarz and send $A_0$ to infinity after $n$. If the cutoff exceeds the population, use the entire list.
+
+But $\langle B,f\rangle=\|B\|_2^2$ by projection. Also $g(P)=f$ when $|B|\le1/4$ and $|e+M|\le1/4$. It follows that
+\[
+ \|f-g(P)\|_2^2\le64\,\E[B^2\ones_{\{|B|>1/4\}}]+64\|e+M\|_2^2.
+\]
+Apply~\eqref{eq:tail} to $B/\|B\|_2$ with $t=20\sqrt q$. This is admissible since $q\le r$, and $4\|B\|_2/t\to1/5<1/4$. The first expectation has limsup at most $20\cdot42\sqrt{Lq}\,q$. Cauchy--Schwarz gives $q\le\limsup\|f-g(P)\|_2^2$, so
+\[
+ q\le1280\cdot42\sqrt{b_1}\,q+64d_0/L .
+\]
+The coefficient of $q$ on the right is less than $1/2$, while $64d_0<\eta b_1/2$, a contradiction.
+
+\subsection{Energy near the cut}\label{sec:near}
+It remains that $q<\eta r$. Put $q_-=\lim_{j\to\infty}q_{-j}$. Choose $J_n\to\infty$ slowly enough that the tail at $\lfloor2^{-J_n}k_*\rfloor$ tends to $q_-$. Let $A$ consist of the mean and the prefix to that rank. For large fixed $J$ take $X$ on ranks $(2^{-J}k_*,2^J k_*]$. The gap between $A$ and $X$ has limiting energy $q_--q_{-J}$, and the tail after $X$ has limiting energy $q_J$. Consequently
+\begin{equation}\label{eq:cut}
+ \begin{aligned}
+ \lim_n\|X\|_2^2&=q_{-J}-q_J\ge r-q_J,\\
+ \limsup_n\E\operatorname{dist}(A+X,\{-1,1\})^2
+ &\le d_0/L+q_--q_{-J}+q_J .
+ \end{aligned}
+\end{equation}
+For the second line compare with $f$ and use orthogonality. The block has at most $2^J k_*$ labels, each coefficient $O_J(k_*^{-1/2})$, and positive limiting energy for large $J$. Thus it has at least $c_J k_*$ nonzero terms for some $c_J>0$. The prefix uses $o(k_*)$ labels. Proposition~\ref{prop:mixture} applies at this fixed $J$.
+
+For any center and any standard deviation $\sigma>0$, a normal variable lies within $\sigma/8$ of either sign with probability at most $1/(2\sqrt{2\pi})$, by total interval length and the maximum density. Its expected squared distance to the two signs is therefore at least $\sigma^2/100$, valid also at $\sigma=0$. Condition on $(A_*,V)$ in~\eqref{eq:mixture}. Lower semicontinuity gives a lower bound $\E V/100$ on the limiting inferior error along the extracted sequence. By~\eqref{eq:cut}, sending $J\to\infty$ gives
+\[
+ (r-q)/100\le d_0/L+q .
+\]
+This contradicts $(1-\eta)b_1/100>d_0+\eta b_1$. Thus~\eqref{eq:rule} is impossible. Lemma~\ref{lem:diag} gives the high-probability conclusion, and $L\le3/\gamma$ yields $d_0/L\ge10^{-23}\gamma$. Since the original sample has no smaller error than the enlarged one, Theorem~\ref{thm:cyclic} follows.\qed
+
+\subsection{Why the group matters}\label{sec:group}
+On $\F_3^m$ of order $n$, for $\gamma<1/2$ the expected number of fully sampled opposite pairs is asymptotic to $n^{1-2\gamma}/2$. Disjoint requests have nonpositive covariance, as in Section~\ref{sec:square}. With high probability one pair occurs, and a nonconstant sign function of the corresponding three-valued character uses only that pair and the constant. The gap is zero. For $\gamma>1/2$, with high probability there is no complete pair, so conjugate symmetry forces loss at least $1/2$. A sign function of any sampled character attains equality. Thus the cyclic hypothesis in Theorem~\ref{thm:cyclic} affects even the order of the gap.
+
+\section{Open questions}\label{sec:questions}
+\sub{A rate of convergence}
+No rate is proved in Theorems~\ref{thm:threshold} and~\ref{thm:signed}. How quickly do $\min_\epsilon\E|X_\epsilon|$ and $\max_\epsilon\E|X_\epsilon|$ approach $\kappa$ when $k/N\to0$? Is the excess of the maximum over $\kappa$ of order $\sqrt{k/N}$?
+
+\sub{Other arrays at positive density}
+At fixed positive density the bent signing of Section~\ref{sec:density} gives only a lower bound on the maximum, and only for Walsh matrices of order $4^m$. Does the maximum stay above $\kappa$ at positive density for Paley matrices, or for generic orthogonal arrays?
+
+\sub{Arrays with a weaker threshold}
+The threshold in Theorem~\ref{thm:threshold} is necessary for Walsh matrices. Which arrays, for example Paley matrices, allow a smaller spread parameter than $D$? A large product operator detects correlation among products. The Walsh construction also uses exact equalities between them. It would be useful to distinguish these effects.
+
+\sub{The constant in Theorem~\ref{thm:cyclic}}
+In Theorem~\ref{thm:cyclic} the square wave supplies the upper bound. Is it asymptotically optimal as $\gamma$ decreases after the large-order limit? The proof of the lower bound loses constants in the tail estimate and in the final choice of cut. Even the existence of a limiting minimum for each fixed $\gamma$ is a separate question.
+
+\section*{Role of AI}
+AI assisted the derivations, numerical checks, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+
+\setlength{\itemsep}{2pt}
+\begin{thebibliography}{99}
+\bibitem{AS} N.~Alon and J.~H. Spencer, \emph{The Probabilistic Method}, 4th ed., Wiley, 2016. See $\S$2.5, Unbalancing lights.
+\bibitem{AW} R.~Ahlswede and A.~Winter, Strong converse for identification via quantum channels, \emph{IEEE Trans. Inform. Theory} \textbf{48} (2002), 569--579.
+\bibitem{Ba} T.~Banica, The glow of Fourier matrices: universality and fluctuations, \href{https://arxiv.org/abs/1403.2108v3}{arXiv:1403.2108v3} (2014).
+\bibitem{BBR} A.~Bazarova, I.~Berkes and M.~Raseta, On trigonometric sums with random frequencies, \emph{Studia Sci. Math. Hungar.} \textbf{55} (2018), 141--152. \href{https://doi.org/10.1556/012.2018.55.1.1389}{doi:10.1556/012.2018.55.1.1389}.
+\bibitem{BCG1} S.~G. Bobkov, G.~P. Chistyakov and F.~Götze, Berry--Esseen bounds for typical weighted sums, \href{https://arxiv.org/abs/1709.06848v1}{arXiv:1709.06848v1} (2017).
+\bibitem{BCG2} S.~G. Bobkov, G.~P. Chistyakov and F.~Götze, Normal approximation for weighted sums under a second order correlation condition, \href{https://arxiv.org/abs/1906.09063v1}{arXiv:1906.09063v1} (2019).
+\bibitem{BG} S.~G. Bobkov and F.~Götze, On the central limit theorem along subsequences of noncorrelated observations, \emph{Theory Probab. Appl.} \textbf{48} (2004), 604--621. \href{https://doi.org/10.1137/S0040585X97980737}{doi:10.1137/S0040585X97980737}.
+\bibitem{BG2} S.~G. Bobkov and F.~Götze, Concentration inequalities and limit theorems for randomized sums, \emph{Probab. Theory Related Fields} \textbf{137} (2007), 49--81. \href{https://doi.org/10.1007/s00440-006-0500-9}{doi:10.1007/s00440-006-0500-9}.
+\bibitem{Bh} R.~Bhatia, \emph{Matrix Analysis}, Graduate Texts in Mathematics~169, Springer, 1997.
+\bibitem{BIK1} W.~Burstein, A.~Iosevich and B.~Krause, Bourgain's $\Lambda(p)$ selection theorem: a greedy proof with polynomial failure bounds, \href{https://arxiv.org/abs/2609.12566}{arXiv:2609.12566} (2026).
+\bibitem{BIK2} W.~Burstein, A.~Iosevich and B.~Krause, Fourier ratio and restricted isometry via entropic descent, \href{https://arxiv.org/abs/2609.22568v3}{arXiv:2609.22568v3} (2026).
+\bibitem{BIK3} W.~Burstein, A.~Iosevich and B.~Krause, A hierarchical online-compression approach to proportional subsets of bounded orthonormal systems, \href{https://arxiv.org/abs/2610.39025v1}{arXiv:2610.39025v1} (2026).
+\bibitem{Bo} S.~G. Bobkov, Concentration of normalized sums and a central limit theorem for noncorrelated random variables, \emph{Ann. Probab.} \textbf{32} (2004), 2884--2907. \href{https://doi.org/10.1214/009117904000000720}{doi:10.1214/009117904000000720}.
+\bibitem{Bou} J.~Bourgain, Bounded orthogonal systems and the $\Lambda(p)$-set problem, \emph{Acta Math.} \textbf{162} (1989), 227--245. \href{https://doi.org/10.1007/BF02392838}{doi:10.1007/BF02392838}.
+\bibitem{Br} F.~Barthe, On a reverse form of the Brascamp--Lieb inequality, \emph{Invent. Math.} \textbf{134} (1998), 335--361. \href{https://arxiv.org/abs/math/9705210}{arXiv:math/9705210}.
+\bibitem{BS} T.~A. Brown and J.~H. Spencer, Minimization of $\pm1$ matrices under line shifts, \emph{Colloq. Math.} \textbf{23} (1971), 165--171. \href{https://doi.org/10.4064/cm-23-1-165-171}{doi:10.4064/cm-23-1-165-171}.
+\bibitem{Fo} J.~Forster, A linear lower bound on the unbounded error probabilistic communication complexity, \emph{J. Comput. System Sci.} \textbf{65} (2002), 612--625. \href{https://www.sciencedirect.com/science/article/pii/S0022000002000193}{Journal article}.
+\bibitem{FS} P.~C. Fishburn and N.~J.~A. Sloane, The solution to Berlekamp's switching game, \emph{Discrete Math.} \textbf{74} (1989), 263--290. \href{https://doi.org/10.1016/0012-365X(89)90141-6}{doi:10.1016/0012-365X(89)90141-6}.
+\bibitem{Ga} V.~F. Gaposhkin, Lacunary series and independent functions, \emph{Russian Math. Surveys} \textbf{21}, no.~6 (1966), 1--82. \href{https://doi.org/10.1070/RM1966v021n06ABEH001196}{doi:10.1070/RM1966v021n06ABEH001196}.
+\bibitem{GMPT} O.~Guédon, S.~Mendelson, A.~Pajor and N.~Tomczak-Jaegermann, Majorizing measures and proportional subsets of bounded orthonormal systems, \emph{Rev. Mat. Iberoam.} \textbf{24} (2008), 1075--1095. \href{https://ems.press/content/serial-article-files/38266?nt=1}{Journal text}.
+\bibitem{GN} D.~Gross and V.~Nesme, Note on sampling without replacing from a finite collection of matrices, \href{https://arxiv.org/abs/1001.2738v2}{arXiv:1001.2738v2} (2010).
+\bibitem{Go} G.~H. Gonnet, Expected length of the longest probe sequence in hash code searching, \emph{J. ACM} \textbf{28} (1981), 289--304. \href{https://doi.org/10.1145/322248.322254}{doi:10.1145/322248.322254}.
+\bibitem{Ho} W.~Hoeffding, Probability inequalities for sums of bounded random variables, \emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13--30.
+\bibitem{K1} J.~Kline, Partial Hadamard matrices with deficit near $n^{2/3}$, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25221567}{doi:10.5281/zenodo.25221567}.
+\bibitem{K2} J.~Kline, Which deficits occur for maximal partial Hadamard matrices?, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25263931}{doi:10.5281/zenodo.25263931}.
+\bibitem{K3} J.~Kline, Prescribing the size of maximal partial Hadamard matrices, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25257488}{doi:10.5281/zenodo.25257488}.
+\bibitem{Li} J.~W. Lindeberg, Eine neue Herleitung des Exponentialgesetzes in der Wahrscheinlichkeitsrechnung, \emph{Math. Z.} \textbf{15} (1922), 211--225.
+\bibitem{Mc} C.~McDiarmid, On the method of bounded differences, in \emph{Surveys in Combinatorics, 1989}, 148--188.
+\bibitem{Mo} G.~W. Morgenthaler, A central limit theorem for uniformly bounded orthonormal systems, \emph{Trans. Amer. Math. Soc.} \textbf{79} (1955), 281--311.
+\bibitem{Or} W.~P. Orrick, Switching operations for Hadamard matrices, \emph{SIAM J. Discrete Math.} \textbf{22} (2008), 31--50. \href{https://doi.org/10.1137/050641727}{doi:10.1137/050641727}.
+\bibitem{Ro} O.~S. Rothaus, On ``bent'' functions, \emph{J. Combin. Theory Ser.~A} \textbf{20} (1976), 300--305. \href{https://doi.org/10.1016/0097-3165(76)90024-8}{doi:10.1016/0097-3165(76)90024-8}.
+\bibitem{RS} M.~Raab and A.~Steger, ``Balls into bins''---a simple and tight analysis, in \emph{RANDOM 1998}, Lecture Notes in Comput. Sci.~1518, 159--170.
+\bibitem{St} C.~Stein, A bound for the error in the normal approximation to the distribution of a sum of dependent random variables, in \emph{Proc. Sixth Berkeley Symp. Math. Statist. Probab.}, vol.~2 (1972), 583--602.
+\bibitem{Ta} M.~Talagrand, Selecting a proportion of characters, \emph{Israel J. Math.} \textbf{108} (1998), 173--191.
+\bibitem{Ti} A.~N. Tikhomirov, On the rate of convergence in the central limit theorem for weakly dependent random variables, \emph{Theory Probab. Appl.} \textbf{25} (1981), 790--809. \href{https://www.mathnet.ru/eng/tvp1233}{Journal record}.
+\bibitem{Tr} J.~A. Tropp, User-friendly tail bounds for sums of random matrices, \emph{Found. Comput. Math.} \textbf{12} (2012), 389--434. \href{https://doi.org/10.1007/s10208-011-9099-z}{doi:10.1007/s10208-011-9099-z}.
+\end{thebibliography}
+\end{document}

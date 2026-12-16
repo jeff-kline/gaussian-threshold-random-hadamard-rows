@@ -1,0 +1,88 @@
+# Audit ledger
+
+Each finding gets one label (error, gap, missing hypothesis, sharpening, documentation) and a disposition.
+
+## Source-note audits (16 December 2026)
+
+| Note | Stage 1 | Stage 2 | Priority | Record |
+|---|---|---|---|---|
+| Weighted threshold (Theorem 1) | NOT-BROKEN | VERIFIED | not anticipated in sources read | [reports/weighted-threshold](reports/weighted-threshold/README.md) |
+| Random-row switching (Theorem 2) | NOT-BROKEN | VERIFIED | not anticipated in sources read | [reports/switching](reports/switching/README.md) |
+| Sharp gap (Theorem 3) | NOT-BROKEN | VERIFIED | not anticipated in sources read | [reports/sharp-gap](reports/sharp-gap/README.md) |
+
+Corrections found in those audits and their dispositions are in each folder's README. The drafting record of the assembled draft is [reports/draft-review-log.md](reports/draft-review-log.md).
+
+## Assembled paper
+
+| Review | Verdict | Record |
+|---|---|---|
+| Stage 1, isolated attack on the statement packet (SHA-256 e7c7e85e…) | NOT-BROKEN; report sealed, SHA-256 f64b05ffb3f660613376ac703b2d7aaa6e40b7a51daa05ffaf0c408ca7c0046d | [stage1-assembled.md](reports/stage1-assembled.md) |
+| Stage 2, end-to-end proof audit of `paper/main.tex` (SHA-256 c7ea91c6…) | VERIFIED, including the new uniform bound $\max L_u\ge D/128$ of Section 6.1 and the constant $c(C)$; the forwarded Stage 1 suspicions are resolved in the report; nine documentation or optional findings, no gap; report SHA-256 bb01a6708c892b0e71a1c81de3d8945bcd3466d4e7c521dd6ac09da420d4265b | [assembled-paper.md](reports/assembled-paper.md) |
+| Prior-work search on the assembled claims | no earlier statement of Theorems 1–3 found; device partly anticipated (history counting of Burstein, Iosevich and Krause); report SHA-256 972c4adf…, log SHA-256 9246a2e6… | [priority-assembled.md](reports/priority-assembled.md), [P1-SEARCH-LOG.md](P1-SEARCH-LOG.md) |
+| Claims-consistency audit | no error or missing hypothesis; documentation and sharpening findings; report SHA-256 ef476c06… | [claims.md](claims.md) |
+
+### Dispositions of the proof-audit findings
+
+| # | Label | Finding | Disposition |
+|---|---|---|---|
+| 1 | documentation | Abstract says "within ε in distribution" rather than naming $W_2$ | Kept: the author chose this wording on 16 December 2026; it is implied by Theorem 1, which names $W_2$. |
+| 2 | documentation | Abstract: "because the sample then contains many pairs" explains the failure only when $s\to\infty$; for bounded $s$ discreteness suffices | Fixed in the abstract and README introduction; the author approved the new wording on 16 December 2026. |
+| 3 | documentation | Balls-into-bins sentence of Section 1.1 overstated what Gonnet and Raab–Steger cover | Fixed: sources scoped to their ranges, sparse range by the first and second moment method, link to Lemma $\max L_u\ge D/128$. |
+| 4 | missing hypothesis (summary only) | "What can be reused" omitted hypotheses of the expansion and boundary lemmas | Fixed: $|T|=O(m)$, orthogonal subspaces, approximant count, weighted list bound, $\sum w_j^2\le3$ added. |
+| 5 | documentation | Symbol collisions; new collision $a_0$ (inclusion constant vs $10^{-12}$) | $a_0$ in Section 10 renamed $\theta_0$ (5 occurrences, scoped to Section 10). Other collisions (F, I, $D_i$ vs $D$, $L_u$ vs $L$, q, e, R, B, M) are local and unchanged. |
+| 6 | documentation | Role of AI accurate for the Section 6 strengthening only with this audit on record | This audit is on record. |
+| 7 | documentation | Theorem 2: name $\epsilon\in\lbrace -1,1\rbrace^S$; mark the positive-density clause as outside the sparse regime | Fixed. |
+| 8 | documentation | Section 11 numerics: local search gives lower bounds; densities | Fixed. |
+| 9 | sharpening | Section 6.1 inequality can be stated with a smaller constant | Not applied; the stated inequality is correct. |
+
+### Dispositions of the prior-work findings
+
+| # | Finding | Disposition |
+|---|---|---|
+| 1 | Bobkov–Götze (2007) missing | Added to the paper (Section 1.5, bibliography) and README (both sections). DOI checked on Crossref. |
+| 2 | Description of Bobkov–Götze (2004) possibly inaccurate (report had read only the abstract) | Checked against the paper itself (author's copy): Theorem 1.1 is as described. Added that such subsequences have full measure for suitable random selections. |
+| 3 | Union bound over short descriptions related to Burstein–Iosevich–Krause | Credited in Section 1.4 and the README device bullet. |
+| 4 | Second-order correlation condition belongs to the 2019 paper only | README fixed; the paper already had it right. |
+| 5 | "on a uniform random sample of prescribed size" | Added to README. |
+| 6 | "random spans" → "selected spans" | README fixed. |
+
+### Dispositions of the claims-audit findings
+
+| # | Label | Disposition |
+|---|---|---|
+| 1–3 | sharpening | "Equivalently" → "Consequently". The row length $n$ and "of order $2^m$" are left as in the approved introduction; Theorem 1 and the README bullet carry them. |
+| 4 | documentation | ADMISSION scope sentence now distinguishes the separate mixture note from the paper's Proposition 4.2 and Section 8. |
+| 5 | documentation | ADMISSION P1 row updated. |
+| 6 | gap (citation pinpoints) | Gaposhkin pinpoint dropped ("surveyed in [Ga]"), README says we rely on Gaposhkin's survey; Raab–Steger theorem pinpoint dropped. Bourgain's Theorem 1 was read by the drafting review. |
+| 7–9 | sharpening | README: Morgenthaler and Gaposhkin added to "What is new"; Bazarova–Berkes–Raseta wording matches the paper; Burstein–Iosevich–Krause credit reworded as in the paper. |
+| 10 | documentation | Alon–Spencer added to README Earlier work. Orrick stays in the paper only. |
+| 11 | documentation | README status reworded without process history. The paper header "Draft" stays until the tag, as in Paper II. |
+| 12 | documentation | `date-released` and DOI are added after archiving, per the release route. |
+| 13 | documentation | The unreproducible numerical observation was removed from Section 11; the rate question remains. |
+| 2 (proof audit) | abstract | The Walsh "because" sentence replaced; approved by the author 16 December 2026. |
+
+### Path redactions before the first commit
+
+Local paths (home directory, scratch folder) were replaced by repository-relative paths or `~`, `<workspace>`, `<scratch>` in these files. No other text changed. The sealed hashes above are those of the unredacted reports.
+
+| File | SHA-256 before | SHA-256 after |
+|---|---|---|
+| `audit/P1-SEARCH-LOG.md` | `9246a2e6c2b941eb2a62ca0493086d323a80412195ca33df5f32775d4a5093a9` | `88e648d030f8b4fd6e16ea5f0eec9c577a0cfab10bd6d5347e3ad5b0addee0d1` |
+| `audit/work/stage2-assembled/wdiff.py` | `dc0a1db31a07015ad4aa08cffbf7c0f7d6f9c9b68e11ac16a3f4911701b540e6` | `57f954d294af7eb68d031099361f8282e7571b688b8816ea7bb644b4187ccc4d` |
+| `audit/work/stage2-assembled/mdiff.py` | `9a5add8b4e6d6400d4dab1b5af5166059a8f3edfd6fc64b55c01575a70f2a690` | `ff2b69b5ed1a31a6bd8f7f5b1bdde3336193b72ad880307c51e36ebfc91a0c2a` |
+| `audit/reports/stage1-assembled.md` | `f64b05ffb3f660613376ac703b2d7aaa6e40b7a51daa05ffaf0c408ca7c0046d` | `6a6075f2d86c06a37bbd9342e660c106a48ffc714d874deeea6052497affc675` |
+| `audit/reports/assembled-paper.md` | `bb01a6708c892b0e71a1c81de3d8945bcd3466d4e7c521dd6ac09da420d4265b` | `c9e6417c0c7f293daa0b1676f5ca711098cf2d87335a8817126b2745e263dbc8` |
+| `audit/reports/prose-pass-changes.md` | `d490093fd4a4035735f7db5a697d5740a9b3bdb79be1fba439b6355a510f3c2b` | `12039464c1f61513037a63d362fa83918c7f25fe28e60e80906624fea6556293` |
+
+The scripts the reviewers ran are kept in [`work/`](work/).
+
+### Cold check of edits after the claims audit
+
+[claims-addendum.md](claims-addendum.md) (SHA-256 7757dd9fa2ce5a52ea2c8f3fc278c899690df1f6b6635d8a777d7ef23ddfb493): no error; four findings, all fixed in the paper and README.
+
+| # | Label | Disposition |
+|---|---|---|
+| 1 | sharpening | Burstein–Iosevich–Krause: they record the predictions and corrections of a greedy approximation by short histories. |
+| 2 | gap | Morgenthaler and Gaposhkin now credited \"according to Gaposhkin's survey\" in paper and README; first-person wording removed. |
+| 3 | sharpening | Bobkov–Götze (2007): Theorem 1.1 (growing blocks) and Theorem 1.2 (blocks of length two, mixture of centered normal laws) separated. |
+| 4 | documentation | Bobkov–Götze (2004): \"orthonormal sequence\". \"Process-separated AI reviews\" is the standard disclosure wording and stays. |

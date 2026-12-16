@@ -1,0 +1,241 @@
+# P1 prior-art search log
+
+Release: "When are weighted sums of random Hadamard rows Gaussian?" (local candidate, no tag yet).
+Claims searched: `audit/inputs/statements-draft-2026-12-16.md` sections A–D and README "What is new".
+Date of every query below: **2026-12-16** (UTC clock at end of run 15:28Z). One process-separated auditor; read-only except this file, `audit/reports/priority-assembled.md` and `audit/search/` (gitignored, never published).
+Client: `curl` with the generic User-Agent `research-prior-art-check`, `gh`, `jq`, `pdftotext`; Python only through `~/.venvs/claude/bin/python -I` (XML parsing). No name, email or other personal detail was sent. Raw responses and downloaded texts are under `audit/search/{arxiv,hexagon,aixiv,github,zenodo,openalex,fulltext}/`.
+
+This log extends three earlier, snippet-level priority searches on the source notes (`audit/reports/{weighted-threshold,switching,sharp-gap}/priority-search.md`, all 2026-12-16). Those searches read no full texts. Their web queries are not repeated here. Their "needs full-text reading" lists were worked through in section 9.
+
+## 0. robots.txt (read before scripting each site)
+
+| Site | Finding | How used |
+|---|---|---|
+| export.arxiv.org | `User-agent: * / Disallow: /` | **Disclosure.** robots.txt disallows crawling the export host. I used only the documented arXiv API (`/api/query`), which arXiv's API terms provide for programmatic use, at no more than one call every 3 s (6 calls). The same practice appears in earlier release logs. Treat it as sanctioned API use, not crawling. |
+| arxiv.org | `Crawl-delay: 15`; `/abs`, `/pdf`, `/list` allowed; `/api`, `/search`, `/e-print`, `/src` disallowed | PDFs only, 16 s apart. No TeX source (e-print is disallowed). |
+| hexagonmath.org | `/search`, `/api/query` disallowed; everything else allowed | Used `/rss/all`, `/list/2611?page=N`, `/list/2612?page=N` and `/<id>` abstract pages. `/search` and `/api/query` were **not** used. |
+| aixiv.online | `/search` disallowed | Used the read API documented in `https://aixiv.online/llms.txt` (`/api/v1/papers`, `/api/v1/papers/{id}`, `/api/v1/frontier`). |
+| zenodo.org | `Disallow: /api` but `Allow: /api/records/*/files`; `Crawl-delay: 10` | **Disclosure.** I used the documented public REST API `/api/records?q=` for 10 searches and 5 record reads, 11 s apart, and one allowed file download. |
+| api.openalex.org | `Allow: /` | Work lookups and `cites:` filters. |
+| api.semanticscholar.org | robots.txt returns 404 | Two citation-list calls, without a key or email. |
+| www.stat.berkeley.edu | robots.txt returns 404 | One PDF (Freedman's note). |
+| real.mtak.hu, link.springer.com, impan.pl | not scripted (single open-access PDF or landing page each) | One request each. |
+| pub.uni-bielefeld.de | returned a bot-challenge page | Stopped there; Bobkov–Götze 2004 full text **NOT OBTAINED**. |
+
+## 1. arXiv API (`https://export.arxiv.org/api/query`, sortBy=relevance, max_results 10–40)
+
+| # | Exact `search_query` | Total | Relevant hits (read: abstract unless marked FULL) |
+|---|---|---|---|
+| a01 | `all:"central limit theorem" AND all:Walsh` | 5 | none (1805.04148 lacunary precise limits; not about random subsets) |
+| a02 | `all:"random subsets" AND all:"orthonormal" AND all:"central limit"` | 0 | – |
+| a03 | `all:"Gale-Berlekamp" OR all:"Gale Berlekamp" OR all:"unbalancing lights"` | 15 | 1306.6003, 1310.1810 (Banica glow); 2111.00445 (Pellegrino–Raposo, FULL grep); 2108.09290, 2412.16994, 2502.16305, 1912.05460, 1801.09194 (variants; abstracts, not relevant) |
+| a04 | `all:"switching game"` | 38 | same GB items; rest stochastic-control "switching games" |
+| a05 | `all:Hadamard AND all:"random rows" AND (all:Gaussian OR all:normal)` | 0 | – |
+| a06 | `au:Bobkov AND au:Chistyakov` | 20 | 1709.06848 (FULL), 1906.09063 (FULL), 2011.09237 (FULL grep), 2308.02693 (FULL, incl. §14 Walsh) |
+| a07 | `all:"randomized sums"` | 138 | top 30 screened by title: none on orthonormal systems |
+| a08 | `all:"typical weighted sums" OR all:"typical distributions"` | 116 | 1709.06848; 2112.05815 (typical weights, independent vectors) |
+| a09 | `all:lacunary AND all:random AND all:"central limit theorem"` | 13 | 2301.05561 ABT survey (FULL, §7–8) |
+| a10 | `all:"bounded orthonormal system" AND (all:"central limit" OR all:Gaussian)` | 6 | none (compressed sensing) |
+| a11 | `au:Iosevich AND au:Krause` | 7 | 2609.12566, 2609.22568, 2610.39025 (all FULL) |
+| a12 | `all:"Boolean functions" AND all:Fourier AND all:"random" AND all:frequencies` | 1 | none |
+| a13 | `all:"trigonometric sums" AND all:"random frequencies"` | 0 | (BBR 2018 is not on arXiv; see §9) |
+| a14 | `all:"Walsh system" AND (all:subsystem OR all:subsequence OR all:"random subset")` | 5 | none (Walsh–Fourier summability) |
+| a15 | `all:"Lambda(p)" AND all:random` | 4 | none |
+| a16 | `au:Bobkov AND (abs:"subsets" OR ti:"normalized sums" OR abs:"subsequence")` | 20 | **math/0503583 = Bobkov, Ann. Probab. 32 (2004)** (FULL) |
+| a17 | `au:Bobkov AND au:Gotze AND (abs:orthogonal OR abs:orthonormal)` | 0 | – |
+| a18 | `(all:Dvoretzky OR all:"Euclidean sections") AND (all:Walsh OR all:Hadamard OR all:characters)` | 3 | none |
+| a19 | `all:"random characters" AND (all:Gaussian OR all:"central limit")` | 4 | none |
+| a20 | `abs:"central limit theorem" AND abs:"random subsequence"` | 0 | – |
+| a21 | `all:"mixed Gaussian" AND (all:trigonometric OR all:lacunary)` | 0 | – |
+| a22 | `all:"Erdos-Fortet" OR all:"Erdős-Fortet"` | 1 | none |
+| a23 | `au:Fukuyama AND (abs:lacunary OR abs:trigonometric)` | 1 | none |
+| a24 | `au:Berkes AND (abs:random OR abs:"central limit")` | 22 | 2606.07055 Berkes–Stefanescu–Tichy (FULL grep: uniform subsequence principle); 1910.11766/2010.07251 random subsequences of {nα} (discrepancy; not relevant) |
+| a25 | `(abs:"Boolean" OR abs:"sign function" OR abs:"pm 1") AND abs:Fourier AND abs:"random set"` | 0 | – |
+| a26 | `abs:"uncertainty principle" AND abs:"Boolean" AND abs:Fourier` | 4 | 1204.0944 Gur–Tamuz (hypercube, exact sparsity; known from earlier search) |
+| a27 | `abs:"orthogonal" AND abs:"central limit theorem" AND abs:"uniformly" AND abs:"coefficients" AND abs:random` | 0 | – |
+| a28 | `all:"partial Hadamard" AND (all:Gaussian OR all:"central limit" OR all:random)` | 5 | none |
+| a29 | `abs:Walsh AND abs:"random subset" AND (abs:Gaussian OR abs:normal OR abs:"central limit")` | 1 | none |
+| a30 | `abs:"Sudakov" AND abs:"weighted sums"` | 1 | none (false hit) |
+| a31 | `ti:"randomized sums" AND au:Gotze` | 0 | (Bobkov–Götze PTRF 2007 is not on arXiv; open copy found via OpenAlex, §6) |
+| a32 | `au:Bobkov AND au:Gotze` | 28 | no further relevant item |
+| a33 | `ti:"Bennett" AND au:Pellegrino` | 3 | 2611.41426 Núñez-Alarcón–Pellegrino–Raposo–Serrano-Rodríguez (FULL, intro and Theorems A–B); 2111.00445 (FULL grep) |
+| a34 | `all:"random frequencies" AND (all:"central limit" OR all:"mixed normal" OR all:"variance mixture")` | 1 | none |
+| a35 | `abs:"random subset" AND abs:"orthonormal" AND (abs:"all coefficients" OR abs:"every coefficient" OR abs:"simultaneously")` | 0 | – |
+| a36 | `(abs:"sign function" OR abs:"Boolean function" OR abs:"+-1") AND abs:"spectrum" AND abs:"random" AND (abs:"Z_n" OR abs:"cyclic group")` | 8 | none |
+| a37 | `abs:"Lambda(p)" OR abs:"Λ(p)" OR ti:"Lambda(p)"` | 298 | top 40 by relevance: only 2609.12566 relevant (rest is Λ-hyperon physics) |
+| a38 | `abs:"Kashin" AND (abs:Walsh OR abs:"bounded orthonormal" OR abs:characters)` | 1 | none |
+| a39 | `abs:"discrepancy" AND abs:"Hadamard" AND abs:"rows" AND abs:"random"` | 1 | none |
+| a40 | `abs:"l_1" AND abs:"Euclidean" AND abs:"Walsh" AND abs:"random"` | 0 | – |
+| a41 | `abs:"spectral concentration" AND abs:"Boolean"` | 2 | none |
+| a42 | `abs:"variance mixture" AND (abs:trigonometric OR abs:frequencies OR abs:lacunary)` | 2 | none |
+| a43 | `abs:"additive energy" AND abs:"random subset" AND (abs:Gaussian OR abs:"central limit")` | 0 | – |
+| a44 | `abs:"bent function" AND abs:"central limit"` | 0 | – |
+| id1 | `id_list=` 2611.09010, 2611.26253, 2612.05438, 2612.24099, 2611.25662, 2606.07055, 2308.02693, 2011.09237, 1306.6003, 1310.1810, 1403.2108, 2010.07251, 2112.05815, 2611.06148, 2612.22191 | 15 | abstracts read; none anticipates A–D (details in the assembled report) |
+| id2 | `id_list=` 1011.6165, 2611.41426, 2111.00445, 2611.28417 | 4 | abstracts read |
+| id3 | `id_list=` 0808.2521, 1804.04828 | 2 | Chatterjee–Ledoux (random submatrices: spectra, not weighted sums); Kalai–Schulman (multilinear Littlewood polynomials, GB analysis); neither relevant |
+
+**Recent listings, Nov 1 – Dec 16 2026** (`cat:<C> AND submittedDate:[202611010000 TO 202612162359]`, sorted by date, fetched in full):
+
+| Category | Total | Fetched |
+|---|---|---|
+| math.PR | 1446 | 1446 |
+| math.CA | 488 | 488 |
+| math.CO | 2476 | 2476 (two calls) |
+| math.FA | 908 | 908 |
+
+4970 distinct titles were screened twice by regex (`walsh|hadamard|central limit|lacunar|switching game|berlekamp|lambda(p)|orthonormal system|weighted sums|random frequenc|subsequence|Bobkov|bent function|trigonometric sum|randomized|boolean function|Rademacher|Sidon|Dvoretzky|random sub|Gale|…`), giving 118 titles, all read. Abstracts read: 2611.09010 (Walsh survey), 2611.26253, 2612.05438 (Borda, random subsequences of {nα}), 2612.24099 (Ernst–Schneider, ergodic averages along random and lacunary sequences), 2611.25662. **None states A, B, C or D.**
+
+## 2. Hexagon (hexagonmath.org)
+
+| # | Request | Result |
+|---|---|---|
+| h1 | `GET /rss/all` | 200; 50 items, 2026-12-16 10:48–12:46 GMT only; titles read, none relevant |
+| h2 | `GET /list/2611?page=1..7` | 7 pages, 1432 works (2611.00001–2611.01499) |
+| h3 | `GET /list/2612?page=1..12` | 12 pages, 2813 works (to 2612.02886) |
+| h4 | Title screen of the 4245 works, keyword regex as in §1 plus `hadamard|random fourier|random (set|subset|sample)|uncertainty|lacunary|cyclic group` | about 220 titles read; candidates below |
+| h5 | `GET /2612.02730` (Pouly, simultaneous large values of random Fourier sums) | abstract read: random phases, large values; not relevant |
+| h6 | `GET /2612.02125` (Pouly, lacunary cosine sums, cumulants) | abstract read: lacunary tail corrections; not relevant |
+| h7 | `GET /2612.02768` (nonexistence of Hadamard expanders) | Hadamard *spaces*; not relevant |
+| h8 | `GET /2611.01405` (weighted Rademacher matrices) | spectral norm; not relevant |
+| h9 | `GET /2612.00218` (sign-rank of Sylvester matrices) | not relevant (sign-rank) |
+
+Banica's Hexagon/aiXiv glow and Ising papers (2611.00745, 2611.01100/aiXiv 2611.03026, 2611.01328) were found by title and in the workspace (§7). They treat square Hadamard matrices with random or thermal spins, not random row subsets. Not relevant to A–D beyond the Banica credit already given.
+
+## 3. aiXiv (`https://aixiv.online/api/v1/papers?q=…&limit=20`; `/frontier?q=`)
+
+| # | q | Count | Relevant |
+|---|---|---|---|
+| x01 | `Walsh central limit` | 3 | none |
+| x02 | `random Hadamard rows` | 16 | none (2612.03367 Paley sections; 2612.02690 Gaussian conditioning) |
+| x03 | `Gale-Berlekamp` | 0 | – |
+| x04 | `switching game` | 1 | 2611.03026 Banica, Ising spins with Hadamard couplings (abstract read: square H, density of states = glow; not relevant) |
+| x05 | `weighted sums random subset orthonormal` | 9 | none |
+| x06 | `random frequencies Boolean Fourier` | 2 | none |
+| x07 | `lacunary central limit` | 2 | none |
+| x08 | `Bobkov` | 4 | 2610.03021 "A radial Laplace estimate for randomized sums" (abstract read: average over spherical directions; typical, not worst case) |
+| x09 | `Lambda(p) random` | 1 | none |
+| x10 | `characteristic function normal approximation random subset` | 4 | none |
+| x11 | `random subsystem orthonormal system Gaussian` | 0 | – |
+| x12 | `sign function spectrum random set` | 18 | none |
+| x13 | `bent function Walsh signed sum` | 0 | – |
+| xf1 | frontier: `central limit theorem for weighted sums of a random subset of Walsh or Hadamard rows, uniform over coefficients` | 10 shown | none (2610.03021 again; "Restricted isometry of sampled Fourier and Hadamard matrices" = BIK2) |
+| xf2 | frontier: `Gale-Berlekamp switching game for random rows of a Hadamard matrix, value sqrt(2/pi)` | 10 shown | none (boosting-gap counterexample, Ising spins, Paley sections) |
+| xf3 | frontier: `Fourier energy of plus-minus one functions outside a random set of frequencies in Z/n` | 10 shown | none |
+
+(The aiXiv list API returned `total=null`, so counts are the number of records returned, capped at 20.)
+
+## 4. GitHub (`gh search repos`, `gh search code`)
+
+| # | Query | Result |
+|---|---|---|
+| g1 | repos `Gale-Berlekamp` | 2 (steganography; CS70 course): not relevant |
+| g2–g11 | repos `Gale Berlekamp hadamard`; `unbalancing lights`; `random Hadamard rows central limit`; `Walsh central limit theorem`; `random subsets orthonormal system central limit`; `lambda(p) random selection Bourgain`; `random frequencies Boolean Fourier energy`; `Bobkov Chistyakov Gotze`; `randomized central limit theorem`; `lacunary central limit` | 0 each |
+| c1 | code `Gale-Berlekamp` (20 shown) | bibliographies, arXiv mirrors; luckyseoul/quadratic-minmax-limit `HANDOFF.md` and evidence note `NOTE_2026-12-16_ROW_SWITCHES.md` (read: MathOverflow 413935, symmetric ±1 quadratic form; not orthogonal rows) |
+| c2 | code `Berlekamp switching` (20 shown) | Robby955/mo-413935-research README (read: square GB and quadratic sign discrepancy; not relevant); Wikipedia mirrors |
+| c3–c10 | code `"balls into bins" Walsh`; `"random rows" hadamard gaussian`; `"central limit" Walsh random subset`; `"random frequencies" "sign functions"`; `"switching game" hadamard`; `"Brown and Spencer" switching`; `sqrt(2/pi) hadamard rows`; `"Bobkov" "random subsets" central limit` | 0 each |
+
+## 5. Zenodo (`https://zenodo.org/api/records?q=…&size=10&sort=bestmatch`)
+
+| # | q | Total | Relevant |
+|---|---|---|---|
+| z1 | `"Gale-Berlekamp"` | 7 | **Jung (2026), four records, 2026-12-09**: 10.5281/zenodo.24979055 "Hadamard submatrix bounds for the Gale–Berlekamp switching game" (FULL grep + intro read); 24983237 "Soft rounding raises the Brown–Spencer lower bound" (abstract); 24985646, 24983345 (abstracts); 24546490 Banica Ising (abstract) |
+| z2 | `"switching game" Hadamard` | 1540 | top 10: only Banica Ising relevant (rest are 19th-century scans) |
+| z3 | `"central limit" Walsh random` | 86710 | top 10 not relevant |
+| z4 | `"random rows" Hadamard` | 1545 | top 10 not relevant |
+| z5 | `Hadamard rows Gaussian weighted sums` | 120617 | top 10 not relevant (25078651 weighted Rademacher tails, title only) |
+| z6 | `"random frequencies" Boolean Fourier` | 20030 | top 10: Fourier entropy–influence items; not relevant |
+| z7 | `"randomized sums" Bobkov` | 79 | 23593510 = aiXiv 2610.03021 (typical directions) |
+| z8 | `lacunary "central limit theorem" random` | 80254 | top 10 not relevant |
+| z9 | `"Lambda(p)" random selection` | 184784 | top 10 not relevant |
+| z10 | `"orthonormal system" "random subset" Gaussian` | 18612 | 25033006 (random-subset LCU of unitaries; abstract read; not relevant) |
+
+## 6. Citing works
+
+| # | Tool | Target | Count | Screened result |
+|---|---|---|---|---|
+| o1 | OpenAlex `filter=cites:W2050507125` | Bobkov 2004, DOI 10.1214/009117904000000720 | 22 | All 22 titles screened. Relevant: Bobkov–Götze PTRF 2007 (FULL, §9); BCG2 AOP 2020. Chatterjee–Ledoux 2009 "An observation about submatrices" (abstract read: random submatrix spectra; not relevant). Others are statistics or concentration; none relevant. |
+| s1 | Semantic Scholar `/paper/DOI:10.1214/009117904000000720/citations` | same | 24 rows | same set plus arXiv twins; nothing new |
+| o2 | OpenAlex `cites:W3035969690` | BCG2 = arXiv 1906.09063 = AOP 2020 (10.1214/19-aop1388) | 9 | Random projections and martingales, KLS, BCG 2023; none relevant |
+| s2 | Semantic Scholar `/paper/arXiv:1906.09063/citations` | same | 10 | same; nothing new |
+| o3 | OpenAlex `cites:W1488548720` | Brown–Spencer 1971, DOI 10.4064/cm-23-1-165-171 | 37 | All titles screened. Read: 2611.41426 (FULL intro), 2111.00445 (FULL grep), 1804.04828 (abstract). Covering-radius, determinant and complexity papers not relevant. No random-row-subset result. |
+| o4 | OpenAlex `cites:W2130286288` | Bobkov–Götze 2007 PTRF (found during this audit) | 25 | Lacunary and bounded-gap literature (Fukuyama, Aistleitner, BBR 2018, Berkes survey); none uniform over coefficients or subsets |
+| o5 | OpenAlex work lookups | Bobkov 2004; Brown–Spencer; Bobkov–Götze 2004 (W1988996838, abstract only, no OA copy); BCG2; BCG book (W4377002606, `is_oa=false`); BBR 2018 (OA at real.mtak.hu) | – | used to locate open copies |
+
+## 7. Workspace
+
+`find <workspace>/reviews -maxdepth 3 -type d -name clones -o -name sources` plus `find <workspace> -maxdepth 2 …` gave 26 directories. `grep -rIl -i -E` file counts:
+
+| Pattern | Files |
+|---|---|
+| `Gale.?Berlekamp` | 9 |
+| `Berlekamp` | 27 |
+| `switching game` | 21 |
+| `random rows` | 18 |
+| `central limit` | 11 |
+| `balls into bins` | 0 |
+| `Walsh` | 797 (not opened individually) |
+
+All files matching the first five patterns were listed, and the plausible ones were opened in context:
+- Banica's glow, Ising and planar-rotator papers (square Hadamard, random spins): not relevant.
+- Kolpakov, "Hadamard sections of Paley matrices", §6 "How many random rows do we need?" (independent random signs, finding a Hadamard square): not relevant.
+- butson_towers notes: chi-square CLT and row deletion: not relevant.
+- "A thermodynamic promenade through design theory": a CLT remark on random chains; not relevant.
+
+No earlier statement of A–D was found in the workspace.
+
+## 8. General web search (supplementary, US-only engine)
+
+| # | Query | Outcome |
+|---|---|---|
+| w1 | `"central limit theorem" random subsystem Walsh system weighted sums uniformly over coefficients` | 10 links. New item: Levizov (1984), "Central limit theorem for the Walsh system", Mat. Zametki 36 (title only, not read). Also an author copy of BG 2007 at umn.edu (already read). Nothing uniform over coefficients. |
+| w2 | `Gale-Berlekamp switching game rectangular m x n random sign matrix sqrt(2/pi) asymptotic m much smaller than n` | 10 links, all already screened. No rectangular √(2/π) statement found. |
+| w3 | `Boolean function Fourier spectrum supported on random set of frequencies Z_n energy outside lower bound sign functions` | 10 links (hypercube Fourier concentration; Vershynin, "most Boolean functions determined by low frequencies"). None on Z/n with a random frequency set. |
+
+## 9. Full texts obtained and compared (saved under `audit/search/fulltext/`)
+
+These were read in full or in the relevant sections. "grep" means targeted sections only.
+
+- Bobkov, Ann. Probab. 32 (2004), arXiv math/0503583: Theorems 1.1, 1.2, Lemma 5.1, Theorem 5.2, references.
+- Bobkov–Götze, PTRF 137 (2007) 49–81, Springer OA PDF: introduction, Theorems 1.1–1.3.
+- Bobkov–Chistyakov–Götze, arXiv 1709.06848: introduction and Theorems 1.1–1.3.
+- Bobkov–Chistyakov–Götze, arXiv 1906.09063: introduction, (1.3), Theorem 1.1, §3.
+- Bobkov–Chistyakov–Götze, arXiv 2308.02693: introduction and §14 (Walsh).
+- Bobkov–Chistyakov–Götze, arXiv 2011.09237: grep.
+- Banica, arXiv 1403.2108: Definitions and results 1.1–1.6.
+- Guédon–Mendelson–Pajor–Tomczak-Jaegermann, arXiv 0801.3556: abstract, Theorem 3, appendix Lemma 4.
+- Burstein–Iosevich–Krause, arXiv 2609.12566: abstract, introduction, §2.4 histories.
+- Burstein–Iosevich–Krause, arXiv 2609.22568: abstract, §5.4 grep.
+- Burstein–Iosevich–Krause, arXiv 2610.39025: abstract, §1–2.
+- Aistleitner–Berkes–Tichy, arXiv 2301.05561: §7 random and bounded gaps.
+- Berkes–Stefanescu–Tichy, arXiv 2606.07055: abstract and grep.
+- Episkoposian, arXiv 2611.09010: abstract only, then grep.
+- Bazarova–Berkes–Raseta, Studia Sci. Math. Hungar. 55 (2018), real.mtak.hu author PDF: introduction and Theorem 1.
+- Brown–Spencer, Colloq. Math. 23 (1971), IMPAN OA scan: pp. 166–168 read as images (no OCR available).
+- Pellegrino–Raposo, arXiv 2111.00445: §5, Theorems 5.1–5.2.
+- Núñez-Alarcón–Pellegrino–Raposo–Serrano-Rodríguez, arXiv 2611.41426: §1, Theorems A–B.
+- Jung, Zenodo 10.5281/zenodo.24979055: §1.
+- Freedman, "Orthogonality does not imply asymptotic normality" (2007 class note, Berkeley): pp. 1–2.
+
+Not obtained or not openly accessible:
+- Bobkov–Götze, Theory Probab. Appl. 48 (2004): abstract only, plus the description in BG 2007.
+- Bobkov–Chistyakov–Götze book (Springer, 2023): table of contents and blurb only.
+- Gaposhkin (1966): not accessible.
+- Morgenthaler (1955): not accessible.
+- Bourgain, Acta Math. (1989): not fetched; content taken from its restatement in BIK1.
+- Talagrand (1998): not accessible.
+- Levizov (1984): title only.
+- Berkes (1979), Z. Wahrsch.: not accessible; known through BG 2007 and BBR.
+- Fishburn–Sloane (1989): title only.
+- Raab–Steger and Gonnet (maximum load): not fetched; credited in README as tools.
+- arXiv 1306.6003 PDF: HTTP 404 (Banica's withdrawn version); abstract read.
+
+## 10. Not performed
+
+- arXiv full-text search: the API searches metadata only. No full-text engine was used.
+- MathSciNet, zbMATH and Google Scholar: not queried (no sanctioned API used). Coverage of journal-only and pre-1990 literature (Gaposhkin, Morgenthaler, Levizov, Berkes 1979) therefore rests on secondary descriptions.
+- Hexagon `/search` and `/api/query`: not used (disallowed). Hexagon coverage is Nov–Dec 2026 by full title listing. Earlier Hexagon months (2609–2610) were not listed.
+- aiXiv `/search`: not used (disallowed).
+
+## Scope statement
+
+We search for and credit papers and preprints (journals, arXiv, Hexagon, aiXiv), and repositories or archives devoted to a result that the searches we log can find. When we find an earlier result anywhere else, such as a note inside a larger repository, we credit it, say where it appears and how we found it. We do not undertake to search for such results, and our novelty statements do not cover them.

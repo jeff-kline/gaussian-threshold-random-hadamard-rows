@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the version DOI of the release you use."
+title: "When are weighted sums of random Hadamard rows Gaussian?"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/jeff-kline/gaussian-threshold-random-hadamard-rows"
+authors:
+  - family-names: Kline
+    given-names: Jeffery
+license: GPL-3.0-only
+keywords:
+  - Hadamard matrices
+  - Walsh functions
+  - central limit theorem
+  - random subsystems
+  - orthogonal systems
+  - Gale-Berlekamp switching game
+  - random Fourier modes
