@@ -86,3 +86,5 @@ At $k=\lfloor N^{4/5}\rfloor$, for example, $D\sim N^{3/5}$. On Walsh matrices $
 - The README introduction gets the new abstract paragraph.
 - README "What is new" gains a Theorem 4 bullet: the explicit converse constant, and the Paley corollaries of both kinds.
 - README "not new" gains a bullet: equal weights on short deterministic shift sets (Davenport–Erdős; Perret-Gentil).
+
+The author also approved ("approved", 16 December 2026) two scope additions to that paragraph, in the abstract and the README introduction: "with $\delta>0$ fixed" and "once $k/\sqrt N\to\infty$".
