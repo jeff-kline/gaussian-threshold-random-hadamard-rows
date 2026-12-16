@@ -23,3 +23,12 @@ import GaussThreshold
 #print axioms GaussThreshold.equal_weights_far
 #print axioms GaussThreshold.conditional_converse
 #print axioms GaussThreshold.nonvacuity
+#print axioms GaussThreshold.blockLen_spec
+#print axioms GaussThreshold.block_prob
+#print axioms GaussThreshold.block_matches_indep
+#print axioms GaussThreshold.block_rows_orthonormal
+#print axioms GaussThreshold.block_pair_orthonormal
+#print axioms GaussThreshold.block_atom
+#print axioms GaussThreshold.jump_lemma_gen
+#print axioms GaussThreshold.block_far
+#print axioms GaussThreshold.block_nonvacuity
