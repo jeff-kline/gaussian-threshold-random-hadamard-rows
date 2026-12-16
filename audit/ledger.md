@@ -98,3 +98,7 @@ Levizov (1992), found by the drafting agent's follow-up search ([note](reports/g
 ### New title, abstract and introduction (16 December 2026, later)
 
 The author approved the title *Uniform Gaussian approximation for weighted sums of random Hadamard rows* and a new abstract ([record](approved-prose-2026-12-16.md)). The paper's abstract, the first three paragraphs of its Introduction, a remark after Theorem 1 (equivalence of $W_2$ and distribution-function convergence for these sums) and the README introduction were updated. A cold check ([retitle-claims-check.md](reports/retitle-claims-check.md)) found no mathematical error; three gaps and the documentation points were fixed. No theorem or proof changed.
+
+### Sparse-Walsh remark and final consistency read (16 December 2026, later)
+
+The author accepted P1 as PARTIAL again and approved a remark after Theorem 1: for Walsh matrices and $k=N^{o(1)}$ the sufficient direction also follows from bounded independence (Diakonikolas et al. 2010). A final cross-surface claims-consistency read ([final-claims-consistency.md](reports/final-claims-consistency.md)) verified the remark step by step and found no error, gap or missing hypothesis; four of five documentation touch-ups were applied and one kept with reason. No theorem or proof changed.

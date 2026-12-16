@@ -254,6 +254,10 @@ Not obtained or not openly accessible:
 - Talagrand, Israel J. Math. 108 (1998), 173–191, DOI 10.1007/BF02783047: full text not openly accessible, and the author has no access. Full-text comparison NOT PERFORMED. Secondary description: zbMATH Open review by I. Şerb (query `au:Talagrand & ti:"proportion of characters"`): a simpler proof of Bourgain's result that for most subsets $I$ of size at most $\delta n$ of a bounded orthogonal system, $\|\sum_{i\in I}a_i\varphi_i\|_1\ge c\,(\log n\log\log n)^{-1/2}\|a\|_2$ for all coefficients. This is a norm comparison on random subsets, as already credited, not normal approximation.
 - Cold check of the Levizov sentences: see [`reports/gaposhkin-credit-check.md`](reports/gaposhkin-credit-check.md), third section.
 
+## 13. Bounded independence (16 December 2026, later)
+
+- Diakonikolas, Gopalan, Jaiswal, Servedio and Viola, "Bounded independence fools halfspaces", SIAM J. Comput. 39 (2010), 3441–3462, DOI 10.1137/100783030 (metadata checked on Crossref). The coordinator read Theorem 1.2 in the authors' copy (`https://www.cs.columbia.edu/~rocco/Public/bifh-final.pdf`; kept out of the repository). With the zero-sum count for sparse Walsh samples (a deduction first written in the drafting agent's note of the same day), it gives the sufficient direction of Theorem 1 for Walsh matrices when $k=N^{o(1)}$. Credited in a remark after Theorem 1 and in the README "not new" list; the author approved adding the remark.
+
 ## Scope statement
 
 We search for and credit papers and preprints (journals, arXiv, Hexagon, aiXiv), and repositories or archives devoted to a result that the searches we log can find. When we find an earlier result anywhere else, such as a note inside a larger repository, we credit it, say where it appears and how we found it. We do not undertake to search for such results, and our novelty statements do not cover them.
