@@ -223,7 +223,7 @@ Not obtained or not openly accessible:
 - Morgenthaler (1955): not accessible in the first pass; the author supplied the PDF later the same day (see section 11).
 - Bourgain, Acta Math. (1989): not fetched; content taken from its restatement in BIK1.
 - Talagrand (1998): not accessible; the author has no access to it or to the Bobkov–Chistyakov–Götze book (16 December 2026).
-- Levizov (1984): title only.
+- Levizov (1984): title only. Levizov (1992): read later the same day (see section 12).
 - Berkes (1979), Z. Wahrsch.: not accessible; known through BG 2007 and BBR.
 - Fishburn–Sloane (1989): title only.
 - Raab–Steger and Gonnet (maximum load): not fetched; credited in README as tools.
@@ -232,7 +232,7 @@ Not obtained or not openly accessible:
 ## 10. Not performed
 
 - arXiv full-text search: the API searches metadata only. No full-text engine was used.
-- MathSciNet, zbMATH and Google Scholar: not queried (no sanctioned API used). Coverage of journal-only and pre-1990 literature (Gaposhkin, Morgenthaler, Levizov, Berkes 1979) therefore rests on secondary descriptions.
+- MathSciNet and Google Scholar: not queried. zbMATH Open: a limited Walsh follow-up only (section 12); otherwise not queried. Coverage of journal-only and pre-1990 literature (Gaposhkin, Morgenthaler, Levizov, Berkes 1979) therefore rests on secondary descriptions.
 - Hexagon `/search` and `/api/query`: not used (disallowed). Hexagon coverage is Nov–Dec 2026 by full title listing. Earlier Hexagon months (2609–2610) were not listed.
 - aiXiv `/search`: not used (disallowed).
 
@@ -244,6 +244,14 @@ Not obtained or not openly accessible:
 - Comparison record: the drafting agent's note [`reports/gaposhkin-priority-2026-12-16.md`](reports/gaposhkin-priority-2026-12-16.md) (SHA-256 `03ff3328fbdc43c5d40be8fa1ad986df7cf6a6aa29d87f6651b8b0e6a0bebef0`, from cached text), checked by the coordinator against the PDF, and the cold check [`reports/gaposhkin-credit-check.md`](reports/gaposhkin-credit-check.md) of the new credit sentences.
 - Verdict: none of Theorems 1–3 is in the passages read. The extraction theorem and the Walsh criterion are now credited in Sections 1 and 6.1 and in the README; the Walsh pair obstruction is listed as not new.
 - Morgenthaler (1955), DOI 10.1090/S0002-9947-1955-0070876-6: `ams.org` returned a bot check to `curl` and HTTP 403 to the fetch tool. The author then downloaded the PDF in a browser and supplied it (31 pages, SHA-256 `4bdc51e644448af23941067cdec6d30341990314e208a36210c0e16da0a55fa2`; kept out of the repository). Read: §1 (Theorems I–V as announced), Theorem II and its proof outline and remarks (§3), and the Rademacher and Walsh remarks after Theorem V. Theorem II: every uniformly bounded real orthonormal system has one subsequence such that, for every coefficient sequence with $A_N\to\infty$ and $a_N=o(A_N)$, the normalized partial sums have a pseudo-Gaussian (normal scale mixture) limit on every set of positive measure. No statement about arbitrary weight arrays, random subsystems or Walsh pair products. The paper now cites Theorem II directly.
+
+## 12. Walsh extensions of Gaposhkin's criterion (16 December 2026, later)
+
+- The drafting agent's search and comparison note [`reports/gaposhkin-walsh-extensions-2026-12-16.md`](reports/gaposhkin-walsh-extensions-2026-12-16.md) (SHA-256 `69cfebe0b3b32583cb8f31399656a0182cf115bea9d99cfe54cb62b7aa4cbadf`) records OpenAlex citation tracing of Gaposhkin (1966) and (1971), targeted zbMATH Open queries on Walsh limit theorems, and Russian and English web searches, with exact filters and counts. It identified Levizov (1992) as the closest precedent.
+- Levizov, Math. Notes 51:3 (1992), 265–273 (Mat. Zametki 51:3, 63–74), DOI 10.1007/BF01206390: the coordinator downloaded the Russian PDF from Math-Net (`getFT.phtml?jrnid=mzm&paperid=4500`, 12 pages, SHA-256 `c0da4876dfa26752c6c8470ca1a5c38acbef478aca241bee7d45e08987c52378`) and read Theorem 1, Remarks 1–2 and Theorem 2. Theorem 1: a CLT for prefix sums of a Walsh subsequence when every dyadic block is small compared with the square root $B$ of the number of terms and the total within-block count of pairs with a given product is $O(B^{1-arepsilon})$ (OCR of the exponent is damaged). Theorem 2, first example: pairs $2^j,2^j+1$ with common product $r_1$; the normalized sum vanishes on half the interval. Credited in Sections 1 and 6.1 and the README. In a uniform random sample the top block holds about half the rows, so his block condition fails by a factor of about $\sqrt k$.
+- Gaposhkin, "Lacunary series in multiplicative systems of functions", Siberian Math. J. 12 (1971), Parts I and II (Part II: no. 2, 208–223, DOI 10.1007/BF00969042): the coordinator downloaded both Russian PDFs from Math-Net (smj5855, 19 pages, SHA-256 `93f035617e7bb64f2c29de365679439c10340678d7b6694b8a14b6855f8409c2`; smj5879, 20 pages, SHA-256 `a91cad35e85807f91931ec6a0e91bc9b30aaa1b66b28264cec2d1dab631fed63`) and read Part II, Theorem 7 and Corollaries 3–7. Theorem 7 extends the bounded-representation criterion for the central limit theorem to lacunary subsystems of periodic multiplicative systems; Corollary 4 credits Morgenthaler for lacunary Walsh subsystems; Corollary 6 gives a failing example built from pairs whose indices sum to zero (for bases $p\ge3$). No random selection, no weight arrays chosen after selection, no finite-sample threshold. Recorded here; not cited in the paper, whose Walsh credit is the 1966 survey and Levizov.
+- Ôhashi, Analysis Math. 20 (1994), 11–25, DOI 10.1007/BF01908915: not obtained. NOT PERFORMED.
+- Cold check of the Levizov sentences: see [`reports/gaposhkin-credit-check.md`](reports/gaposhkin-credit-check.md), third section.
 
 ## Scope statement
 
