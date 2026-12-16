@@ -86,3 +86,7 @@ The scripts the reviewers ran are kept in [`work/`](work/).
 | 2 | gap | Morgenthaler and Gaposhkin now credited \"according to Gaposhkin's survey\" in paper and README; first-person wording removed. |
 | 3 | sharpening | Bobkov–Götze (2007): Theorem 1.1 (growing blocks) and Theorem 1.2 (blocks of length two, mixture of centered normal laws) separated. |
 | 4 | documentation | Bobkov–Götze (2004): \"orthonormal sequence\". \"Process-separated AI reviews\" is the standard disclosure wording and stays. |
+
+### Gaposhkin comparison (16 December 2026, later)
+
+The drafting agent's comparison, [gaposhkin-priority-2026-12-16.md](reports/gaposhkin-priority-2026-12-16.md) (SHA-256 03ff3328fbdc43c5d40be8fa1ad986df7cf6a6aa29d87f6651b8b0e6a0bebef0), recommended expanding the credit. The coordinator checked its readings against the Math-Net PDF (see [P1 log, section 11](P1-SEARCH-LOG.md)) and added credit sentences in Section 1 (mechanism paragraph and *Choosing a subsystem*), Section 6.1 and the README. A cold Sonnet check, [gaposhkin-credit-check.md](reports/gaposhkin-credit-check.md) (SHA-256 d2f7efeb8b2f1a0d7d14f53e8a800502398abfb4a64416c3c150f2c941703c0b), found no misattribution; its gaps, missing hypotheses and documentation findings were all fixed. No theorem or proof changed. P1 stays PARTIAL; the author's earlier acceptance predates this comparison.

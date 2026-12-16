@@ -219,10 +219,10 @@ These were read in full or in the relevant sections. "grep" means targeted secti
 Not obtained or not openly accessible:
 - Bobkov–Götze, Theory Probab. Appl. 48 (2004): abstract only, plus the description in BG 2007.
 - Bobkov–Chistyakov–Götze book (Springer, 2023): table of contents and blurb only.
-- Gaposhkin (1966): not accessible.
+- Gaposhkin (1966): not accessible in the first pass; obtained later the same day (see section 11).
 - Morgenthaler (1955): not accessible.
 - Bourgain, Acta Math. (1989): not fetched; content taken from its restatement in BIK1.
-- Talagrand (1998): not accessible.
+- Talagrand (1998): not accessible; the author has no access to it or to the Bobkov–Chistyakov–Götze book (16 December 2026).
 - Levizov (1984): title only.
 - Berkes (1979), Z. Wahrsch.: not accessible; known through BG 2007 and BBR.
 - Fishburn–Sloane (1989): title only.
@@ -235,6 +235,15 @@ Not obtained or not openly accessible:
 - MathSciNet, zbMATH and Google Scholar: not queried (no sanctioned API used). Coverage of journal-only and pre-1990 literature (Gaposhkin, Morgenthaler, Levizov, Berkes 1979) therefore rests on secondary descriptions.
 - Hexagon `/search` and `/api/query`: not used (disallowed). Hexagon coverage is Nov–Dec 2026 by full title listing. Earlier Hexagon months (2609–2610) were not listed.
 - aiXiv `/search`: not used (disallowed).
+
+## 11. Gaposhkin comparison (16 December 2026, later)
+
+- The Math-Net link `https://www.mathnet.ru/links/.../rm5939_eng.pdf` returned an HTML page to scripts. The record page `https://www.mathnet.ru/eng/rm5939` links the English full text at `https://www.mathnet.ru/php/getFT.phtml?jrnid=rm&paperid=5939&what=fullteng&option_lang=eng`, which returned the PDF (82 pages, ABBYY OCR text layer, SHA-256 `bd7bf2f591f892376cd09aed3e97bf9dfcd8aa27d3d6583dbe14db86a9eb82cc`; kept out of the repository).
+- Read: Chapter I §5 (definitions (1.5.1)–(1.5.6), Remark 1.5.1, Theorems 1.5.1, 1.5.3–1.5.6, pp. 41–48) and Chapter II §1 (class definitions, p. 54) and §2 (Walsh classes, Theorems 2.2.12–2.2.13, pp. 62–65).
+- Findings: Theorem 1.5.1 with 1.5.5′ gives, for every orthonormal sequence of $\pm1$ functions, a subsequence satisfying the weighted (λ-) central limit theorem with a standard normal limit; uniformity over diffuse weights on that subsequence follows by a short argument (ours). Morgenthaler [48] is credited on pp. 43–44 and, for normalized partial sums, on p. 47. Theorem 2.2.13: for $N\in\Lambda_\sigma$ the Walsh system $W(N)$ satisfies the λ-central limit theorem if and only if $N\in B_2^{\oplus}$, a bound on the number of pairs with a given XOR; this count is $L_u$ of Section 6.1.
+- Comparison record: the drafting agent's note [`reports/gaposhkin-priority-2026-12-16.md`](reports/gaposhkin-priority-2026-12-16.md) (SHA-256 `03ff3328fbdc43c5d40be8fa1ad986df7cf6a6aa29d87f6651b8b0e6a0bebef0`, from cached text), checked by the coordinator against the PDF, and the cold check [`reports/gaposhkin-credit-check.md`](reports/gaposhkin-credit-check.md) of the new credit sentences.
+- Verdict: none of Theorems 1–3 is in the passages read. The extraction theorem and the Walsh criterion are now credited in Sections 1 and 6.1 and in the README; the Walsh pair obstruction is listed as not new.
+- Morgenthaler (1955), DOI 10.1090/S0002-9947-1955-0070876-6: `ams.org` returned a bot check to `curl` and HTTP 403 to the fetch tool. NOT PERFORMED; the credit rests on Gaposhkin's description.
 
 ## Scope statement
 
