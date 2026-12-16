@@ -8,9 +8,13 @@
 | 1a | README version | Omitted the normalization $\sum a_i^2=1$ of a λ-matrix. | missing hypothesis | Added "with squared weights summing to one" and "unit weight vectors". |
 | 1b | README "survey proves" | The survey states the general case and says its proof is as in Gaposhkin's paper [23]. | documentation | Now "Gaposhkin proved, and stated in general form in his survey". |
 | 2 | Uniform $W_2$ deduction | Valid by contradiction; should be labelled as ours and say why weak convergence gives $W_2$ convergence. | gap (presentation) | Paper now says "We deduce the following uniform form, which [Ga] does not state", gives the contradiction and the second-moment step. README says what "uniform" means. |
-| 3 | Morgenthaler credit | p. 47 credits Morgenthaler with Theorem 1.5.5′ for the special form (1.5.5)–(1.5.6); pp. 43–44 credit him without that restriction. | gap | Paper cites pp. 43–44 and 47 and says "at least for normalized partial sums"; README likewise. |
+| 3 | Morgenthaler credit | p. 47 credits Morgenthaler with Theorem 1.5.5′ for the special form (1.5.5)–(1.5.6); pp. 43–44 credit him without that restriction. | gap | Paper cited pp. 43–44 and 47 and said "at least for normalized partial sums"; superseded the same day by a direct citation of Morgenthaler's Theorem II (see below). |
 | 4 | Theorem 2.2.13 | Supported, including the definition of $\Lambda_\sigma$. Weighted sums need unit coefficient vectors; "product" means product of Walsh functions. | missing hypothesis (minor), documentation | "unit coefficient vectors" added in §6.1; README says "pairs of functions with any given product". |
 | 5 | $L_u$ and $B_2^{\oplus}$ | Same count: $w_nw_m=w_{n\oplus m}$, and unordered pairs $\lbrace x,x+u\rbrace$ correspond to solutions of $n_{k_1}\oplus n_{k_2}=u$ with $n_{k_1}>n_{k_2}$. | none | — |
 | 6 | README novelty sentences | Both accurate; the Walsh "what is new" also covers the failure of normality for $s\le CD$. | sharpening | Added "and the resulting failure of normality for $s\le CD$". |
 
 No misattribution was found.
+
+## Morgenthaler credit (second check, same day)
+
+After the author supplied Morgenthaler (1955), the paper and README cite his Theorem II directly. A second process-separated Sonnet check against the OCR text found no error: the restated hypotheses ($\sum_k a_k^2=\infty$, $a_N^2=o(a_1^2+\dots+a_N^2)$) are equivalent to his; one subsequence serves every such sequence; the limit is a normal scale mixture with $f$ built from the squares, so $f\equiv1$ for $\pm1$ functions. Volume 79 was taken from Crossref. Disposition: "real" and "on a finite interval" added to the paper's statement (documentation); the other optional wording suggestions were not adopted.

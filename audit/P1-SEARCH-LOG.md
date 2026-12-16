@@ -220,7 +220,7 @@ Not obtained or not openly accessible:
 - Bobkov–Götze, Theory Probab. Appl. 48 (2004): abstract only, plus the description in BG 2007.
 - Bobkov–Chistyakov–Götze book (Springer, 2023): table of contents and blurb only.
 - Gaposhkin (1966): not accessible in the first pass; obtained later the same day (see section 11).
-- Morgenthaler (1955): not accessible.
+- Morgenthaler (1955): not accessible in the first pass; the author supplied the PDF later the same day (see section 11).
 - Bourgain, Acta Math. (1989): not fetched; content taken from its restatement in BIK1.
 - Talagrand (1998): not accessible; the author has no access to it or to the Bobkov–Chistyakov–Götze book (16 December 2026).
 - Levizov (1984): title only.
@@ -243,7 +243,7 @@ Not obtained or not openly accessible:
 - Findings: Theorem 1.5.1 with 1.5.5′ gives, for every orthonormal sequence of $\pm1$ functions, a subsequence satisfying the weighted (λ-) central limit theorem with a standard normal limit; uniformity over diffuse weights on that subsequence follows by a short argument (ours). Morgenthaler [48] is credited on pp. 43–44 and, for normalized partial sums, on p. 47. Theorem 2.2.13: for $N\in\Lambda_\sigma$ the Walsh system $W(N)$ satisfies the λ-central limit theorem if and only if $N\in B_2^{\oplus}$, a bound on the number of pairs with a given XOR; this count is $L_u$ of Section 6.1.
 - Comparison record: the drafting agent's note [`reports/gaposhkin-priority-2026-12-16.md`](reports/gaposhkin-priority-2026-12-16.md) (SHA-256 `03ff3328fbdc43c5d40be8fa1ad986df7cf6a6aa29d87f6651b8b0e6a0bebef0`, from cached text), checked by the coordinator against the PDF, and the cold check [`reports/gaposhkin-credit-check.md`](reports/gaposhkin-credit-check.md) of the new credit sentences.
 - Verdict: none of Theorems 1–3 is in the passages read. The extraction theorem and the Walsh criterion are now credited in Sections 1 and 6.1 and in the README; the Walsh pair obstruction is listed as not new.
-- Morgenthaler (1955), DOI 10.1090/S0002-9947-1955-0070876-6: `ams.org` returned a bot check to `curl` and HTTP 403 to the fetch tool. NOT PERFORMED; the credit rests on Gaposhkin's description.
+- Morgenthaler (1955), DOI 10.1090/S0002-9947-1955-0070876-6: `ams.org` returned a bot check to `curl` and HTTP 403 to the fetch tool. The author then downloaded the PDF in a browser and supplied it (31 pages, SHA-256 `4bdc51e644448af23941067cdec6d30341990314e208a36210c0e16da0a55fa2`; kept out of the repository). Read: §1 (Theorems I–V as announced), Theorem II and its proof outline and remarks (§3), and the Rademacher and Walsh remarks after Theorem V. Theorem II: every uniformly bounded real orthonormal system has one subsequence such that, for every coefficient sequence with $A_N\to\infty$ and $a_N=o(A_N)$, the normalized partial sums have a pseudo-Gaussian (normal scale mixture) limit on every set of positive measure. No statement about arbitrary weight arrays, random subsystems or Walsh pair products. The paper now cites Theorem II directly.
 
 ## Scope statement
 
