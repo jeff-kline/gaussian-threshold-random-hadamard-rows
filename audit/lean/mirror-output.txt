@@ -1,0 +1,7 @@
+L1 two_law checks: 6200
+L2 (a),(b) instances: 92
+L2 (c) instances: 10099  min ratio rhs/lhs (l>=2): 1.2207
+L5 random T: 160
+L4 few_values random f: 240
+L4 equal_weights: 480
+FAILURES: none
