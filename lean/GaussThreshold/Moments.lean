@@ -706,7 +706,7 @@ theorem block_far (t : ℕ) (ht : Admissible t) :
       · rw [if_neg h1]
         split_ifs <;> linarith
   have := (jump_lemma_gen (blockCdf t) Phi gaussian_cdf_continuous hF0 hF1
-    (fun τ => cdf_nonneg _ τ) (fun τ => cdf_le_one _ τ) 0 (2 / 3 - 2 / (3 * (t : ℝ) ^ 2))
+    (fun τ => ProbabilityTheory.cdf_nonneg _ τ) (fun τ => ProbabilityTheory.cdf_le_one _ τ) 0 (2 / 3 - 2 / (3 * (t : ℝ) ^ 2))
     hjump).2
   calc 1 / 3 - 1 / (3 * (t : ℝ) ^ 2) = (2 / 3 - 2 / (3 * (t : ℝ) ^ 2)) / 2 := by ring
     _ ≤ _ := this
