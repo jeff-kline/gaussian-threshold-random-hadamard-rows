@@ -41,3 +41,6 @@ Weight-profile criterion; erasure threshold (priority NOT ANTICIPATED AS A WHOLE
 
 - Abstract and README introduction approved; Walsh sentence revised and approved the same day.
 - Slug: the author chose `gaussian-threshold-random-hadamard-rows` on 16 December 2026 (after first agreeing to `gaussian-sums-random-hadamard-rows`); the local folder was renamed before any commit.
+- P1 PARTIAL accepted by the author.
+- Private GitHub repository created and candidate b95fe0c pushed (author approved).
+- The author asked to keep everything private. Public visibility, tag, release, DOI and site entry are on hold.
