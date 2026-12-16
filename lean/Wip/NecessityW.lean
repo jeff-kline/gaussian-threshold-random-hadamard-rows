@@ -1,4 +1,4 @@
-import Wip.BasicW
+import GaussThreshold.Basic
 
 /-!
 # L4 (necessity), with proofs
@@ -137,7 +137,7 @@ theorem equal_weights (s : ℕ) (hs : 1 ≤ s) (w : Fin s → V m) (ε : Fin s �
         simp only [Finset.mem_image, Finset.mem_univ, true_and] at hv ⊢
         obtain ⟨y, rfl⟩ := hv
         refine ⟨⟨(Finset.univ.filter (fun k => sgn (ε k) * h (w k) y = 1)).card,
-          Nat.lt_succ_of_le (by simpa using Finset.card_le_univ _)⟩, ?_⟩
+          Nat.lt_succ_of_le (le_trans (Finset.card_filter_le _ _) (by simp))⟩, ?_⟩
         simp [key y]
     _ ≤ (Finset.univ : Finset (Fin (s + 1))).card := Finset.card_image_le
     _ = s + 1 := by simp

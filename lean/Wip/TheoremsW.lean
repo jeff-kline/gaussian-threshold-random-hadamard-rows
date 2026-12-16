@@ -1,4 +1,4 @@
-import Wip.BasicW
+import GaussThreshold.Basic
 import GaussThreshold.Cosine
 import GaussThreshold.Necessity
 
@@ -141,21 +141,23 @@ theorem conditional_converse (S : Finset (V m)) (u : V m) (hu : u ≠ 0) {l : �
       rw [Finset.sum_ite_eq, if_pos (Finset.mem_univ _), haw k]
       ring
     simp_rw [h2, hc2]
-    simp
-    field_simp
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    exact mul_one_div_cancel hs0.ne'
   have hbound : ∀ x, |a x| ≤ 1 / Real.sqrt ((l + l + t : ℕ) : ℝ) := by
     intro x
     by_cases hx : ∃ k, w k = x
     · obtain ⟨k, rfl⟩ := hx
+      have hx0 : 0 ≤ xs (l + l + t) := by unfold xs; positivity
+      have hxe : xs (l + l + t) = 1 / Real.sqrt ((l + l + t : ℕ) : ℝ) := rfl
       rw [haw k, hc]
       simp only [abs_mul]
-      rcases sgn_cases (ε k) with h1 | h1 <;> rw [h1] <;> simp [xs]
+      rcases sgn_cases (ε k) with h1 | h1 <;> rw [h1] <;>
+        simp only [abs_one, abs_neg, one_mul, abs_of_nonneg hx0, hxe, le_refl]
     · push_neg at hx
       rw [ha]
       simp only
       rw [Finset.sum_eq_zero (fun k _ => by rw [if_neg (hx k)])]
       simp
-      positivity
   have hcosarg : ∀ y, ∑ x, a x * h x y =
       xs (l + l + t) * ∑ k, sgn (ε k) * h (rows p u r k) y := by
     intro y

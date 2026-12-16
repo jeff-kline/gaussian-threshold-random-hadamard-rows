@@ -35,7 +35,7 @@ jobs:
         working-directory: lean
         run: |
           set +e
-          for m in Wip.BasicW Wip.WalshW Wip.CosineW Wip.NecessityW Wip.TheoremsW; do
+          for m in Wip.CosineW Wip.NecessityW Wip.TheoremsW; do
             echo "=== $m ==="
             lake build $m 2>&1 | tail -n 600
           done

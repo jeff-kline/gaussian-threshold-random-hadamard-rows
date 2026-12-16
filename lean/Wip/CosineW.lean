@@ -1,4 +1,4 @@
-import Wip.BasicW
+import GaussThreshold.Basic
 import GaussThreshold.Walsh
 
 /-!
@@ -31,7 +31,7 @@ theorem sum_cos_phase {ι : Type*} [Fintype ι] [DecidableEq ι] (θ : ℝ) (a :
       Complex.exp ((r : ℂ) * Complex.I) + Complex.exp (-(r : ℂ) * Complex.I) := by
     intro r
     rw [Complex.ofReal_cos]
-    exact Complex.two_cos
+    exact Complex.two_cos _
   have h2 : ∑ ε : ι → Bool, ∏ i, Complex.exp (((sgn (ε i) * a i : ℝ) : ℂ) * Complex.I) =
       ∏ i, (2 * (Real.cos (a i) : ℂ)) := by
     have := Finset.prod_univ_sum (fun _ : ι => (Finset.univ : Finset Bool))
@@ -103,8 +103,9 @@ theorem shared_y {l t : ℕ} (p : Fin l → V m) (u : V m) (r : Fin t → V m) (
         x * ∑ i, sgn (δ i) * (h (p i) y + h (p i + u) y) +
           ∑ j, sgn (ε j) * (x * h (r j) y) := by
       intro ε
-      rw [mul_add, Finset.mul_sum]
+      rw [mul_add]
       congr 1
+      rw [Finset.mul_sum]
       exact Finset.sum_congr rfl (fun j _ => by ring)
     simp_rw [e1]
     refine (sum_cos_phase (ι := Fin t) (x * ∑ i, sgn (δ i) * (h (p i) y + h (p i + u) y))
@@ -234,7 +235,9 @@ theorem gap_alg (c q : ℝ) (k l : ℕ) (hqc : q * c ^ 2 = 1 - c ^ 2) :
     rw [e1]
     calc c ^ k * (1 + (c ^ 2 * (1 - q)) ^ l) / 2
         = c ^ k * ((c ^ 2 * (1 + q)) ^ l + (c ^ 2 * (1 - q)) ^ l) / 2 := by rw [← e3]
-      _ = c ^ (2 * l + k) * (((1 + q) ^ l + (1 - q) ^ l) / 2) := by ring
+      _ = c ^ (2 * l + k) * (((1 + q) ^ l + (1 - q) ^ l) / 2) := by
+          rw [mul_pow, mul_pow, ← pow_mul]
+          ring
   rw [this]
   ring
 
@@ -415,16 +418,15 @@ theorem exists_signing {l t : ℕ} (p : Fin l → V m) (u : V m) (hu : u ≠ 0) 
     fun pr => (Fin.append (Fin.append pr.1 pr.1) pr.2 : Fin (l + l + t) → Bool)
   have hB : |mean (fun pr => F (φ pr)) - Real.exp (-1 / 2)| < g :=
     mean_close (fun pr => F (φ pr)) _ g (fun pr => hcon (φ pr))
+  have hpt : ∀ pr : (Fin l → Bool) × (Fin t → Bool), F (φ pr) =
+      avg (fun y => Real.cos (x * (∑ i, sgn (pr.1 i) * (h (p i) y + h (p i + u) y) +
+        ∑ j, sgn (pr.2 j) * h (r j) y))) := by
+    intro pr
+    simp only [hF, φ, sum_rows p u r pr]
   have hmeanB : mean (fun pr => F (φ pr)) = Real.cos x ^ t * (1 + Real.cos (2 * x) ^ l) / 2 := by
     rw [← avg_cos_shared p u hu r x]
     unfold mean
-    congr 1
-    refine Finset.sum_congr rfl (fun pr _ => ?_)
-    simp only [hF, φ]
-    unfold avg
-    congr 1
-    refine Finset.sum_congr rfl (fun y _ => ?_)
-    rw [sum_rows p u r pr y]
+    rw [Finset.sum_congr rfl (fun pr _ => hpt pr)]
   have hs0 : (0 : ℝ) < ((l + l + t : ℕ) : ℝ) := by exact_mod_cast hs
   have hgap := cos_gap (l + l + t) l hs (by omega)
   have ht : l + l + t - 2 * l = t := by omega
