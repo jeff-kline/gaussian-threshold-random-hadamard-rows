@@ -30,6 +30,6 @@ chain, moment_zero, psd, prod_mul_prod_sgn. `GaussThresholdAudit.lean` is unchan
 |---|---|---|---|
 | 49926600583 | full first attempt, ALLOW_SORRY present | ~4 | two errors (unqualified `cdf_nonneg`, `cdf_le_one` in block_far); all else compiled |
 | 49927462869 | qualified names | ~6.5 | green, all 32 audited declarations standard axioms (development mode) |
-| final (see below) | ALLOW_SORRY removed, strict | | see commit message / final run id |
+| 49928966598 | ALLOW_SORRY removed, strict mode | ~5 | green: "No placeholders found; every audited declaration uses only the standard axioms." |
 
 No declaration failed in 3 consecutive runs.
