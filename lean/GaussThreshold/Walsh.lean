@@ -1,7 +1,7 @@
 import GaussThreshold.Basic
 
 /-!
-# L1 (Walsh structure) and L5 (pair energy), with proofs
+# L1 (Walsh structure) and L5 (pair energy)
 -/
 
 namespace GaussThreshold
