@@ -6,6 +6,10 @@ Run `make paper` to rebuild [the PDF](paper/main.pdf) with pdfLaTeX (packages ge
 
 The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 256 -c MANIFEST.sha256` in an extracted candidate to verify them. [Manifest](MANIFEST.sha256)
 
+## Lean formalization
+
+`make lean` builds `lean/` (Lean 4 v4.36.0, Mathlib v4.36.0 at revision fc4f59e5 as pinned in `lean/lake-manifest.json`) and prints the axioms of each pinned theorem. On the `lean` branch, GitHub Actions run 49906480734 (commit 859f0bd) built it with no placeholders; every pinned theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. The run on `main` after the merge is recorded below when it exists. The statement-fidelity audit is [audit/reports/lean-statement-fidelity.md](audit/reports/lean-statement-fidelity.md) and the prose check is [audit/lean-prose-check.md](audit/lean-prose-check.md).
+
 ## Candidate record
 
-The working notes given to the reviewers and the assembled draft are frozen in [`audit/inputs/`](audit/inputs/) with SHA-256 digests ([inputs](audit/INPUTS-2026-12-16.sha256)). The reading copy `paper/main.pdf` has SHA-256 `b307167c914eb0b6a8c3c2afca1ee0740defa4e8911305fd3325b1588066e888`.
+The working notes given to the reviewers and the assembled draft are frozen in [`audit/inputs/`](audit/inputs/) with SHA-256 digests ([inputs](audit/INPUTS-2026-12-16.sha256)). The reading copy `paper/main.pdf` has SHA-256 `470d3df34c55ebf101a986118322de63506f73a44c8f22ee8970ad66a14afbcd`.

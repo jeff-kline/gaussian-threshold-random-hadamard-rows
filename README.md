@@ -8,7 +8,7 @@ Extending an earlier result of Morgenthaler, Gaposhkin showed that every infinit
 
 Let $S$ be a uniform sample of $k$ rows from an array of $N$ mutually orthogonal sign vectors, where $k\to\infty$ and $k=o(N)$. The threshold depends only on $k$ and $N$. For any coefficient bound of smaller order, the distribution functions across columns of all normalized weighted sums satisfying that bound converge uniformly to the standard normal distribution function, in probability over the choice of $S$. The result holds uniformly over all such arrays.
 
-The threshold is sharp for Sylvester–Walsh matrices. For example, when $k\sim\sqrt N$, the threshold for the largest absolute coefficient is of order $\sqrt{\log\log N/\log N}$. At the threshold, the sample typically contains enough pairs of rows with the same entrywise product to construct a normalized sum that stays a fixed distance from normal.
+The threshold is sharp for Sylvester–Walsh matrices. For example, when $k\sim\sqrt N$, the threshold for the largest absolute coefficient is of order $\sqrt{\log\log N/\log N}$. At the threshold, the sample typically contains enough pairs of rows with the same entrywise product to construct a normalized sum that stays a fixed distance from normal. Lean 4 checks the comparison of two sign rules behind the Sylvester–Walsh converse; the rest of the converse and the other results are proved on paper.
 
 The threshold comes from pairs of rows with a common product. If the entrywise products of disjoint pairs of rows are nearly orthogonal, as in Paley matrices of the first kind, then for samples of size at most $N^{1-\delta}$, with $\delta>0$ fixed, it is enough that the largest coefficient tends to zero. For example, when $k\sim N^{4/5}$, the largest coefficient must be of smaller order than $N^{-3/10}$ for Sylvester–Walsh matrices, while order $(\log N)^{-1/2}$ suffices for Paley matrices of the first kind. Paley matrices of the second kind contain matched pairs of rows, and for them it is not enough once $k/\sqrt N\to\infty$.
 
@@ -42,12 +42,12 @@ Gaposhkin proved, and stated in general form in his survey, that every orthonorm
 
 | Claim | Status |
 |---|---|
-| Theorem 1 and the Walsh converse | proved on paper |
+| Theorem 1 and the Walsh converse | proved on paper; the deterministic steps of the converse are machine-checked in Lean 4 |
 | Theorem 2 and the positive-density Walsh example | proved on paper |
 | Theorem 3 and the $\mathbb F_3^m$ example | proved on paper |
 | Theorem 4, Corollary 5 (Paley, first kind) and Proposition 7.3 (Paley, second kind) | proved on paper; Weil's bound cited |
 
-The paper has no computational component; no theorem depends on a computer check. Run `make paper` with pdfLaTeX to rebuild the paper. [Verification details](VERIFICATION.md)
+No theorem depends on a numerical computation. A Lean 4 formalization in [`lean/`](lean/) checks these deterministic steps of the Walsh converse: the split of a signed sum of rows into two column laws, the cosine comparison of two sign rules, and the conclusion that a sample containing $l$ disjoint pairs with a common shift admits a weighting at distance at least $l(l-1)/(8s^2)$ from the standard normal law, in the cosine test and in mean absolute difference under every coupling of a uniform column with a normal variable. It also checks that $s$ Walsh rows with equal weights stay at Kolmogorov distance at least $1/(2(s+1))$ from the normal distribution function, and the pair-count identity behind the operator norm in Section 6.1 (the passage to the operator norm is on paper). Proved on paper only: the random pair count (Lemma 6.1), the choice of pairs and the shape of the weights, the step to the quadratic Wasserstein distance, the constant $c(C)$, the sufficiency directions, Theorems 2 and 3, and Theorem 4 with Corollary 5 and Proposition 7.3. Run `make paper` with pdfLaTeX to rebuild the paper, and `make lean` to check the formalization (Lean 4 v4.36.0 and Mathlib v4.36.0, pinned in `lean/lake-manifest.json`; compiled Mathlib files are downloaded from the Mathlib cache). [Verification details](VERIFICATION.md)
 
 Jeffery Kline directed the work and used AI in deriving, checking and writing it. Process-separated AI reviews checked the proofs; they are not independent expert peer review, and no independent human expert has examined the proofs. [Audit ledger](audit/ledger.md)
 

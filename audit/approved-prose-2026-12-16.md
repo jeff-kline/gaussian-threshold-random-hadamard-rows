@@ -88,3 +88,17 @@ At $k=\lfloor N^{4/5}\rfloor$, for example, $D\sim N^{3/5}$. On Walsh matrices $
 - README "not new" gains a bullet: equal weights on short deterministic shift sets (Davenport–Erdős; Perret-Gentil).
 
 The author also approved ("approved", 16 December 2026) two scope additions to that paragraph, in the abstract and the README introduction: "with $\delta>0$ fixed" and "once $k/\sqrt N\to\infty$".
+
+## Lean description approved 16 December 2026
+
+The author approved ("approved") the README paragraph beginning "No theorem depends on a numerical computation." and the paper's "Formal verification" paragraph as checked in `audit/lean-prose-check.md`, and chose option A ("A") for the abstract, added at the end of its first paragraph and in the README introduction:
+
+> Lean 4 checks the deterministic steps of the Sylvester–Walsh converse; the probabilistic steps and the sufficiency direction are proved on paper.
+
+Option B (no abstract sentence) was not chosen.
+
+After a cold check found that sentence overstated ([check](lean-prose-check.md), section "Abstract sentence check"), the author approved ("approved", 16 December 2026) this replacement in the abstract and README introduction:
+
+> Lean 4 checks the comparison of two sign rules behind the Sylvester–Walsh converse; the rest of the converse and the other results are proved on paper.
+
+and, in the same message, "of the following deterministic steps" in the paper's Formal verification paragraph and "checks these deterministic steps" in the README Lean paragraph.

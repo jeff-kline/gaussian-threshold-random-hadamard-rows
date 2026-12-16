@@ -6,3 +6,4 @@ __pycache__/
 *.out
 # Third-party documents read during audits are kept locally only and never committed.
 audit/search/
+lean/.lake/
