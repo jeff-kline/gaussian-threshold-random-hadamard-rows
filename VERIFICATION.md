@@ -10,6 +10,8 @@ The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 
 
 `make lean` builds `lean/` (Lean 4 v4.36.0, Mathlib v4.36.0 at revision fc4f59e5 as pinned in `lean/lake-manifest.json`) and prints the axioms of each pinned theorem. On the `lean` branch, GitHub Actions run 49906480734 (commit 859f0bd) built it with no placeholders; every pinned theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. On `main`, GitHub Actions run 49920968149 (commit 7585bc0, 16 December 2026) built it with the same result: no placeholders, and all 23 pinned theorems depend only on `propext`, `Classical.choice` and `Quot.sound`. After Lean round 2 (moment matching), run 49932433126 on `main` (commit 146a18b) built it with no placeholders; all 32 audited declarations depend only on these three axioms. Round 2 on the `lean` branch: run 49928966598. The statement-fidelity audit is [audit/reports/lean-statement-fidelity.md](audit/reports/lean-statement-fidelity.md) and the prose check is [audit/lean-prose-check.md](audit/lean-prose-check.md).
 
+The commit identifiers above refer to the history before the rewrite of 16 December 2026 (see `audit/ledger.md`); the tracked content they built is unchanged apart from five redacted lines in audit reports.
+
 ## Candidate record
 
-The working notes given to the reviewers and the assembled draft are frozen in [`audit/inputs/`](audit/inputs/) with SHA-256 digests ([inputs](audit/INPUTS-2026-12-16.sha256)). The reading copy `paper/main.pdf` has SHA-256 `fcd9349df851d2349fe82ab1ec1ef9ea933999293c1cbb9fcb12c824d719343e`.
+The working notes given to the reviewers and the assembled draft are frozen in [`audit/inputs/`](audit/inputs/) with SHA-256 digests ([inputs](audit/INPUTS-2026-12-16.sha256)). The reading copy `paper/main.pdf` has SHA-256 `c3c181d6e2ab09e9d5a629b54b7b45ce15a8dc36cea7acd22bbb383cc35b568d`.

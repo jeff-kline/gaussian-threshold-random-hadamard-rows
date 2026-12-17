@@ -20,9 +20,9 @@ The coordinating session integrates findings and edits release files. Audit lane
 
 ## Gates
 
-- P1: pending (see ADMISSION.md).
-- A1: source notes VERIFIED; assembled paper pending.
-- R1: pending.
+- P1: PARTIAL, accepted by the author (see ADMISSION.md); pre-publication rescan recorded in P1-SEARCH-LOG.md.
+- A1: PASS — source notes, the assembled paper, Section 7 and Section 7.4 audited; claims checks and Lean prose checks recorded (see ADMISSION.md).
+- R1: builds, manifest and Lean CI pass; tag, archive and DOI pending.
 
 ## Obstacle and reach
 
