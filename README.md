@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status.** Local release candidate draft for version 1.0.0, 16 December 2026. It has no tag, archive or DOI yet. The proofs passed process-separated AI reviews, first of each result and then of the whole paper. Admission is a release decision, not peer review. [Release record](ADMISSION.md)
+**Status.** Release candidate for version 1.0.0, 16 December 2026, not yet admitted ([release record](ADMISSION.md)). It has no tag, archive or DOI yet. The proofs passed process-separated AI reviews, first of each result and then of the whole paper; no independent human expert has examined them. Admission is a release decision, not peer review.
 
 Extending an earlier result of Morgenthaler, Gaposhkin showed that every infinite orthonormal sequence of sign functions contains a subsequence on which normalized weighted sums are asymptotically Gaussian whenever the largest absolute coefficient tends to zero. We determine how small that coefficient must be when the sign functions are rows sampled uniformly at random from a finite array.
 
