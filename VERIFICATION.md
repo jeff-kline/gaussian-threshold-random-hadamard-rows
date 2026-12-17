@@ -14,4 +14,4 @@ The commit identifiers above refer to the history before the rewrite of 16 Decem
 
 ## Candidate record
 
-The working notes given to the reviewers and the assembled draft are frozen in [`audit/inputs/`](audit/inputs/) with SHA-256 digests ([inputs](audit/INPUTS-2026-12-16.sha256)). The reading copy `paper/main.pdf` has SHA-256 `6212a17c9d15e04ffeba7aec5c2c8374532fa6f1f5c6b0773c1c5d1da5623df1`.
+The working notes given to the reviewers and the assembled draft are frozen in [`audit/inputs/`](audit/inputs/) with SHA-256 digests ([inputs](audit/INPUTS-2026-12-16.sha256)). The reading copy `paper/main.pdf` has SHA-256 `1c2ade7a911ad2ec05611b92947e68a349b4db6d3323854f07860437684232cd`.
