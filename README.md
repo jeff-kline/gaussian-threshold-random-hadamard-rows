@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: version 1.0.0 admitted 2026-12-16.** Tag [`v1.0.0`](https://github.com/jeff-kline/gaussian-threshold-random-hadamard-rows/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25310957](https://doi.org/10.5281/zenodo.25310957), all versions [10.5281/zenodo.25310956](https://doi.org/10.5281/zenodo.25310956). The archive has been verified. The proofs passed process-separated AI reviews; admission is a release decision, not peer review, and independent expert review is pending. [Release record](ADMISSION.md)
+**Status: version 1.0.0 admitted 2026-12-16.** Tag [`v1.0.0`](https://github.com/jeff-kline/gaussian-threshold-random-hadamard-rows/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25310957](https://doi.org/10.5281/zenodo.25310957), all versions [10.5281/zenodo.25310956](https://doi.org/10.5281/zenodo.25310956). The archive has been verified. The proofs passed process-separated AI reviews; admission is a release decision, not peer review, and independent expert review is pending. [Release record](ADMISSION.md) · Also on [Hexagon](https://hexagonmath.org/abs/2612.03217).
 
 Extending an earlier result of Morgenthaler, Gaposhkin showed that every infinite orthonormal sequence of sign functions contains a subsequence on which normalized weighted sums are asymptotically Gaussian whenever the largest absolute coefficient tends to zero. We determine how small that coefficient must be when the sign functions are rows sampled uniformly at random from a finite array.
 
@@ -53,4 +53,6 @@ Jeffery Kline directed the work and used AI in deriving, checking and writing it
 
 Jeffery Kline, *Uniform Gaussian approximation for weighted sums of random Hadamard rows*, version 1.0.0, [doi:10.5281/zenodo.25310957](https://doi.org/10.5281/zenodo.25310957). All versions: [doi:10.5281/zenodo.25310956](https://doi.org/10.5281/zenodo.25310956). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
-The paper and code are available under GPL-3.0-only. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)
+The paper is also deposited on Hexagon as [hexagon:2612.03217](https://hexagonmath.org/abs/2612.03217) under CC BY 4.0. Hexagon does not assign DOIs, so please cite the version DOI.
+
+The paper and code are available under GPL-3.0-only. The paper itself (`paper/main.tex` and `paper/main.pdf`) is also available under CC BY 4.0. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)
