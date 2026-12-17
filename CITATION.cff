@@ -8,6 +8,15 @@ authors:
   - family-names: Kline
     given-names: Jeffery
 license: GPL-3.0-only
+date-released: 2026-12-16
+doi: "10.5281/zenodo.25310957"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25310957"
+    description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25310956"
+    description: "All versions"
 keywords:
   - Hadamard matrices
   - Walsh functions
