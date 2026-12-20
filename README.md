@@ -37,17 +37,29 @@ Gaposhkin proved, and stated in general form in his survey, that every orthonorm
 
 [Read the paper](paper/main.pdf) or [inspect the TeX source](paper/main.tex). Section 1 states the results and credits earlier work. Section 2 gives the three sampling tools, Section 3 bounds the operator formed by products of rows, Sections 4 and 5 prove Theorem 1, Section 6 builds the Walsh examples, Section 7 proves Theorem 4, treats Paley matrices of both kinds, and proves Theorem 6 and Proposition 7.4; Sections 8–11 prove Theorem 3.
 
-| Claim | Status |
-|---|---|
-| Theorem 1 and the Walsh converse | proved on paper; the deterministic steps of the converse are machine-checked in Lean 4 |
-| Theorem 2 and the positive-density Walsh example | proved on paper |
-| Theorem 3 and the $\mathbb F_3^m$ example | proved on paper |
-| Theorem 4, Corollary 5 (Paley, first kind) and Proposition 7.3 (Paley, second kind) | proved on paper; Weil's bound cited |
-| Theorem 6 and Proposition 7.4 | proved on paper; the moment computation for one block of Proposition 7.4 is machine-checked in Lean 4 |
+| Result | Proof in the paper | Formalized in Lean 4 |
+|---|---|---|
+| Theorem 1 (the threshold and its Walsh converse) | yes | no |
+| Lemma 6.1 (many pairs of rows with a common product in a random sample) | yes | no |
+| Theorem 2 (signed sums, including the positive-density Walsh signing) | yes | no |
+| Theorem 3 (cyclic energy gap) | yes | no |
+| Theorem 4, Corollary 5 (Paley, first kind) and Proposition 7.3 (Paley, second kind) | yes | no |
+| Theorem 6 | yes | no |
+| Proposition 7.4 | yes | no |
 
-No theorem depends on a numerical computation. A Lean 4 formalization in [`lean/`](lean/) checks these deterministic steps of the Walsh converse: the split of a signed sum of rows into two column laws, the cosine comparison of two sign rules, and the conclusion that a sample containing $l$ disjoint pairs with a common shift admits a weighting at distance at least $l(l-1)/(8s^2)$ from the standard normal law, in the cosine test and in mean absolute difference under every coupling of a uniform column with a normal variable. It also checks that $s$ Walsh rows with equal weights stay at Kolmogorov distance at least $1/(2(s+1))$ from the normal distribution function, and the pair-count identity behind the operator norm in Section 6.1 (the passage to the operator norm is on paper). It also checks the finite part of Proposition 7.4: for every even $t\ge4$ not divisible by three, the block law on $r=(t^2+2)/3$ signs is a probability distribution, agrees with independent signs in every moment of order at most four, has orthonormal pair products, and gives the sum an atom at zero of mass $2/3-2/(3t^2)$, hence Kolmogorov distance at least $1/3-1/(3t^2)$ from the normal distribution function. Proved on paper only: the random pair count (Lemma 6.1), the choice of pairs and the shape of the weights, the step to the quadratic Wasserstein distance, the constant $c(C)$, the sufficiency directions, Theorems 2 and 3, Theorem 4 with Corollary 5 and Proposition 7.3, Theorem 6, and the parts of Proposition 7.4 beyond a single block. Run `make paper` with pdfLaTeX to rebuild the paper, and `make lean` to check the formalization (Lean 4 v4.36.0 and Mathlib v4.36.0, pinned in `lean/lake-manifest.json`; compiled Mathlib files are downloaded from the Mathlib cache). [Verification details](VERIFICATION.md)
+Process-separated AI reviews checked the paper's proofs; they are not independent expert peer review, and no independent human expert has examined the proofs.
 
-Jeffery Kline directed the work and used AI in deriving, checking and writing it. Process-separated AI reviews checked the proofs; they are not independent expert peer review, and no independent human expert has examined the proofs. [Audit ledger](audit/ledger.md)
+No theorem depends on a numerical computation. The directory [`lean/`](lean/) holds a Lean 4 formalization with Mathlib. Every Lean entry in the table is "no" because the formalization checks steps inside the proofs, not the numbered results themselves. The steps it checks:
+
+- **Walsh converse of Theorem 1, given the pairs (Section 6.2).** `conditional_converse` (`lean/GaussThreshold/Theorems.lean`): if a sample contains $l$ disjoint pairs with a common shift and $2l\le s$, some weighting with squared weights summing to one and largest weight at most $s^{-1/2}$ is at distance at least $l(l-1)/(8s^2)$ from the standard normal law, both in the average of $\cos$ (compared with $e^{-1/2}$) and in mean absolute difference under every coupling of a uniform column with a normal variable. It rests on the split of a signed sum of rows into two column laws (`two_law`, `lean/GaussThreshold/Walsh.lean`) and the cosine comparison of two sign rules (`avg_cos_indep`, `avg_cos_shared`, `cos_gap`, `integral_cos_gaussian`, `exists_signing`, `coupling_lower`, `lean/GaussThreshold/Cosine.lean`). On paper only: Lemma 6.1, which supplies the pairs, the choice of pairs and the shape of the weights, the step to the quadratic Wasserstein distance, and the constant $c(C)$.
+- **Equal weights (the Kolmogorov bound in Theorem 4's converse, which holds for every array; checked for Walsh rows).** `equal_weights_far` (`lean/GaussThreshold/Necessity.lean`): $s$ Walsh rows with equal weights stay at Kolmogorov distance at least $1/(2(s+1))$ from the normal distribution function. On paper only: the same bound for every array, and the $W_2$ bound.
+- **The pair-product operator for Walsh rows (Section 6.1).** `pair_energy`, `pair_energy_le` and `pair_energy_eq` (`lean/GaussThreshold/Walsh.lean`) give the pair-count identity behind the operator norm, as a quadratic form with ordered pair counts. The passage to the operator norm is on paper.
+- **Proposition 7.4, one block.** `block_prob`, `block_matches_indep`, `block_rows_orthonormal`, `block_pair_orthonormal`, `block_atom` and `block_far` (`lean/GaussThreshold/Moments.lean`): for every even $t\ge4$ not divisible by three, the block law on $r=(t^2+2)/3$ signs is a probability distribution, agrees with independent signs in every moment of order at most four, has orthonormal pair products, and gives the sum an atom at zero of mass $2/3-2/(3t^2)$, hence Kolmogorov distance at least $1/3-1/(3t^2)$ from the normal distribution function. The $W_2$ bound and the parts beyond a single block are on paper only.
+- **Not formalized.** The sufficiency directions of Theorems 1 and 4, Lemma 6.1, Theorems 2 and 3 (with the $\mathbb F_3^m$ example), Corollary 5 (Weil's bound is cited), Proposition 7.3, Theorem 6, and the $W_2$ bound of Proposition 7.4 and its parts beyond a single block.
+
+The formalization has no unproved steps (no `sorry`), and every checked theorem uses only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Run `make paper` with pdfLaTeX to rebuild the paper, and `make lean` to check the formalization (Lean 4 v4.36.0 and Mathlib v4.36.0, pinned in `lean/lake-manifest.json`; compiled Mathlib files are downloaded from the Mathlib cache). [Verification details](VERIFICATION.md)
+
+Jeffery Kline directed the work and used AI in deriving, checking and writing it. [Audit ledger](audit/ledger.md)
 
 ## Citation
 
