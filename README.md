@@ -46,6 +46,12 @@ Gaposhkin proved, and stated in general form in his survey, that every orthonorm
 | Theorem 4, Corollary 5 (Paley, first kind) and Proposition 7.3 (Paley, second kind) | yes | no |
 | Theorem 6 | yes | no |
 | Proposition 7.4 | yes | no |
+| Lemmas 2.1 to 2.4 (diagonal selection, lists and weights, projected expansion, boundary estimate) | yes | no |
+| Lemma 3.1 (bound on the operator formed by products of distinct rows) | yes | no |
+| Lemma 4.1 (a block and its prefix) and Proposition 4.2 (bounded coefficients) | yes | no |
+| Lemma 7.1 (local operator bound) and Lemma 7.2 (a block and its prefix under the pair-product condition) | yes | no |
+| Lemma 8.1 (products on long lists) and Proposition 9.1 (conditional normal mixture) | yes | no |
+| Lemma 10.1 (torus estimate) and Proposition 10.2 (tail bound) | yes | no |
 
 Process-separated AI reviews checked the paper's proofs; they are not independent expert peer review, and no independent human expert has examined the proofs.
 
@@ -53,9 +59,9 @@ No theorem depends on a numerical computation. The directory [`lean/`](lean/) ho
 
 - **Walsh converse of Theorem 1, given the pairs (Section 6.2).** `conditional_converse` (`lean/GaussThreshold/Theorems.lean`): if a sample contains $l$ disjoint pairs with a common shift and $2l\le s$, some weighting with squared weights summing to one and largest weight at most $s^{-1/2}$ is at distance at least $l(l-1)/(8s^2)$ from the standard normal law, both in the average of $\cos$ (compared with $e^{-1/2}$) and in mean absolute difference under every coupling of a uniform column with a normal variable. It rests on the split of a signed sum of rows into two column laws (`two_law`, `lean/GaussThreshold/Walsh.lean`) and the cosine comparison of two sign rules (`avg_cos_indep`, `avg_cos_shared`, `cos_gap`, `integral_cos_gaussian`, `exists_signing`, `coupling_lower`, `lean/GaussThreshold/Cosine.lean`). On paper only: Lemma 6.1, which supplies the pairs, the choice of pairs and the shape of the weights, the step to the quadratic Wasserstein distance, and the constant $c(C)$.
 - **Equal weights (the Kolmogorov bound in Theorem 4's converse, which holds for every array; checked for Walsh rows).** `equal_weights_far` (`lean/GaussThreshold/Necessity.lean`): $s$ Walsh rows with equal weights stay at Kolmogorov distance at least $1/(2(s+1))$ from the normal distribution function. On paper only: the same bound for every array, and the $W_2$ bound.
-- **The pair-product operator for Walsh rows (Section 6.1).** `pair_energy`, `pair_energy_le` and `pair_energy_eq` (`lean/GaussThreshold/Walsh.lean`) give the pair-count identity behind the operator norm, as a quadratic form with ordered pair counts. The passage to the operator norm is on paper.
+- **The pair-product operator for Walsh rows (Section 6.1).** `pair_energy`, `pair_energy_le` and `pair_energy_eq` (`lean/GaussThreshold/Walsh.lean`) give the pair-count identity behind the operator norm, as a quadratic form with ordered pair counts. The passage to the operator norm is on paper. Lemma 3.1 itself, the bound on the operator norm for a random sample, is not checked.
 - **Proposition 7.4, one block.** `block_prob`, `block_matches_indep`, `block_rows_orthonormal`, `block_pair_orthonormal`, `block_atom` and `block_far` (`lean/GaussThreshold/Moments.lean`): for every even $t\ge4$ not divisible by three, the block law on $r=(t^2+2)/3$ signs is a probability distribution, agrees with independent signs in every moment of order at most four, has orthonormal pair products, and gives the sum an atom at zero of mass $2/3-2/(3t^2)$, hence Kolmogorov distance at least $1/3-1/(3t^2)$ from the normal distribution function. The $W_2$ bound and the parts beyond a single block are on paper only.
-- **Not formalized.** The sufficiency directions of Theorems 1 and 4, Lemma 6.1, Theorems 2 and 3 (with the $\mathbb F_3^m$ example), Corollary 5 (Weil's bound is cited), Proposition 7.3, Theorem 6, and the $W_2$ bound of Proposition 7.4 and its parts beyond a single block.
+- **Not formalized.** The sufficiency directions of Theorems 1 and 4, Lemma 6.1, Theorems 2 and 3 (with the $\mathbb F_3^m$ example), Corollary 5 (Weil's bound is cited), Proposition 7.3, Theorem 6, and the $W_2$ bound of Proposition 7.4 and its parts beyond a single block; and the results in the last six table rows (Lemmas 2.1 to 2.4, 3.1, 4.1, 7.1, 7.2, 8.1 and 10.1, and Propositions 4.2, 9.1 and 10.2).
 
 The formalization has no unproved steps (no `sorry`), and every checked theorem uses only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Run `make paper` with pdfLaTeX to rebuild the paper, and `make lean` to check the formalization (Lean 4 v4.36.0 and Mathlib v4.36.0, pinned in `lean/lake-manifest.json`; compiled Mathlib files are downloaded from the Mathlib cache). [Verification details](VERIFICATION.md)
 
